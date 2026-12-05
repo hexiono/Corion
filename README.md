@@ -50,7 +50,7 @@ around three promises:
 
 ## What's new in 5.0, "The new age"
 
-| | |
+| Feature | What it does |
 |---|---|
 | **AI Hunting** | Bring your own AI agent: Ollama or LM Studio on your PC, your own server, or a key from 14 providers. Ask about the page you're on, or let it search, open sites and play videos for you. It asks before it sends, buys or deletes anything. |
 | **Lighter and faster** | The window is on screen in 0.11 s. Idle tabs give memory back, background tabs rest, and Shield no longer holds a page up while it gets ready. |
@@ -86,7 +86,7 @@ Measured on our test PC on 26 November 2026 with a 5.0 development build, Reddit
 | A tab you're reading, sitting idle | ~180 MB | **75 MB** | – |
 
 The 0.11 s is a picture of your last window; the live page takes over at about 1.7 s. Chrome still uses less
-memory that the browser owns itself (216 vs 386 MB), and that's the next thing we're going after. Every number
+memory than Corion for the browser owns itself (216 vs 386 MB), and that's the next thing we're going after. Every number
 comes from a benchmark; when we don't know yet, we say so. Details in [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
 ## Open source
