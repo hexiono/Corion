@@ -1,0 +1,100 @@
+name: Bug report
+description: Something in Corion doesn't work the way it should.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. The more exact this is, the faster we can fix it.
+        Security problem? Don't post it here: see [SECURITY.md](https://github.com/hexiono/Corion/blob/main/docs/SECURITY.md).
+
+  - type: input
+    id: version
+    attributes:
+      label: Corion version
+      description: ≡ menu → About. For example 5.0.0.
+      placeholder: "5.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows
+      options:
+        - Windows 11
+        - Windows 10
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the bug?
+      options:
+        - Tabs and windows
+        - Address bar and search
+        - Shield (ads and trackers)
+        - AI Hunting
+        - Settings and Mods
+        - Profiles, logins and payment cards
+        - Video and sound
+        - Extensions
+        - Setup and updates
+        - Speed, memory or CPU
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you saw. Copy any error message word for word.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen
+      description: From opening Corion to the bug. Include the website address if it happens on one site.
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: often
+    attributes:
+      label: How often?
+      options:
+        - Every time
+        - Sometimes
+        - Once
+    validations:
+      required: true
+
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshot or screen recording
+      description: Drag files here. Very helpful for anything about how Corion looks.
+
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Before sending
+      options:
+        - label: I searched the existing issues and this bug isn't there yet.
+          required: true
