@@ -171,6 +171,8 @@
         <SolidColorBrush x:Key="ChromePanel" Color="#141414" />
         <SolidColorBrush x:Key="ChromeRaised" Color="#181818" />
         <SolidColorBrush x:Key="ChromeInput" Color="#090909" />
+        <!-- Address and Find fields on the tab-coloured toolbar (set with the theme in ApplyAppearancePreferences). -->
+        <SolidColorBrush x:Key="ChromeAddressField" Color="#090909" />
         <SolidColorBrush x:Key="ChromeIdleTab" Color="#121212" />
         <SolidColorBrush x:Key="ChromeSelectedTab" Color="#303030" />
         <SolidColorBrush x:Key="ChromeSelectedEdge" Color="#646464" />
@@ -698,7 +700,7 @@
                                   Fill="Transparent" Width="16" Height="16" />
                         </Button>
                         <Border x:Name="AddressSurface" Grid.Column="3" Height="34"
-                                VerticalAlignment="Center" Background="{DynamicResource ChromeInput}"
+                                VerticalAlignment="Center" Background="{DynamicResource ChromeAddressField}"
                                 BorderThickness="1" CornerRadius="{DynamicResource ChromeAddressCornerRadius}"
                                 chrome:WindowChrome.IsHitTestVisibleInChrome="True"
                                 PreviewMouseDown="FocusAddressOnClick" PreviewMouseUp="CompleteAddressClick">
@@ -814,12 +816,12 @@
                     <Button x:Name="ManageFavouritesButton" Grid.Column="1" Click="ManageFavouritesClick" Style="{StaticResource AddressEndButton}" ToolTip="Manage bookmarks and folders" AutomationProperties.Name="Manage bookmarks and folders"><Path Data="{StaticResource FolderGlyph}" Style="{StaticResource Glyph}" Width="15" Height="15" /></Button>
                 </Grid>
             </Border>
-            <Border x:Name="FindBar" Grid.Row="3" Visibility="Collapsed" Background="{DynamicResource ChromeBackground}" BorderBrush="{DynamicResource ChromeDivider}" BorderThickness="0,0,0,1" Padding="12,4,8,4" chrome:WindowChrome.IsHitTestVisibleInChrome="True">
+            <Border x:Name="FindBar" Grid.Row="3" Visibility="Collapsed" Background="{DynamicResource ChromeSelectedTab}" BorderBrush="{DynamicResource ChromeDivider}" BorderThickness="0,0,0,1" Padding="12,4,8,4" chrome:WindowChrome.IsHitTestVisibleInChrome="True">
                 <!-- 5.0 The new age: a plain bar under the toolbar (no pill): label, field with 10 px corners, count, Match case, arrows, close. -->
                 <Grid>
                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="320" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                     <TextBlock Text="Find on page" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource ChromeText}" VerticalAlignment="Center" Margin="0,0,12,0" />
-                    <Border Grid.Column="1" CornerRadius="10" Background="{DynamicResource ChromeInput}" BorderBrush="{DynamicResource ChromeDivider}" BorderThickness="1" Padding="4,0,4,0">
+                    <Border Grid.Column="1" CornerRadius="10" Background="{DynamicResource ChromeAddressField}" BorderBrush="{DynamicResource ChromeDivider}" BorderThickness="1" Padding="4,0,4,0">
                         <TextBox x:Name="FindBox" MaxLength="1024" Style="{StaticResource FlyoutSearchBox}" Background="Transparent" BorderThickness="0" MinHeight="30" TextChanged="FindTextChanged" PreviewKeyDown="FindKeyDown" AutomationProperties.Name="Find text in page" />
                     </Border>
                     <TextBlock x:Name="FindCount" Grid.Column="2" Text="0 / 0" MinWidth="52" TextAlignment="Left" FontSize="12" Foreground="{DynamicResource ChromeSecondaryText}" Margin="12,0,8,0" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
