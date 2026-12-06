@@ -190,7 +190,7 @@
     .shortcut-remove { position: absolute; top: -5px; right: -5px; display: grid; place-items: center; width: 21px; height: 21px; border: 1px solid #777777; border-radius: 50%; color: #f5f5f5; background: #292929; opacity: 0; transition: opacity 100ms cubic-bezier(0, 0, .2, 1); }
     .shortcut-remove .icon { width: 11px; height: 11px; }
     .shortcut:hover .shortcut-remove, .shortcut:focus-within .shortcut-remove { opacity: 1; }
-    .shortcut-options { position: absolute; top: -5px; right: -5px; display: grid; place-items: center; width: 23px; height: 23px; border: 1px solid var(--edge); border-radius: 6px; color: var(--foreground); background: var(--panel); opacity: 0; }
+    .shortcut-options { position: absolute; top: -5px; right: -5px; display: grid; place-items: center; width: 23px; height: 23px; padding: 0; border: 1px solid var(--edge); border-radius: 6px; color: var(--foreground); background: var(--panel); opacity: 0; }
     .shortcut-options .icon { width: 14px; height: 14px; }
     .shortcut:hover .shortcut-options, .shortcut:focus-within .shortcut-options, .shortcut-options[aria-expanded="true"] { opacity: 1; }
     .shortcut.dragging { opacity: .35; }
@@ -2093,11 +2093,21 @@
       let autoSites = [];
       let autoMenu = null;
       const autoTileLimit = 12;
+      // Auto tiles had no way out (only Lock / Edit). Sites hidden here stay off the start page; one key per site.
+      const hiddenAutoKey = 'corion.home.hiddenAutoSites';
+      function hiddenAutoSites() { try { const list = JSON.parse(localStorage.getItem(hiddenAutoKey)); return new Set(Array.isArray(list) ? list.filter(k => typeof k === 'string') : []); } catch (_) { return new Set(); } }
+      function hideAutoSite(site) {
+        const key = siteKey(site.url); if (!key) return;
+        const list = [key, ...Array.from(hiddenAutoSites()).filter(k => k !== key)].slice(0, 200);
+        try { localStorage.setItem(hiddenAutoKey, JSON.stringify(list)); } catch (_) { }
+        renderQuickbar(true);
+        announceShortcut((site.title || key) + " won't show on the start page.");
+      }
       function siteKey(url) { try { const u = new URL(url); return u.hostname.replace(/^www\./, ''); } catch (_) { return ''; } }
       function renderAutoShortcuts(visibleLinks) {
         for (const node of Array.from(quickbar.querySelectorAll('.auto-shortcut'))) node.remove();
         if (!state.autoShortcuts || shortcutReadOnly || privateDeck || state.quickbarPosition !== 'pos-center') return;
-        const taken = new Set(visibleLinks.map(link => siteKey(link.url)));
+        const taken = new Set([...visibleLinks.map(link => siteKey(link.url)), ...hiddenAutoSites()]);
         const room = autoTileLimit - quickbarItems().length - 1; // one place stays for Add
         let index = 0;
         for (const site of autoSites) {
@@ -2143,7 +2153,9 @@
         const button = (text, action) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.textContent = text; b.addEventListener('click', () => { closeAutoMenu(); action(); }); return b; };
         menu.append(note,
           button('Lock it here', () => lockAutoSite(site, item)),
-          button('Edit appearance', () => { const id = lockAutoSite(site, item); if (id) requestAnimationFrame(() => openShortcutPanel(id, 'shortcut-artwork-kind')); }));
+          button('Edit appearance', () => { const id = lockAutoSite(site, item); if (id) requestAnimationFrame(() => openShortcutPanel(id, 'shortcut-artwork-kind')); }),
+          button("Don't show this site", () => hideAutoSite(site)));
+        menu.lastChild.classList.add('menu-divider');
         document.body.appendChild(menu); autoMenu = menu;
         const rect = anchor.getBoundingClientRect();
         menu.style.left = Math.max(12, Math.min(Number.isFinite(x) ? x : rect.left, innerWidth - menu.offsetWidth - 12)) + 'px';
