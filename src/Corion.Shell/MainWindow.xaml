@@ -671,7 +671,9 @@
                 </Grid>
             </Border>
             <Border x:Name="NavigationToolbar" Grid.Row="1" Background="{DynamicResource ChromeSelectedTab}" BorderBrush="{DynamicResource ChromeDivider}" BorderThickness="0,0,0,1" chrome:WindowChrome.IsHitTestVisibleInChrome="True">
-                <Grid Margin="8,5,8,5">
+                <!-- The toolbar is the tab colour now, so the usual hover fill would be a darker box on it. A light grey wash reads as hover on dark and light themes. -->
+                <Border.Resources><SolidColorBrush x:Key="ChromeHover" Color="#1F808080" /></Border.Resources>
+                <Grid Margin="8,4,8,4">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="34" /><ColumnDefinition Width="34" /><ColumnDefinition Width="34" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                     <Button x:Name="BackButton" Click="NavigateBack" PreviewMouseRightButtonUp="ShowBackHistory" PreviewMouseLeftButtonDown="BeginHistoryHold" PreviewMouseLeftButtonUp="EndHistoryHold" Style="{StaticResource ToolbarButton}" ToolTip="Back" AutomationProperties.Name="Back"><Path Data="{StaticResource BackGlyph}" Style="{StaticResource Glyph}" /></Button>
                     <Button x:Name="ForwardButton" Grid.Column="1" PreviewMouseRightButtonUp="ShowForwardHistory" PreviewMouseLeftButtonDown="BeginHistoryHold" PreviewMouseLeftButtonUp="EndHistoryHold" Style="{StaticResource ToolbarButton}" ToolTip="Forward" AutomationProperties.Name="Forward"><Path Data="{StaticResource ForwardGlyph}" Style="{StaticResource Glyph}" /></Button>
@@ -695,7 +697,7 @@
                                   Style="{StaticResource Glyph}" Stroke="{DynamicResource ChromeText}"
                                   Fill="Transparent" Width="16" Height="16" />
                         </Button>
-                        <Border x:Name="AddressSurface" Grid.Column="3" Height="32"
+                        <Border x:Name="AddressSurface" Grid.Column="3" Height="34"
                                 VerticalAlignment="Center" Background="{DynamicResource ChromeInput}"
                                 BorderThickness="1" CornerRadius="{DynamicResource ChromeAddressCornerRadius}"
                                 chrome:WindowChrome.IsHitTestVisibleInChrome="True"
