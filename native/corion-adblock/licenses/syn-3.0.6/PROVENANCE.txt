@@ -1,0 +1,9 @@
+Package: syn 3.0.6
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/syn/3.0.6
+Source archive: https://crates.io/api/v1/crates/syn/3.0.6/download
+Repository: https://github.com/dtolnay/syn
+Published VCS commit: 559cab55ef0c644f77660840edc3620d0d99d3d7
+Package authors: "David Tolnay <dtolnay@gmail.com>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

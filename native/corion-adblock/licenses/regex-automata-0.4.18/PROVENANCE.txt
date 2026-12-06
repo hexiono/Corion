@@ -1,0 +1,10 @@
+Package: regex-automata 0.4.18
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/regex-automata/0.4.18
+Source archive: https://crates.io/api/v1/crates/regex-automata/0.4.18/download
+Repository: https://github.com/rust-lang/regex
+Published VCS commit: e6ad938198e68339a593f85d228f2d44cb54718f
+Package authors: "The Rust Project Developers",
+    "Andrew Gallant <jamslam@gmail.com>",
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

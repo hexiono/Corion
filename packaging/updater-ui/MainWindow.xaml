@@ -1,0 +1,192 @@
+<Window x:Class="CorionUpdater.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Corion Updater" Width="880" Height="620"
+        WindowStyle="None" Background="{StaticResource Shell}"
+        ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Ideal" FontFamily="{StaticResource UiFont}" Foreground="{StaticResource Text}">
+    <!-- Same window as the Corion 5.0 Setup (Corion-Setup-5): cave paintings behind, white buttons,
+         the hunter chasing the deer as the progress bar. -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <Grid>
+        <Grid x:Name="FrameGrid" ClipToBounds="True">
+            <Grid x:Name="CaveLayer" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5">
+                <Grid.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform x:Name="CaveScale" ScaleX="1.04" ScaleY="1.04"/>
+                        <TranslateTransform x:Name="CaveShift"/>
+                    </TransformGroup>
+                </Grid.RenderTransform>
+                <Image x:Name="CaveImage" Source="pack://application:,,,/cave-hunt.jpg" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear"/>
+                <Image x:Name="CaveImageNext" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" Opacity="0"/>
+            </Grid>
+            <Rectangle x:Name="CaveVeil" IsHitTestVisible="False" Opacity="0.8">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#F2101010" Offset="0"/>
+                        <GradientStop Color="#D1101010" Offset="0.45"/>
+                        <GradientStop Color="#FA101010" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle IsHitTestVisible="False">
+                <Rectangle.Fill>
+                    <RadialGradientBrush RadiusX="0.75" RadiusY="0.8">
+                        <GradientStop Color="#00101010" Offset="0.4"/>
+                        <GradientStop Color="#CC101010" Offset="1"/>
+                    </RadialGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle x:Name="WelcomeWash" IsHitTestVisible="False" Opacity="0">
+                <Rectangle.Fill>
+                    <RadialGradientBrush RadiusX="0.55" RadiusY="0.62" Center="0.5,0.52" GradientOrigin="0.5,0.52">
+                        <GradientStop Color="#E0101010" Offset="0"/>
+                        <GradientStop Color="#B3101010" Offset="0.5"/>
+                        <GradientStop Color="#40101010" Offset="1"/>
+                    </RadialGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Border BorderBrush="#26FFFFFF" BorderThickness="1" IsHitTestVisible="False"/>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="52"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Title bar -->
+                <Grid Background="Transparent" MouseLeftButtonDown="OnTitleDrag">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0,0,0">
+                        <Image Source="pack://application:,,,/corion-logo.png" Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <TextBlock x:Name="TitleText" Text="Corion Updater" Margin="10,0,0,0" FontSize="13" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
+                        <Border x:Name="PreviewBadge" Visibility="Collapsed" Margin="10,0,0,0" CornerRadius="8" BorderBrush="{StaticResource Line}" BorderThickness="1" Padding="7,1,7,2" VerticalAlignment="Center">
+                            <TextBlock Text="Preview" FontSize="11" Foreground="{StaticResource Muted}"/>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0">
+                        <Button Style="{StaticResource Caption}" Click="OnMinimize" ToolTip="Minimize">
+                            <Path Data="M0,0 L10,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.2" Width="10" Height="1"/>
+                        </Button>
+                        <Button Style="{StaticResource Caption}" Click="OnClose" ToolTip="Close">
+                            <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.2" Width="10" Height="10"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Grid.Row="1">
+
+                    <!-- ================= Checking: the hunter looks out over the rock ================= -->
+                    <Grid x:Name="CheckPanel" Margin="48,0,48,32">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,60">
+                            <Canvas x:Name="LookStage" Width="160" Height="96" HorizontalAlignment="Center">
+                                <Path x:Name="LookGround" Stroke="#40FFFFFF" StrokeThickness="2" StrokeDashArray="1.5 4" StrokeDashCap="Round" Data="M0,90 L160,90"/>
+                                <Ellipse x:Name="LookShadow" Width="40" Height="6" Fill="#73000000" Canvas.Left="60" Canvas.Top="88"/>
+                                <Canvas x:Name="Looker" Width="48" Height="48" Canvas.Left="45" Canvas.Top="21">
+                                    <Canvas.RenderTransform><ScaleTransform ScaleX="1.45" ScaleY="1.45"/></Canvas.RenderTransform>
+                                    <Image x:Name="LookerArt" Width="61.6" Height="73.92" Stretch="Fill" Canvas.Left="-6.8" Canvas.Top="-20" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                </Canvas>
+                            </Canvas>
+                            <TextBlock x:Name="CheckTitle" Text="Looking for updates" Style="{StaticResource H1}" FontSize="26" HorizontalAlignment="Center" Margin="0,22,0,0"/>
+                            <TextBlock x:Name="CheckSub" Style="{StaticResource Sub}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- ================= An update is ready (welcome layout) ================= -->
+                    <Grid x:Name="AvailablePanel" Visibility="Collapsed">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,44" MaxWidth="660">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Image x:Name="WelcomeLogo" Source="pack://application:,,,/corion-mark.png" Width="62" Height="71" Opacity="0" RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,0.5" VerticalAlignment="Center">
+                                    <Image.RenderTransform><ScaleTransform x:Name="LogoScale" ScaleX="0.7" ScaleY="0.7"/></Image.RenderTransform>
+                                </Image>
+                                <StackPanel x:Name="Wordmark" Orientation="Horizontal" Margin="24,4,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel x:Name="WelcomeCopy" Opacity="0" Margin="0,40,0,0" HorizontalAlignment="Center">
+                                <StackPanel.RenderTransform><TranslateTransform x:Name="WelcomeCopyShift" Y="14"/></StackPanel.RenderTransform>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <Rectangle Width="18" Height="1" Fill="#99FFFFFF" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                    <TextBlock x:Name="EditionText" FontSize="13" Foreground="{StaticResource Muted}"/>
+                                    <Rectangle Width="18" Height="1" Fill="#99FFFFFF" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                </StackPanel>
+                                <TextBlock x:Name="TaglineText" Text="A new Corion is ready." Margin="0,12,0,0" FontSize="42" FontWeight="SemiBold" FontFamily="{StaticResource DisplayFont}" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" LineHeight="48" LineStackingStrategy="BlockLineHeight"/>
+                                <TextBlock x:Name="WelcomeFoot" Style="{StaticResource Sub}" Margin="0,14,0,0" MaxWidth="460" TextAlignment="Center" HorizontalAlignment="Center" LineHeight="21"/>
+                            </StackPanel>
+                            <StackPanel x:Name="WelcomeActions" Margin="0,32,0,0" Opacity="0" HorizontalAlignment="Center">
+                                <StackPanel.RenderTransform><TranslateTransform x:Name="WelcomeActionsShift" Y="12"/></StackPanel.RenderTransform>
+                                <Button x:Name="UpdateButton" Style="{StaticResource Primary}" Content="Update now" Width="220" Height="46" HorizontalAlignment="Center" Click="OnUpdateNow"/>
+                                <Button Style="{StaticResource Link}" Content="Not now" HorizontalAlignment="Center" Margin="0,14,0,0" Click="OnClose"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- ================= Progress: the hunt ================= -->
+                    <Grid x:Name="ProgressPanel" Visibility="Collapsed" Margin="48,0,48,32">
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,0,44">
+                            <TextBlock x:Name="ProgressTitle" Text="Updating Corion" Style="{StaticResource H1}" FontSize="26" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="ProgressFiles" Style="{StaticResource Sub}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                            <Canvas x:Name="HuntStage" Height="128" Margin="0,18,0,0" ClipToBounds="False">
+                                <Path x:Name="TrailGhost" Stroke="#24FFFFFF" StrokeThickness="2" StrokeDashArray="1.5 4" StrokeDashCap="Round" Canvas.Top="0"/>
+                                <Path x:Name="TrailPaint" Fill="#EFE9DE" Opacity="0.95"/>
+                                <Ellipse x:Name="DeerShadow" Width="46" Height="6" Fill="#73000000"/>
+                                <Ellipse x:Name="HunterShadow" Width="40" Height="6" Fill="#73000000"/>
+                                <Canvas x:Name="Dust"/>
+                                <Canvas x:Name="Deer" Width="48" Height="40">
+                                    <Canvas.RenderTransform><ScaleTransform ScaleX="1.45" ScaleY="1.45"/></Canvas.RenderTransform>
+                                    <Path x:Name="DeerBody" Fill="#EC8A42" Width="48" Height="40" Stretch="None"/>
+                                    <Path x:Name="DeerLegs" Stroke="#EC8A42" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Canvas>
+                                <Canvas x:Name="Hunter" Width="48" Height="48">
+                                    <Canvas.RenderTransform><ScaleTransform ScaleX="1.45" ScaleY="1.45"/></Canvas.RenderTransform>
+                                    <Path x:Name="HunterBody" Fill="#EFE9DE"/>
+                                    <Path x:Name="HunterLimbs" Stroke="#EFE9DE" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Canvas>
+                                <TextBlock x:Name="ProgressPercent" FontSize="12" Foreground="{StaticResource Muted}"/>
+                            </Canvas>
+                            <StackPanel x:Name="StepList" Margin="0,16,0,0" HorizontalAlignment="Center"/>
+                            <Button x:Name="CloseCorionButton" Style="{StaticResource Primary}" Content="Close Corion for me" MinWidth="200" HorizontalAlignment="Center" Margin="0,14,0,0" Visibility="Collapsed" Click="OnCloseCorion"/>
+                        </StackPanel>
+                        <TextBlock x:Name="TipText" Style="{StaticResource Small}" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,180,11"/>
+                        <Button x:Name="CancelButton" Style="{StaticResource Secondary}" Content="Cancel" HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="OnCancel"/>
+                    </Grid>
+
+                    <!-- ================= Finish ================= -->
+                    <Grid x:Name="FinishPanel" Visibility="Collapsed" Margin="48,0,48,32">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,40">
+                            <Grid Width="76" Height="76" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                <Grid.RenderTransform><ScaleTransform x:Name="DoneScale" ScaleX="1" ScaleY="1"/></Grid.RenderTransform>
+                                <Ellipse Fill="#F5F5F5"/>
+                                <Path x:Name="DoneTick" Data="M2.5,11.5 L10.5,19.5 L26.5,2.5" Stroke="#101010" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="29" Height="22" StrokeDashArray="12 12" StrokeDashOffset="0" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,2,0,0"/>
+                            </Grid>
+                            <TextBlock x:Name="FinishTitle" Style="{StaticResource H1}" HorizontalAlignment="Center" Margin="0,24,0,0"/>
+                            <TextBlock x:Name="FinishBody" Style="{StaticResource Sub}" HorizontalAlignment="Center" TextAlignment="Center" MaxWidth="520" Margin="0,8,0,0"/>
+                            <TextBlock x:Name="FinishPath" Style="{StaticResource Small}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                            <Button x:Name="FinishPrimary" Style="{StaticResource Primary}" MinWidth="190" HorizontalAlignment="Center" Margin="0,28,0,0" Click="OnFinishPrimary"/>
+                        </StackPanel>
+                        <Button x:Name="FinishSecondary" Style="{StaticResource Secondary}" Content="Done" HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="OnClose"/>
+                    </Grid>
+
+                    <!-- ================= Didn't work ================= -->
+                    <Grid x:Name="ErrorPanel" Visibility="Collapsed" Margin="48,0,48,32">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,40" MaxWidth="540">
+                            <Grid Width="76" Height="76" HorizontalAlignment="Center">
+                                <Ellipse Stroke="{StaticResource ErrorText}" StrokeThickness="1.5"/>
+                                <Path Data="M2,2 L20,20 M20,2 L2,20" Stroke="{StaticResource ErrorText}" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                            <TextBlock x:Name="ErrorTitle" Style="{StaticResource H1}" HorizontalAlignment="Center" Margin="0,24,0,0"/>
+                            <TextBlock Text="Your installed Corion is unchanged." Style="{StaticResource Sub}" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                            <TextBox x:Name="ErrorBody" IsReadOnly="True" TextWrapping="Wrap" TextAlignment="Center" Margin="0,10,0,0" FontSize="13" Background="Transparent" BorderThickness="0"
+                                     Foreground="{StaticResource Muted}" SelectionBrush="#80FFFFFF" CaretBrush="Transparent" AutomationProperties.Name="Why the update stopped"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,28,0,0">
+                                <Button Style="{StaticResource Primary}" Content="Try again" Click="OnCheckAgain" Margin="0,0,12,0"/>
+                                <Button x:Name="CopyButton" Style="{StaticResource Secondary}" Content="Copy details" Click="OnCopyDetails"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Button Style="{StaticResource Secondary}" Content="Close" HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="OnClose"/>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <ApplicationManifest>../../src/Corion.Shell/app.manifest</ApplicationManifest>
+    <FixtureAppPath>../../bin/preview/4.0/win-x64</FixtureAppPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Corion"><HintPath>$(FixtureAppPath)/Corion.dll</HintPath></Reference>
+    <PackageReference Include="CefSharp.Wpf.HwndHost" Version="156.0.300" />
+    <PackageReference Include="QRCoder" Version="1.8.0" />
+    <PackageReference Include="Microsoft.Toolkit.Uwp.Notifications" Version="7.1.3" />
+    <Resource Include="../../assets/brand/*" Link="assets/brand/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../src/Corion.Shell/App.xaml" LogicalName="Corion.Test.AppResources" />
+    <Content Include="$(FixtureAppPath)/assets/**/*"><Link>assets/%(RecursiveDir)%(Filename)%(Extension)</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="../../src/Corion.Shell/Pages/**/*"><Link>Pages/%(RecursiveDir)%(Filename)%(Extension)</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="$(FixtureAppPath)/corion_*.dll"><Link>%(Filename)%(Extension)</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+  </ItemGroup>
+</Project>

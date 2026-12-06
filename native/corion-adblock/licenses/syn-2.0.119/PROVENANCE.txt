@@ -1,0 +1,9 @@
+Package: syn 2.0.119
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/syn/2.0.119
+Source archive: https://crates.io/api/v1/crates/syn/2.0.119/download
+Repository: https://github.com/dtolnay/syn
+Published VCS commit: 3295f9e9841785ac88a5e558c884854d5fb7d67f
+Package authors: "David Tolnay <dtolnay@gmail.com>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

@@ -1,0 +1,10 @@
+Package: rand 0.8.8
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/rand/0.8.8
+Source archive: https://crates.io/api/v1/crates/rand/0.8.8/download
+Repository: https://github.com/rust-random/rand
+Published VCS commit: 572d3b0c176085c485b8fa7818a04b769097bd72
+Package authors: "The Rand Project Developers",
+    "The Rust Project Developers",
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

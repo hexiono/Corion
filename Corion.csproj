@@ -1,0 +1,183 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <RootNamespace>Corion.Shell</RootNamespace>
+    <!-- Program.Main shows the snapshot launch picture before WPF loads (StartupSnapshot.cs). -->
+    <StartupObject>Corion.Shell.Program</StartupObject>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>Corion</AssemblyName>
+    <Version>5.0.0</Version>
+    <AssemblyVersion>5.0.0.0</AssemblyVersion>
+    <FileVersion>5.0.0.0</FileVersion>
+    <InformationalVersion>5.0.0</InformationalVersion>
+    <Company>Coritex Network</Company>
+    <Copyright>Coritex Network</Copyright>
+    <ReleaseName>The new age</ReleaseName>
+    <ApplicationIcon>assets/brand/corion.ico</ApplicationIcon>
+    <ApplicationManifest>src/Corion.Shell/app.manifest</ApplicationManifest>
+    <!-- 5.0-Chromium lean (plan phase 4): smaller managed heap and less JIT memory.
+         Measured 25 Nov 2026: main process 420 -> 385 MB on the start page. -->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
+    <!-- Precompiled code in published builds (installer). 29 Nov 2026, fixed test feed, 3 runs: with the
+         page-first start, page ready 2.24 -> 1.99 s, window shown ~1.35 -> ~1.15 s, RAM the same (in use 94,
+         main 92 MB). Rejected 26 Nov when it measured slower; re-tested on today's build. -->
+    <PublishReadyToRun>true</PublishReadyToRun>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="$(NuGetPackageRoot)microsoft.netcore.app.runtime.win-x64/10.0.14/LICENSE.TXT;$(NuGetPackageRoot)microsoft.netcore.app.runtime.win-x64/10.0.14/THIRD-PARTY-NOTICES.TXT" Link="licenses/DotNet10/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="'$(SelfContained)' == 'true'" />
+    <Content Include="$(NuGetPackageRoot)microsoft.windowsdesktop.app.runtime.win-x64/10.0.14/LICENSE" Link="licenses/Wpf10/LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="'$(SelfContained)' == 'true'" />
+    <Content Include="$(NuGetPackageRoot)cefsharp.common.netcore/156.0.300/LICENSE" Link="licenses/CefSharp.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(NuGetPackageRoot)chromiumembeddedframework.runtime.win-x64/156.0.30/LICENSE.txt" Link="licenses/CEF.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="LICENSE" Link="licenses/Corion.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="packaging/update-helper.ps1" Link="Update/update-helper.ps1" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="packaging/THIRD_PARTY_NOTICES.md" Link="THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="packaging/LEGACY_UNLICENSE.txt" Link="licenses/Legacy-Corion-Unlicense.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="docs/ASSET_CREDITS.md" Link="ASSET_CREDITS.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="packaging/public-corion/PRIVACY.md" Link="licenses/Privacy.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <AssemblyMetadata Include="ReleaseName" Value="$(ReleaseName)" />
+    <AssemblyMetadata Include="CorionEdition" Value="$(CorionEdition)" />
+    <AssemblyMetadata Include="CorionEditionLabel" Value="$(CorionEditionLabel)" />
+    <PackageReference Include="CefSharp.Wpf.HwndHost" Version="156.0.300" />
+    <PackageReference Include="QRCoder" Version="1.8.0" />
+    <PackageReference Include="Microsoft.Toolkit.Uwp.Notifications" Version="7.1.3" />
+    <Content Include="src/Corion.Shell/Vendor/QRCoder/LICENSE.txt" Link="licenses/QRCoder/LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Vendor/QRCoder/NOTICE.md" Link="licenses/QRCoder/NOTICE.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Vendor/WindowsNotifications/*" Link="licenses/WindowsNotifications/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Vendor/WindowsSDK/*" Link="licenses/WindowsSDK/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Pages/release-summary.js;src/Corion.Shell/Pages/release-summary.css" Link="Pages/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <ApplicationDefinition Include="src/Corion.Shell/App.xaml" />
+    <Page Include="src/Corion.Shell/MainWindow.xaml" />
+    <Page Include="src/Corion.Shell/LoginEditorWindow.xaml" />
+    <Page Include="src/Corion.Shell/HistoryPasscodeWindow.xaml" />
+    <Compile Include="src/Corion.Shell/**/*.cs" />
+    <EmbeddedResource Include="src/Corion.Shell/Vendor/Readability/Readability.js" LogicalName="Corion.Reader.Readability.js" />
+    <Content Include="src/Corion.Shell/Vendor/Readability/LICENSE.md" Link="licenses/Readability/LICENSE.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Vendor/Readability/NOTICE.md" Link="licenses/Readability/NOTICE.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Pages/research.html" Link="Pages/research.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Pages/homepage-reference.css;src/Corion.Shell/Pages/home-folders.js;src/Corion.Shell/Pages/home-folders.css;src/Corion.Shell/Pages/ambient-background.js" Link="Pages/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Pages/clock.js;src/Corion.Shell/Pages/clock.css" Link="Pages/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Pages/mods-*.js;src/Corion.Shell/Pages/mods-*.css" Link="Pages/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Pages/reader.html" Link="Pages/reader.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Pages/factcheck.html;src/Corion.Shell/Pages/engines.html;src/Corion.Shell/Pages/hunting.html" Link="Pages/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="assets/site-icons/setup-brave-search.png;assets/site-icons/setup-duckduckgo.png;assets/site-icons/setup-google.png;assets/site-icons/setup-bing.png;assets/site-icons/setup-chrome.png;assets/site-icons/setup-edge.png;assets/site-icons/setup-brave.png;assets/site-icons/setup-firefox.png;assets/site-icons/spotify.ico" Link="Pages/engine-icons/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Pages/hunting-icons/*" Link="Pages/hunting-icons/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Pages/thanks/*" Link="Pages/thanks/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Pages/cave/*.png" Link="Pages/cave/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Pages/lang/*.json" Link="Pages/lang/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Pages/error.html" Link="Pages/error.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Compile Include="packaging/WindowsShortcutIdentity.cs" />
+    <Resource Include="assets/brand/corion-logo.png" />
+    <Resource Include="assets/brand/corion-mark.png" />
+    <Resource Include="assets/brand/corion.ico" />
+    <Resource Include="assets/site-icons/*.ico;assets/site-icons/*.png" />
+    <Content Include="assets/site-icons/README.md" Link="licenses/SuggestionIcons/ASSET_CREDITS.md"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Pages/start.html" Link="Pages/start.html"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Pages/private.html" Link="Pages/private.html"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="assets/backgrounds/PRIVATE_CAVE_CREDITS.md" Link="licenses/Backgrounds/PRIVATE_CAVE_CREDITS.md"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Pages/settings-clean.css" Link="Pages/settings-clean.css" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Pages/settings.html" Link="Pages/settings.html"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="src/Corion.Shell/Pages/release-notes.json" Link="Pages/release-notes.json"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="assets/brand/corion-logo.png" Link="assets/brand/corion-logo.png"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="assets/backgrounds/*.jpg" Link="assets/backgrounds/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="assets/adblock/**/*" Link="assets/adblock/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="native/corion-adblock/licenses/**/*" Link="assets/adblock/native-licenses/licenses/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="native/corion-adblock/LICENSE;native/corion-adblock/THIRD-PARTY-NOTICES.md"
+             Link="assets/adblock/native-licenses/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="native/corion-adblock/target/x86_64-pc-windows-msvc/release/corion_adblock.dll" Link="corion_adblock.dll"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="native/corion-music/target/x86_64-pc-windows-msvc/release/corion_music.dll" Link="corion_music.dll"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="native/corion-music/LICENSE;native/corion-music/VENDOR_NOTICE.md;native/corion-music/licenses/**/*"
+             Link="licenses/MusicRecognition/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="BuildBraveAdblockEngine" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\tools\build-adblock-native.ps1&quot;" />
+  </Target>
+  <Target Name="BuildMusicFingerprint" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\tools\build-music-native.ps1&quot;" />
+  </Target>
+
+  <!-- Native Chromium helper (no .NET in GPU/utility processes). Rebuilt only when its source changes;
+       needs the MSVC Build Tools and the .NET SDK's app-host pack (see native\helper\build-helper.bat). -->
+  <Target Name="BuildNativeHelper" AfterTargets="Build" BeforeTargets="VerifyCefRuntimeOutput" Condition="'$(DesignTimeBuild)' != 'true'"
+          Inputs="native\helper\corion_helper.c;native\helper\corion_helper.manifest;native\helper\corion_helper.rc;native\helper\build-helper.bat;$(MSBuildProjectFullPath)" Outputs="$(TargetDir)CorionHelper.exe">
+    <!-- Second argument: the version shown in the helper's file properties (same as Corion.exe). -->
+    <Exec Command="&quot;$(MSBuildProjectDirectory)\native\helper\build-helper.bat&quot; &quot;$(TargetDir.TrimEnd('\'))&quot; $(FileVersion)" />
+  </Target>
+  <Target Name="PublishNativeHelper" AfterTargets="Publish" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Copy SourceFiles="$(TargetDir)CorionHelper.exe" DestinationFolder="$(PublishDir)" />
+  </Target>
+
+  <!-- MP4 (H.264/AAC): the same CEF as the NuGet runtime package, built from source with the
+       proprietary codecs on GitHub's runners (github.com/hexiono/corion-cef). When its minimal
+       distribution is unpacked in CorionCodecCefDir, its files replace the package's; without it the
+       build keeps the official CEF, which plays no MP4. The version must stay that of the package. -->
+  <PropertyGroup>
+    <CorionCefVersion>156.0.30+g6028375+chromium-156.0.8078.96</CorionCefVersion>
+    <CorionCodecCefDir Condition="'$(CorionCodecCefDir)' == ''">$(LOCALAPPDATA)\CorionDev\cef\codecs\cef_binary_$(CorionCefVersion)_windows64_minimal</CorionCodecCefDir>
+  </PropertyGroup>
+  <Target Name="CollectCodecCef">
+    <ItemGroup>
+      <CodecCefFile Include="$(CorionCodecCefDir)\Release\*.dll;$(CorionCodecCefDir)\Release\*.bin;$(CorionCodecCefDir)\Release\vk_swiftshader_icd.json" />
+      <CodecCefResource Include="$(CorionCodecCefDir)\Resources\**\*" />
+    </ItemGroup>
+  </Target>
+  <Target Name="UseCodecCef" AfterTargets="Build" BeforeTargets="VerifyCefRuntimeOutput" DependsOnTargets="CollectCodecCef"
+          Condition="'$(DesignTimeBuild)' != 'true'">
+    <Message Importance="high" Condition="!Exists('$(CorionCodecCefDir)\Release\libcef.dll')"
+             Text="Corion: no MP4 CEF at $(CorionCodecCefDir); using the official CEF (no MP4)." />
+    <Copy Condition="Exists('$(CorionCodecCefDir)\Release\libcef.dll')" SourceFiles="@(CodecCefFile)" DestinationFolder="$(TargetDir)" />
+    <Copy Condition="Exists('$(CorionCodecCefDir)\Release\libcef.dll')" SourceFiles="@(CodecCefResource)" DestinationFiles="@(CodecCefResource->'$(TargetDir)%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Message Importance="high" Condition="Exists('$(CorionCodecCefDir)\Release\libcef.dll')" Text="Corion: MP4 CEF $(CorionCefVersion) copied in." />
+  </Target>
+  <Target Name="PublishCodecCef" AfterTargets="Publish" DependsOnTargets="CollectCodecCef"
+          Condition="'$(DesignTimeBuild)' != 'true' And Exists('$(CorionCodecCefDir)\Release\libcef.dll')">
+    <Copy SourceFiles="@(CodecCefFile)" DestinationFolder="$(PublishDir)" />
+    <Copy SourceFiles="@(CodecCefResource)" DestinationFiles="@(CodecCefResource->'$(PublishDir)%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+
+  <!-- The NuGet targets copy the pinned CEF runtime. Fail a normal build if
+       its runnable output is incomplete instead of silently shipping it. -->
+  <Target Name="VerifyCefRuntimeOutput" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <RequiredCefFile Include="$(TargetDir)libcef.dll;$(TargetDir)CefSharp.BrowserSubprocess.exe;$(TargetDir)CorionHelper.exe;$(TargetDir)icudtl.dat;$(TargetDir)resources.pak;$(TargetDir)locales/en-US.pak;$(TargetDir)Pages/clock.js;$(TargetDir)Pages/clock.css;$(TargetDir)Pages/start.html;$(TargetDir)Pages/settings.html;$(TargetDir)Pages/error.html" />
+      <RequiredCefFile Include="$(TargetDir)Pages/research.html;$(TargetDir)Pages/reader.html;$(TargetDir)Pages/factcheck.html;$(TargetDir)Pages/engines.html;$(TargetDir)licenses/Readability/LICENSE.md;$(TargetDir)licenses/Readability/NOTICE.md;$(TargetDir)assets/brand/corion-logo.png;$(TargetDir)assets/backgrounds/bhimbetka-hunt.jpg;$(TargetDir)assets/backgrounds/bhimbetka-horse.jpg;$(TargetDir)assets/backgrounds/bhimbetka-boar.jpg" />
+      <RequiredCefFile Include="$(TargetDir)corion_adblock.dll;$(TargetDir)assets/adblock/manifest.json;$(TargetDir)assets/adblock/resources.json;$(TargetDir)assets/adblock/native-licenses/LICENSE" />
+      <RequiredCefFile Include="$(TargetDir)corion_music.dll;$(TargetDir)licenses/MusicRecognition/LICENSE;$(TargetDir)licenses/MusicRecognition/VENDOR_NOTICE.md;$(TargetDir)Pages/private.html;$(TargetDir)assets/backgrounds/private-cave.jpg;$(TargetDir)licenses/Backgrounds/PRIVATE_CAVE_CREDITS.md" />
+      <RequiredCefFile Include="$(TargetDir)QRCoder.dll;$(TargetDir)licenses/QRCoder/LICENSE.txt;$(TargetDir)Pages/release-notes.json;$(TargetDir)Microsoft.Toolkit.Uwp.Notifications.dll;$(TargetDir)Microsoft.Windows.SDK.NET.dll;$(TargetDir)WinRT.Runtime.dll;$(TargetDir)licenses/WindowsNotifications/LICENSE.md;$(TargetDir)licenses/WindowsSDK/SDK-LICENSE.rtf;$(TargetDir)licenses/WindowsSDK/CSWINRT-LICENSE.txt" />
+    </ItemGroup>
+    <Error Text="Required Corion runtime file missing: %(RequiredCefFile.Identity)"
+           Condition="!Exists('%(RequiredCefFile.Identity)')" />
+  </Target>
+</Project>

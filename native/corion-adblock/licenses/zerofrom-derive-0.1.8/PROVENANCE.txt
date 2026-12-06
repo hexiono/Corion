@@ -1,0 +1,9 @@
+Package: zerofrom-derive 0.1.8
+Declared license expression: Unicode-3.0
+Source crate: https://crates.io/crates/zerofrom-derive/0.1.8
+Source archive: https://crates.io/api/v1/crates/zerofrom-derive/0.1.8/download
+Repository: https://github.com/unicode-org/icu4x
+Published VCS commit: ce235d80cf7cbd028e8bd59920420e1203b205b3
+Package authors: "Manish Goregaokar <manishsmail@gmail.com>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

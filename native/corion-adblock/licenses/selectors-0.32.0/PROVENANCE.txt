@@ -1,0 +1,11 @@
+Package: selectors 0.32.0
+Declared license expression: MPL-2.0
+Source crate: https://crates.io/crates/selectors/0.32.0
+Source archive: https://crates.io/api/v1/crates/selectors/0.32.0/download
+Repository: https://github.com/servo/stylo
+Published VCS commit: 4ba7bdb4040a909bf3d6e326b229602c93014618
+Package authors: "The Servo Project Developers"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.
+The published crate declares MPL-2.0 and contains per-file MPL-2.0 notices but no standalone license text. LICENSE-MPL-2.0.txt supplies the complete standard Mozilla Public License 2.0 text, identical to the text bundled with adblock 0.13.3.
+Upstream per-file notice: This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.

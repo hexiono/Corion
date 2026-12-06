@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "channel": "development",
+  "appVersion": 2.0,
+  "displayName": "Development Preview",
+  "publishedUtc": "2026-10-11T00:00:00Z",
+  "releaseNotes": "Corion 2.00 is under development. The first preview adds profiles, study sessions, protected recovery, animated shortcut covers, research trails, phone QR sharing and a manual Updates page. Remaining planned features and live checks are not complete. Installer not published for this preview.",
+  "artifacts": []
+}

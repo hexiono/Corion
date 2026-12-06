@@ -1,0 +1,10 @@
+Package: new_debug_unreachable 1.0.6
+Declared license expression: MIT
+Source crate: https://crates.io/crates/new_debug_unreachable/1.0.6
+Source archive: https://crates.io/api/v1/crates/new_debug_unreachable/1.0.6/download
+Repository: https://github.com/mbrubeck/rust-debug-unreachable
+Published VCS commit: 4b3fa6e0b6d728ed2018690e087a440dd29e7d06
+Package authors: "Matt Brubeck <mbrubeck@limpet.net>",
+    "Jonathan Reem <jonathan.reem@gmail.com>",
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

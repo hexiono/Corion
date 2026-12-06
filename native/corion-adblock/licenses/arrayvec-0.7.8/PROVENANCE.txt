@@ -1,0 +1,9 @@
+Package: arrayvec 0.7.8
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/arrayvec/0.7.8
+Source archive: https://crates.io/api/v1/crates/arrayvec/0.7.8/download
+Repository: https://github.com/bluss/arrayvec
+Published VCS commit: 0cb664cf505844348538230479b0040b44f3faf1
+Package authors: "bluss"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

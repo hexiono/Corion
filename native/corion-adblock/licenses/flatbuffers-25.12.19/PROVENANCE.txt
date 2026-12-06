@@ -1,0 +1,16 @@
+Package: flatbuffers 25.12.19
+Declared license expression: Apache-2.0
+Source crate: https://crates.io/crates/flatbuffers/25.12.19
+Source archive: https://crates.io/api/v1/crates/flatbuffers/25.12.19/download
+Repository: https://github.com/google/flatbuffers
+Published VCS commit: 7e163021e59cca4f8e1e35a7c828b5c6b7915953
+Package authors: "Robert Winslow <hello@rwinslow.com>",
+    "FlatBuffers Maintainers",
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.
+The published crate omits its Apache license file. LICENSE-APACHE.txt is from the exact upstream VCS commit recorded in .cargo_vcs_info.json:
+https://raw.githubusercontent.com/google/flatbuffers/7e163021e59cca4f8e1e35a7c828b5c6b7915953/LICENSE
+Copyright notices preserved from the published Rust runtime sources:
+Copyright 2018 Google Inc. All rights reserved.
+Copyright 2020 Google Inc. All rights reserved.
+Copyright 2021 Google Inc. All rights reserved.

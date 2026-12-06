@@ -1,0 +1,9 @@
+Package: either 1.19.0
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/either/1.19.0
+Source archive: https://crates.io/api/v1/crates/either/1.19.0/download
+Repository: https://github.com/rayon-rs/either
+Published VCS commit: 1e4326df5972eb4a0ced66cb3b67fa0c5aca8493
+Package authors: 
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

@@ -1,0 +1,9 @@
+Package: log 0.4.34
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/log/0.4.34
+Source archive: https://crates.io/api/v1/crates/log/0.4.34/download
+Repository: https://github.com/rust-lang/log
+Published VCS commit: 8034743dd9d7f7583bd9a670271483d176130911
+Package authors: "The Rust Project Developers"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

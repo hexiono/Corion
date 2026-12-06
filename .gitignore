@@ -1,0 +1,56 @@
+# Local design companion sessions and credentials
+.superpowers/
+.worktrees/
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+
+# Build / IDE output
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+.tools/
+dist/
+native/**/target/
+
+# Runtime profile and session data
+SessionCache/
+Profiles/
+logs/
+*.log
+
+# Reproducible product-film recordings and local render state
+videos/**/assets/footage/
+videos/**/assets/fonts/
+videos/**/.media/
+videos/**/.hyperframes/
+videos/**/renders/
+videos/**/node_modules/
+videos/**/audio_meta.json
+videos/**/caption_groups.json
+videos/**/assets/*.mp4
+videos/**/capture/assets/
+videos/**/assets/voice/
+videos/**/audio_engine_meta.json
+
+# HyperFrames local editor caches
+videos/**/.thumbnails/
+videos/**/.waveform-cache/
+
+# Trailer revision audio assets
+videos/**/assets/voice-female/
+videos/**/assets/score/
+videos/**/audio_meta_v2.json
+
+videos/**/__pycache__/
+
+# Local engine-compatibility test runtime copies
+tests/**/bin156/
+tests/**/obj156/
+
+# Separate git repository for the product website
+websites/corion-next/

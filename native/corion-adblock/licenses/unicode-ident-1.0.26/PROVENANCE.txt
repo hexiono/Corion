@@ -1,0 +1,9 @@
+Package: unicode-ident 1.0.26
+Declared license expression: (MIT OR Apache-2.0) AND Unicode-3.0
+Source crate: https://crates.io/crates/unicode-ident/1.0.26
+Source archive: https://crates.io/api/v1/crates/unicode-ident/1.0.26/download
+Repository: https://github.com/dtolnay/unicode-ident
+Published VCS commit: 48771a67a73f7e14ce802aaeee16770ba661035b
+Package authors: "David Tolnay <dtolnay@gmail.com>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

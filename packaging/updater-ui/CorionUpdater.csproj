@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Corion Updater: the setup-style window that updates an installed Corion.
+    It checks the signed feed on corion.space (same RSA key and checks as the browser,
+    AutomaticUpdateSecurity.cs), downloads the setup, verifies its SHA-256, waits for
+    Corion to close normally, runs the tested setup silently and reopens Corion.
+    Ships next to Corion.exe; it runs on the same .NET runtime Corion already needs.
+    tools/build-installer.ps1 publishes it into the installer payload.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>CorionUpdater</AssemblyName>
+    <RootNamespace>CorionUpdater</RootNamespace>
+    <ApplicationIcon>..\..\assets\brand\corion.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>Corion Updater</Product>
+    <Company>Coritex Network</Company>
+    <AssemblyTitle>Corion Updater</AssemblyTitle>
+    <Description>Corion Updater</Description>
+    <Copyright>Coritex Network</Copyright>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\Corion.Shell\AutomaticUpdateSecurity.cs" Link="Shared\AutomaticUpdateSecurity.cs" />
+    <Compile Include="..\..\src\Corion.Shell\AutomaticUpdateKey.cs" Link="Shared\AutomaticUpdateKey.cs" />
+    <Compile Include="..\..\src\Corion.Shell\Art\CaveMan.cs;..\..\src\Corion.Shell\Art\CavePoses.cs" Link="Shared\%(Filename)%(Extension)" />
+    <Resource Include="..\..\assets\brand\corion-logo.png" Link="corion-logo.png" />
+    <!-- Cave paintings and the caveman mark from the Corion 5.0 Setup (Corion-Setup-5/assets). -->
+    <Resource Include="assets\*.jpg;assets\*.png" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

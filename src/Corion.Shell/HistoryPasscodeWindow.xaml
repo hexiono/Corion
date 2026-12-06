@@ -1,0 +1,31 @@
+<Window x:Class="Corion.Shell.HistoryPasscodeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Search History — Corion" Icon="/assets/brand/corion.ico" Width="390" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="#101010" Foreground="#F5F5F5" FontFamily="Segoe UI" FontSize="13">
+    <Window.Resources>
+        <Style TargetType="PasswordBox"><Setter Property="Background" Value="#181818"/><Setter Property="Foreground" Value="#F5F5F5"/><Setter Property="CaretBrush" Value="#F5F5F5"/><Setter Property="BorderBrush" Value="#333333"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="9,7"/><Setter Property="FontSize" Value="18"/><Setter Property="MaxLength" Value="5"/><Setter Property="InputMethod.IsInputMethodEnabled" Value="False"/></Style>
+        <Style TargetType="Label"><Setter Property="Foreground" Value="#AAAAAA"/><Setter Property="Padding" Value="0,0,0,5"/></Style>
+        <Style TargetType="Button" BasedOn="{StaticResource FrameButton}"><Setter Property="FontFamily" Value="Segoe UI"/><Setter Property="MinWidth" Value="88"/><Setter Property="Height" Value="32"/><Setter Property="Padding" Value="12,0"/><Setter Property="Background" Value="#222222"/></Style>
+    </Window.Resources>
+    <StackPanel Margin="20">
+        <TextBlock x:Name="Heading" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12"/>
+        <StackPanel x:Name="CurrentGroup" Margin="0,0,0,12">
+            <Label x:Name="CurrentLabel" Content="_Current passcode" Target="{Binding ElementName=CurrentBox}"/>
+            <PasswordBox x:Name="CurrentBox" PreviewTextInput="DigitsOnly" AutomationProperties.Name="Current 5-digit history passcode"/>
+        </StackPanel>
+        <StackPanel x:Name="NewGroup">
+            <Label Content="_New passcode" Target="{Binding ElementName=NewBox}"/>
+            <PasswordBox x:Name="NewBox" PreviewTextInput="DigitsOnly" AutomationProperties.Name="New 5-digit history passcode"/>
+            <Label Content="_Confirm passcode" Target="{Binding ElementName=ConfirmBox}" Margin="0,12,0,0"/>
+            <PasswordBox x:Name="ConfirmBox" PreviewTextInput="DigitsOnly" AutomationProperties.Name="Confirm 5-digit history passcode"/>
+        </StackPanel>
+        <TextBlock Text="Enter exactly 5 digits. Address-bar recent searches stay visible." Foreground="#AAAAAA" TextWrapping="Wrap" FontSize="12" Margin="0,12,0,0"/>
+        <TextBlock x:Name="ErrorMessage" Foreground="#E9B48B" TextWrapping="Wrap" Margin="0,10,0,0" AutomationProperties.LiveSetting="Polite"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button x:Name="CancelButton" Content="Cancel" IsCancel="True" Margin="0,0,8,0"/>
+            <Button x:Name="SubmitButton" IsDefault="True" Click="SubmitClick"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

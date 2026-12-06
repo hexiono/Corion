@@ -1,0 +1,59 @@
+﻿.corion-clock-shell {
+  --clock-diameter: 200px;
+  --clock-face-color: #181818;
+  --clock-hand-color: #f5f5f5;
+  --clock-accent-color: #a77348;
+  --clock-face-opacity: 1;
+  position: relative;
+  box-sizing: border-box;
+  width: min(var(--clock-diameter), calc(100vw - 64px));
+  aspect-ratio: 1;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--clock-face-color);
+  color: var(--clock-hand-color);
+  isolation: isolate;
+  filter: drop-shadow(0 6px 14px #0004);
+}
+.corion-clock-shell[hidden],
+.corion-clock-host .corion-clock-digital[hidden],
+.corion-clock-media[hidden] { display: none !important; }
+.corion-clock-shell[data-style="watch"] {
+  border: 9px solid #a3a19c;
+  box-shadow: 0 0 0 1px #43433f, inset 0 0 0 2px #282b2a, inset 0 0 12px #0009;
+  outline: 2px solid #d2cec4;
+  outline-offset: -5px;
+}
+.corion-clock-shell[data-style="wall"] {
+  border: 3px solid var(--clock-accent-color);
+  box-shadow: inset 0 0 0 3px #ffffff13;
+}
+.corion-clock-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  opacity: var(--clock-face-opacity);
+}
+.corion-clock-face .corion-clock-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.corion-clock-dial { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
+.corion-clock-tick { stroke: var(--clock-hand-color); stroke-width: 1; opacity: .5; }
+.corion-clock-tick-major { stroke-width: 2; opacity: .9; }
+.corion-clock-number { fill: var(--clock-hand-color); font: 500 13px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.corion-clock-hand { stroke: var(--clock-hand-color); stroke-linecap: round; }
+.corion-clock-hand-hour { stroke-width: 6; }
+.corion-clock-hand-minute { stroke-width: 3.5; }
+.corion-clock-hand-second { stroke: var(--clock-accent-color); stroke-width: 1.5; }
+.corion-clock-pin { fill: var(--clock-accent-color); stroke: var(--clock-face-color); stroke-width: 1; }
+@media (forced-colors: active) {
+  .corion-clock-shell { border-color: CanvasText; outline-color: CanvasText; --clock-hand-color: CanvasText !important; --clock-accent-color: Highlight !important; --clock-face-color: Canvas !important; }
+  .corion-clock-face { opacity: .15; }
+}

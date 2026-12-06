@@ -1,0 +1,9 @@
+Package: displaydoc 0.2.7
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/displaydoc/0.2.7
+Source archive: https://crates.io/api/v1/crates/displaydoc/0.2.7/download
+Repository: https://github.com/yaahc/displaydoc
+Published VCS commit: 20016487354a96b22a7b97974483ae4f51a1bddc
+Package authors: "Jane Lusby <jlusby@yaah.dev>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

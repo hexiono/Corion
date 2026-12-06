@@ -1,0 +1,65 @@
+const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');const http=require('node:http');
+const {chromium}=require(path.resolve('.tools/mods-ui-check/node_modules/playwright-core'));
+const root=process.cwd(),preferences=JSON.parse(fs.readFileSync('obj/mods-check/preferences.json','utf8'));
+const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://localhost'),target=path.resolve(root,url.pathname.startsWith('/Pages/')?'src/Corion.Shell'+url.pathname:'.'+url.pathname);if(!target.startsWith(root+path.sep)){res.writeHead(403);return res.end();}fs.readFile(target,(error,data)=>{if(error){res.writeHead(404);return res.end();}res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg'})[path.extname(target)]||'application/octet-stream');res.end(data);});});
+(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',args:['--no-first-run']});
+ try{
+  const page=await browser.newPage({viewport:{width:1400,height:950}}),errors=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.addInitScript(()=>{window.testMessages=[];window.CefSharp={PostMessage:message=>window.testMessages.push(message)};});
+  await page.goto('http://127.0.0.1:'+server.address().port+'/Pages/start.html');
+  const documentId=await page.evaluate(()=>window.corionPresentation.documentId);
+  const shortcuts={schemaVersion:2,revision:1,decks:[{id:'default',name:'Quick links'}],selectedDeck:'default',folders:[{id:'folder',name:'Research',deckId:'default',appearance:{kind:'icon'},showInSidebar:false}],links:[{id:'first',name:'First',url:'https://example.com/',deckId:'default',appearance:{kind:'icon'}},{id:'second',name:'Second',url:'https://example.org/',deckId:'default',appearance:{kind:'icon'}}]};
+  const baseline=structuredClone(preferences);baseline.customization={schemaVersion:1,positions:[{id:'first',x:.1,y:.2},{id:'second',x:.25,y:.2},{id:'folder',x:.4,y:.2},{id:'hero',x:.4,y:.58},{id:'clock',x:.05,y:.8}],sizes:[],shortcuts:[],toolbarIcons:[],defaultShape:'soft',gridSnap:true,musicWidgetHidden:false,musicWidgetLayout:{x:.1,y:.4,width:.2,height:.25},tabSkin:{image:'',video:'',dim:.65}};
+  await page.evaluate(({documentId,shortcuts})=>{window.testShortcuts=shortcuts;window.corionDashboard.receiveShortcutMedia({documentId,requestId:'test',status:'snapshot',document:shortcuts,assets:[],readOnly:false});window.corionDashboard.setActive(true);},{documentId,shortcuts});
+  assert.ok(await page.evaluate(()=>!!window.corionHomeFolders),'actual homepage loads its folder module');
+  const reload=async()=>{await page.evaluate(({documentId,shortcuts,preferences})=>window.corionModsEditor.receive({documentId,token:'resize-check',sidebarOpen:true,sidebarWidth:220,musicWidgetViewport:{x:0,y:.12,width:1,height:.88},musicWidgetMinimum:{width:260/1400,height:260/950},preferences,shortcuts,assets:[],icons:[],busy:false,saving:false,replaceDraft:true,clientRevision:0,dirty:false}),{documentId,shortcuts,preferences:baseline});await page.waitForSelector('.mods-inspector');};
+  const snapshot=()=>page.evaluate(()=>JSON.parse(window.corionModsEditor.snapshot()));
+  const select=async selector=>{const box=await page.locator(selector).boundingBox();await page.mouse.click(box.x+box.width/2,box.y+Math.min(20,box.height/2));};
+  const dragCorner=async(corner,dx,dy,alt=true,end=true)=>{const box=await page.locator('.mods-resize-handle[data-resize-corner="'+corner+'"]').boundingBox();if(alt)await page.keyboard.down('Alt');await page.mouse.move(box.x+6,box.y+6);await page.mouse.down();await page.mouse.move(box.x+6+dx,box.y+6+dy,{steps:5});if(end){await page.mouse.up();if(alt)await page.keyboard.up('Alt');}};
+
+
+  await page.evaluate(()=>window.corionDashboard.openHomepageCustomization());
+  const edit=await page.evaluate(()=>window.testMessages.findLast(message=>message.type==='corion.shortcuts.homepage.edit.open'));
+  assert.ok(edit,'homepage context customization must send the dedicated live editor action');
+  assert.equal(edit.documentId,documentId);
+  await reload();
+  await page.getByLabel('Clock style',{exact:true}).selectOption('watch');
+  assert.equal(await page.locator('.corion-clock-shell:not([hidden])').count(),1);
+  assert.equal((await snapshot()).customization.clock.style,'watch');
+  const dial=await page.locator('.corion-clock-shell').boundingBox(),date=await page.locator('#clock-date').boundingBox();assert.ok(date.y>=dial.y+dial.height,'date follows analog face without overlap');
+  await page.getByLabel('Clock numbers',{exact:true}).uncheck();assert.equal((await snapshot()).customization.clock.showNumbers,false);
+  await page.getByLabel('Clock face diameter',{exact:true}).evaluate(input=>{input.value='260';input.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(Math.round((await page.locator('.corion-clock-shell').boundingBox()).width),260);
+  await page.getByLabel('Canvas element',{exact:true}).selectOption('wordmark');
+  await page.getByLabel('Element text size',{exact:true}).evaluate(input=>{input.value='48';input.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await page.locator('.wordmark').evaluate(el=>getComputedStyle(el).fontSize),'48px');
+  await page.getByLabel('Hide selected element',{exact:true}).check();assert.equal(await page.locator('.wordmark').evaluate(el=>el.classList.contains('mods-element-ghost')),true);
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  const save=await page.evaluate(()=>window.testMessages.findLast(m=>m.action==='save'));
+  assert.equal(JSON.parse(save.json).customization.clock.size,260);assert.equal(JSON.parse(save.json).customization.elements.find(e=>e.id==='wordmark').hidden,true);
+  const config=JSON.parse(save.json).customization;
+  await page.evaluate(config=>{window.corionModsEditor.close();window.corionModsEditor.applySaved({configuration:config,assets:[]});},config);
+  assert.equal(await page.locator('.wordmark').isVisible(),false,'saved hidden element retains its state outside edit mode');
+  await page.evaluate(()=>window.corionDashboard.setActive(false));
+  const paused=await page.evaluate(()=>window.corionModsEditor.clockState());assert.equal(paused.scheduled,false);
+  await page.evaluate(()=>window.corionDashboard.setActive(true));
+  await page.screenshot({path:'obj/update-320/home-clock-editor.png'});
+  await reload();
+  const dragElement=async(selector,dx,dy)=>{const b=await page.locator(selector).boundingBox();await page.keyboard.down('Alt');await page.mouse.move(b.x+b.width/2,b.y+Math.min(10,b.height/2));await page.mouse.down();await page.mouse.move(b.x+b.width/2+dx,b.y+Math.min(10,b.height/2)+dy,{steps:6});await page.mouse.up();await page.keyboard.up('Alt');};
+  const logoBefore=await page.locator('#home-logo .logo').boundingBox(),wordBefore=await page.locator('.wordmark').boundingBox();
+  await dragElement('.wordmark',60,35);const wordAfter=await page.locator('.wordmark').boundingBox();assert.ok(Math.abs(wordAfter.x-wordBefore.x-60)<2&&Math.abs(wordAfter.y-wordBefore.y-35)<2,'wordmark accepts real pointer dragging independently');assert.deepEqual(await page.locator('#home-logo .logo').boundingBox(),logoBefore,'independent child movement preserves logo flow');
+  const searchFont=await page.locator('#search-input').evaluate(el=>getComputedStyle(el).fontSize);
+  await page.getByLabel('Canvas element',{exact:true}).selectOption('search');await page.getByLabel('Element text size',{exact:true}).evaluate(input=>{input.value='32';input.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await page.locator('#search-input').evaluate(el=>getComputedStyle(el).fontSize),'32px');await page.getByRole('button',{name:'Reset element appearance',exact:true}).click();assert.equal(await page.locator('#search-input').evaluate(el=>getComputedStyle(el).fontSize),searchFont,'search reset restores its original input typography');
+  await page.getByLabel('Clock style',{exact:true}).selectOption('watch');await page.evaluate(()=>window.corionModsEditor.selectItem('clock'));
+  const oldDial=await page.locator('.corion-clock-shell').boundingBox();await page.getByRole('spinbutton',{name:'Width (px)',exact:true}).fill('230');await page.getByRole('spinbutton',{name:'Width (px)',exact:true}).press('Tab');assert.equal((await snapshot()).customization.clock.size,230);assert.ok(Math.round((await page.locator('.corion-clock-shell').boundingBox()).width)>Math.round(oldDial.width),'analog resize controls change the visible face');
+  await page.getByLabel('Canvas element',{exact:true}).selectOption('notice');await page.getByLabel('Aspect ratio lock',{exact:true}).uncheck();await page.getByRole('spinbutton',{name:'Width (px)',exact:true}).fill('700');await page.getByRole('spinbutton',{name:'Width (px)',exact:true}).press('Tab');assert.equal(Math.round((await page.locator('.build-notice').boundingBox()).width),700,'notice size overrides inherited max-width');await page.getByRole('button',{name:'Reset size',exact:true}).click();assert.equal(Math.round((await page.locator('.build-notice').boundingBox()).width),280,'reset restores original notice width');
+  await page.getByLabel('Canvas element',{exact:true}).selectOption('decks');assert.equal(await page.locator('#deck-switcher').isVisible(),true,'deck selector can be edited even when only one deck exists');
+  await page.getByLabel('Clock style',{exact:true}).selectOption('wall');
+  await page.getByRole('button',{name:'Import clock design',exact:true}).click();assert.equal(JSON.parse((await page.evaluate(()=>window.testMessages.findLast(m=>m.action==='import'))).json).target,'clockDesign');
+  await page.getByRole('button',{name:'Export clock design',exact:true}).click();assert.ok(await page.evaluate(()=>window.testMessages.some(m=>m.action==='clock.export')));
+  await page.evaluate(()=>window.corionModsEditor.close());assert.equal(await page.locator('.corion-clock-shell').getAttribute('data-style'),'watch','Cancel restores saved clock face');
+  assert.deepEqual(errors,[]);console.log('PASS: real homepage shortcut action opens native live Mods editor route');
+ } finally {await browser.close();await new Promise(resolve=>server.close(resolve));}
+})().catch(error=>{console.error(error);process.exitCode=1;});

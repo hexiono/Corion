@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-private="true">
+<head>
+  <script>/* Corion bridge: CefSharp.PostMessage when page processes run without .NET (PageScriptBridge.cs) */(()=>{if(window.CefSharp&&window.CefSharp.PostMessage)return;const q=[];let t=0;const flush=()=>{const f=window.__corionPost;if(typeof f!=='function')return false;while(q.length)f(q.shift());return true;};const post=m=>{q.push(JSON.stringify(m===undefined?null:m));if(!flush()&&!t)t=setInterval(()=>{if(flush()){clearInterval(t);t=0;}},20);};window.CefSharp=Object.assign(window.CefSharp||{},{PostMessage:post,postMessage:post});window.cefSharp=window.CefSharp;})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Private Tab · Corion</title>
+  <script>/* twin of Pages/mods-ui-options.js (this CSP blocks script files) */ document.documentElement.setAttribute('data-ui-plain', ''); /* privateTorch: false since the plain look */</script>
+  <link rel="preload" as="image" href="../assets/backgrounds/private-cave.jpg">
+  <style>
+    html, body { margin: 0; min-height: 100%; background-color: #101010; color: #F5F5F5; }
+    * { box-sizing: border-box; }
+    body { font-family: "Segoe UI", Arial, sans-serif; }
+    .cave { position: fixed; inset: 0; background: url("../assets/backgrounds/private-cave.jpg") center / cover no-repeat; }
+    .cave::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(5, 9, 14, .70), rgba(5, 9, 14, .70)); }
+    main { position: relative; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
+    .identity { width:min(100%,740px); text-align:center; }
+    .logo { width: clamp(112px, 11vw, 160px); height: auto; display: block; margin: 0 auto 16px; }
+    h1 { margin: 0; font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: .22em; padding-left: .22em; line-height: 1.2; text-shadow: 0 2px 6px rgba(0, 0, 0, .4); }
+    .private-label { margin: 14px 0 0; font-size: 18px; font-weight: 400; letter-spacing: .04em; color: #D5D9DD; }
+    .search { display:flex; align-items:center; gap:14px; width:100%; min-height:56px; margin-top:28px; border-radius:28px; padding:0 22px; }
+    .search svg { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.6; }
+    .search input { flex:1; min-width:0; height:54px; border:0; outline:0; font:16px "Segoe UI",Arial,sans-serif; }
+    .privacy-note { max-width:500px; margin:20px auto 0; font-size:12px; line-height:1.6; color:#C2C3C6; }
+    .search-status { min-height:18px; font-size:12px; color:#EEE; }
+    @media (max-height:600px) { .logo { width:94px; } .search { margin-top:18px; } }
+    .credit { position: fixed; left: 20px; bottom: 14px; margin: 0; max-width: calc(100% - 40px); font-size: 10px; line-height: 1.4; color: #AAAAAA; }
+    @media (forced-colors: active) { .cave { display: none; } .private-label, .credit { color: CanvasText; } }
+  </style>
+  <link rel="stylesheet" href="homepage-reference.css">
+  <style>
+    /* ===== UI preview: private tab rebuilt to match the new start page and the installer. ===== */
+    body { font-family: "Segoe UI Variable Text", "Segoe UI", Arial, sans-serif; }
+    .cave::after { background: radial-gradient(120% 90% at 50% 40%, rgba(8,8,10,.55), rgba(6,6,8,.88)); }
+    .identity { width: min(100%, 640px); }
+    .badge { display: inline-grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 18px; border-radius: 18px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(16px); box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+    .badge svg { width: 26px; height: 26px; fill: none; stroke: #F5F5F5; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .logo { width: clamp(84px, 8vw, 112px); margin-bottom: 10px; }
+    h1 { font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; letter-spacing: .26em; }
+    .private-label { display: inline-flex; align-items: center; gap: 8px; margin: 14px auto 0; padding: 5px 14px 6px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      letter-spacing: .02em; color: #F5F5F5; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(12px); }
+    .private-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #E0A774; box-shadow: 0 0 0 4px rgba(224,167,116,.18); }
+    .search { min-height: 62px; margin-top: 26px; padding: 0 22px; border-radius: 22px; border: 1px solid rgba(255,255,255,.1) !important;
+      background: rgba(20,20,20,.9) !important; backdrop-filter: blur(20px); box-shadow: 0 18px 50px rgba(0,0,0,.45) !important; color: #EDEDED; }
+    .search:focus-within { border-color: rgba(255,255,255,.2) !important; }
+    .search input { height: 60px; background: transparent !important; color: #F5F5F5 !important; font-size: 16px; }
+    .search input:focus-visible { outline: none; }
+    .search input::placeholder { color: rgba(255,255,255,.6); }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; text-align: left; }
+    .fact { padding: 14px 14px 13px; border-radius: 16px; background: rgba(18,18,18,.66); border: 1px solid rgba(255,255,255,.09); backdrop-filter: blur(16px); }
+    .fact svg { width: 18px; height: 18px; margin-bottom: 8px; fill: none; stroke: #F5F5F5; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .fact strong { display: block; font-size: 13px; font-weight: 600; color: #F5F5F5; }
+    .fact span { display: block; margin-top: 3px; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,.62); }
+    .privacy-note { display: none; }
+    .sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; padding: 0; border: 0; }
+    .private-label.sr-only::before { display: none; }
+    .wordmark { margin-bottom: 4px; }
+    .credit { color: rgba(255,255,255,.45); }
+    @media (max-width: 620px) { .facts { grid-template-columns: 1fr; } }
+    @media (max-height: 640px) { .logo, .badge { display: none; } .facts { margin-top: 14px; } }
+    /* No mouse torch (dark cave, flame following the pointer) since 6 Dec 2026. */
+    /* 6 Dec 2026: CORION drawn like the start page (start.html #home-logo): logo beside it, heavy Segoe letters filled with the cave painting. */
+    #home-logo { display: flex; align-items: center; justify-content: center; gap: 22px; margin-bottom: 4px; }
+    #home-logo .logo { width: clamp(72px, 7vw, 100px); height: clamp(72px, 7vw, 100px); margin: 0; flex: 0 0 auto; }
+    #home-logo .wordmark { margin: 0 -.1em 0 0; padding: 0; font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; font-weight: 900;
+      font-size: clamp(64px, 7.4vw, 118px); letter-spacing: .1em; line-height: 1; color: transparent;
+      background: url(../assets/backgrounds/bhimbetka-horse-1920.jpg) center / cover; -webkit-background-clip: text; background-clip: text;
+      -webkit-text-stroke: 1.5px rgba(243,238,228,.9); text-shadow: none; filter: drop-shadow(0 4px 14px rgba(0,0,0,.7)); }
+    :root[data-contrast="high"] #home-logo .wordmark { background: none; color: #fff; -webkit-text-stroke: 0; }
+    @media (forced-colors: active) { #home-logo .wordmark { background: none; color: CanvasText; -webkit-text-stroke: 0; filter: none; } }
+    @media (max-height: 640px) { #home-logo .wordmark { font-size: 56px; } }
+  </style>
+  <link rel="stylesheet" href="mods-plain.css">
+</head>
+<body>
+  <div class="cave" aria-hidden="true"></div>
+  <main>
+    <section class="identity" aria-label="Corion private homepage">
+      <div id="home-logo">
+      <svg class="logo" viewBox="135 116 226 260" width="130" height="130" aria-hidden="true" focusable="false"><image href="../assets/brand/corion-logo.png" width="500" height="500"/></svg>
+      <h1 class="wordmark">CORION</h1>
+      </div>
+      <p class="private-label sr-only">Private tab</p>
+      <form id="private-search" class="search" role="search" aria-label="Private search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input id="private-query" type="search" placeholder="Search privately or enter an address" aria-label="Search privately or enter an address" maxlength="2048" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      </form>
+      <ul class="facts" aria-label="What private tabs do">
+        <li class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg><strong>Not saved</strong><span>History, cookies and form data are gone when you close it.</span></li>
+        <li class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><strong>Still visible</strong><span>Websites, your school or work and your network can see activity.</span></li>
+        <li class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-4.6 8.1-8 10-3.4-1.9-8-5-8-10V6Z"/><path d="m8.5 11.5 2.3 2.3 4.7-4.6"/></svg><strong>Shield works here</strong><span>With Shield on, ads and trackers are blocked. Saved logins stay out.</span></li>
+      </ul>
+      <p class="privacy-note">This tab uses a temporary session. Corion does not save its browsing history.<br>Websites and your network can still see your activity.</p>
+      <p id="private-status" class="search-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <p class="credit">Postojna Cave, Slovenia · Szilas · CC0</p>
+  <script>
+    (() => {
+      'use strict';
+      const documentId = crypto.randomUUID();
+      let ready = false;
+      let composing = false;
+      const input = document.getElementById('private-query');
+      window.corionPrivate = Object.freeze({ applyPreferences(values = {}) {
+        if (typeof values.provider === 'string' && values.provider.length <= 40) {
+          input.placeholder = 'Search privately with ' + values.provider + ' or enter address';
+          input.setAttribute('aria-label', input.placeholder);
+        }
+        document.documentElement.dataset.contrast = values.contrast === 'high' ? 'high' : 'normal';
+      }});
+      input.addEventListener('compositionstart', () => composing = true);
+      input.addEventListener('compositionend', () => composing = false);
+      document.getElementById('private-search').addEventListener('submit', event => {
+        event.preventDefault(); if (composing) return;
+        const text = input.value.trim(); if (!text || text.length > 2048) return;
+        if (typeof window.CefSharp?.PostMessage !== 'function') {
+          document.getElementById('private-status').textContent = 'Open this page in Corion to search privately.'; return;
+        }
+        window.CefSharp.PostMessage({ type: 'corion.private.search', documentId, text });
+      });
+      // Bundled files only: no remote requests, preference storage, timers,
+      // account data or normal-home widgets. The host verifies this document
+      // before revealing its HWND, using the shared readiness contract.
+      window.corionPresentation = Object.freeze({
+        documentId,
+        get ready() { return ready; },
+        reveal(id) { if (id === documentId && ready) document.documentElement.classList.add('presentation-revealed'); }
+      });
+      function imageReady(source) {
+        const image = new Image();
+        image.src = source;
+        return image.decode().catch(() => {});
+      }
+      async function prepare() {
+        let deadline;
+        await Promise.race([
+          Promise.all([imageReady('../assets/backgrounds/private-cave.jpg'), imageReady('../assets/brand/corion-logo.png'), imageReady('../assets/backgrounds/bhimbetka-horse-1920.jpg')]),
+          new Promise(resolve => { deadline = setTimeout(resolve, 1800); })
+        ]);
+        clearTimeout(deadline);
+        ready = true;
+        document.documentElement.classList.add('presentation-revealed');
+        try { window.CefSharp?.PostMessage({ type: 'corion.presentation.ready', documentId }); }
+        catch (_) { /* The native host also probes the readiness contract. */ }
+      }
+      void prepare();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+[package]
+name = "corion-adblock"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "Unlicense"
+description = "Corion's C ABI bridge to Brave's adblock-rust engine"
+
+[lib]
+name = "corion_adblock"
+crate-type = ["cdylib"]
+
+[dependencies]
+# A published, fixed upstream release. single-thread must remain disabled so the
+# engine can safely be called from Cef's browser and renderer callback threads.
+adblock = { version = "=0.13.3", default-features = false, features = ["embedded-domain-resolver", "full-regex-handling", "css-validation"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+# Unwinding is required for catch_unwind at every exported ABI boundary.
+panic = "unwind"

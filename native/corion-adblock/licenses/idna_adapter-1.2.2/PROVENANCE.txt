@@ -1,0 +1,9 @@
+Package: idna_adapter 1.2.2
+Declared license expression: Apache-2.0 OR MIT
+Source crate: https://crates.io/crates/idna_adapter/1.2.2
+Source archive: https://crates.io/api/v1/crates/idna_adapter/1.2.2/download
+Repository: https://github.com/hsivonen/idna_adapter
+Published VCS commit: 1d9782f32c9e29218542b4a9411a82b35ec5c8cb
+Package authors: "The rust-url developers"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

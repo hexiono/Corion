@@ -1,0 +1,9 @@
+Package: aho-corasick 1.1.5
+Declared license expression: Unlicense OR MIT
+Source crate: https://crates.io/crates/aho-corasick/1.1.5
+Source archive: https://crates.io/api/v1/crates/aho-corasick/1.1.5/download
+Repository: https://github.com/BurntSushi/aho-corasick
+Published VCS commit: 5178060ce73d91938f8582d0360e3be031380440
+Package authors: "Andrew Gallant <jamslam@gmail.com>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

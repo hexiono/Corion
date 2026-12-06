@@ -1,0 +1,10 @@
+Package: regex-syntax 0.8.11
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/regex-syntax/0.8.11
+Source archive: https://crates.io/api/v1/crates/regex-syntax/0.8.11/download
+Repository: https://github.com/rust-lang/regex
+Published VCS commit: 140167995737fa11dfe11b8af8b9aa143b790b4e
+Package authors: "The Rust Project Developers",
+    "Andrew Gallant <jamslam@gmail.com>",
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

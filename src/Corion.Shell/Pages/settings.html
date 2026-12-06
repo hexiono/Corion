@@ -1,0 +1,1909 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>/* Corion bridge: CefSharp.PostMessage when page processes run without .NET (PageScriptBridge.cs) */(()=>{if(window.CefSharp&&window.CefSharp.PostMessage)return;const q=[];let t=0;const flush=()=>{const f=window.__corionPost;if(typeof f!=='function')return false;while(q.length)f(q.shift());return true;};const post=m=>{q.push(JSON.stringify(m===undefined?null:m));if(!flush()&&!t)t=setInterval(()=>{if(flush()){clearInterval(t);t=0;}},20);};window.CefSharp=Object.assign(window.CefSharp||{},{PostMessage:post,postMessage:post});window.cefSharp=window.CefSharp;})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="stylesheet" href="release-summary.css">
+  <script src="release-summary.js"></script>
+  <script src="mods-ui-options.js"></script>
+  <title>Settings · Corion</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; color: #f5f5f5; background: #1A1715; --muted: #aaaaaa; --panel: #181818; --edge: #333333; --page: #101010; --foreground: #f5f5f5; --control: #101010; --control-edge: #454545; --hover: #333333; --selected: #2a2a2a; --button: #292929; --accent: #dddddd; }
+    :root[data-theme="black"] { --page: #050505; --panel: #0b0b0b; --control: #060606; --edge: #343434; --control-edge: #454545; --hover: #262626; --selected: #222222; --button: #1c1c1c; --muted: #b5b5b5; }
+    :root[data-theme="light"] { --page: #f6f7f9; --panel: #ffffff; --control: #f1f3f4; --edge: #dadce0; --control-edge: #c4c7cc; --hover: #e8eaed; --selected: #e3e8f0; --button: #eef0f2; --muted: #5f6368; --foreground: #1f1f1f; --accent: #1f1f1f; color-scheme: light; }
+    :root[data-theme="stone"] { --page: #252320; --panel: #302e2b; --control: #282623; --edge: #575249; --control-edge: #777167; --hover: #47433d; --selected: #454139; --button: #3d3933; --muted: #c9c4bb; --foreground: #faf7f0; --accent: #faf7f0; }
+    :root[data-contrast="high"] { --page: #000000; --panel: #050505; --control: #000000; --edge: #eeeeee; --control-edge: #eeeeee; --hover: #292929; --selected: #242424; --button: #101010; --muted: #ffffff; --foreground: #ffffff; --accent: #ffffff; }
+    html, body { background: #1A1715; }
+    html.presentation-revealed, html.presentation-revealed body { background: #101010; }
+    #presentation-veil { position: fixed; inset: 0; z-index: 2147483647; background: #1A1715; opacity: 1; pointer-events: none; transition: opacity 120ms ease-out; }
+    @media (prefers-reduced-motion: reduce) { #presentation-veil { transition: none; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; min-height: 100vh; }
+    button, input, select { font: inherit; color: inherit; }
+    button, select, input[type="range"] { cursor: pointer; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { border: 1px solid var(--edge); }
+    .profile-summary { display: flex; align-items: center; gap: 16px; }
+    .profile-picture-preview { width: 40px; height: 44px; flex: 0 0 40px; color: var(--foreground); }
+    .profile-picture-actions { flex-wrap: wrap; margin-top: 0 !important; }
+    .profile-picture-actions .button { width: 100%; justify-content: center; text-align: center; }
+    a { color: #f5f5f5; text-underline-offset: 3px; }
+    a:hover { color: #ffffff; }
+    :focus-visible { outline: 2px solid #f5f5f5; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    button:disabled, input:disabled, select:disabled { cursor: default; opacity: .5; }
+    .shell { display: grid; grid-template-columns: 205px minmax(0, 1fr); min-height: 100vh; }
+    .sidebar { padding: 24px 12px 20px; border-right: 1px solid var(--edge); background: var(--panel); }
+    .brand { display: flex; align-items: center; gap: 10px; margin: 0 12px 30px; }
+    .logo { width: 28px; height: 32px; flex: 0 0 auto; }
+    .brand-name { font-size: 15px; font-weight: 600; letter-spacing: .08em; }
+    .brand-label { margin-top: 3px; color: var(--muted); font-size: 11px; letter-spacing: 0; }
+    .categories { display: grid; gap: 3px; }
+    .category { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 39px; padding: 0 12px; border: 1px solid transparent; border-radius: 5px; background: transparent; text-align: left; font-size: 12px; }
+    .category:hover { background: #222222; }
+    .category[aria-selected="true"] { border-color: var(--edge); background: #2a2a2a; }
+    /* mods-ui-options.js fewerSections: the section a folded one belongs to keeps an ochre mark; folded links. */
+    .category.host-lit { box-shadow: inset 3px 0 0 #C27443; }
+    .folded-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 12px; padding: 4px 0 !important; min-height: 0 !important; border: 0 !important; background: none !important; color: var(--muted, #aaa) !important; cursor: pointer; font-size: 13px; }
+    .folded-back:hover { color: var(--text, #f5f5f5) !important; text-decoration: underline; }
+    .icon { width: 16px; height: 16px; flex: 0 0 auto; color: #bbbbbb; }
+    .category[aria-selected="true"] .icon { color: #f5f5f5; }
+    .content { width: 100%; max-width: 940px; padding: 31px 38px 40px; }
+    .page-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 9px; }
+    h1 { margin: 0; font-size: 23px; font-weight: 600; letter-spacing: -.02em; }
+    .save-status { margin: 0; color: var(--muted); font-size: 11px; }
+    .save-status[data-state="saved"] { color: #cccccc; }
+    .intro { margin: 0 0 22px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .connection-error { margin: 0 0 20px; padding: 11px 13px; border: 1px solid #555555; border-radius: 5px; background: var(--panel); font-size: 12px; line-height: 1.6; }
+    .connection-error p { margin: 0; }
+    .connection-error button { margin-top: 9px; }
+    h2 { margin: 0 0 17px; font-size: 16px; font-weight: 600; }
+    h3 { margin: 0 0 12px; font-size: 13px; font-weight: 600; }
+    .group { overflow: hidden; margin: 0 0 19px; border: 1px solid var(--edge); border-radius: 6px; background: var(--panel); }
+    .setting { display: grid; grid-template-columns: minmax(0, 1fr) minmax(156px, 220px); align-items: center; gap: 16px; padding: 16px 17px; }
+    .setting + .setting { border-top: 1px solid var(--edge); }
+    .setting.stacked { display: block; }
+    .setting-title { display: block; margin: 0 0 5px; font-size: 12px; font-weight: 600; line-height: 1.5; }
+    .description { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .setting .description + .try-it { margin: 8px 0 0; }
+    .control { min-width: 0; }
+    select, input[type="text"] { display: block; width: 100%; min-height: 34px; border: 1px solid #454545; border-radius: 4px; background: #101010; font-size: 12px; }
+    select { padding: 0 28px 0 10px; }
+    input[type="text"] { margin-top: 11px; padding: 7px 10px; font-family: "Cascadia Mono", "Consolas", monospace; font-size: 11px; }
+    input[type="text"]:focus { border-color: #aaaaaa; }
+    input[aria-invalid="true"] { border-color: #aaaaaa; }
+    .field-message { min-height: 0; margin: 6px 0 0; color: #cccccc; font-size: 10px; line-height: 1.5; }
+    .field-message:empty { display: none; }
+    .range-control { display: flex; align-items: center; gap: 11px; }
+    input[type="range"] { width: 100%; min-width: 0; height: 22px; margin: 0; accent-color: #dddddd; }
+    output { min-width: 34px; color: #cccccc; font-size: 11px; text-align: right; font-variant-numeric: tabular-nums; }
+    .button { min-height: 32px; padding: 6px 12px; border-radius: 4px; background: #292929; font-size: 11px; line-height: 1.5; }
+    .button:hover:enabled { border-color: #777777; background: #333333; }
+    .button.primary { border-color: #dddddd; color: #101010; background: #dddddd; font-weight: 600; }
+    .button.primary:hover:enabled { border-color: #ffffff; background: #f5f5f5; }
+    .clear-control { justify-self: end; }
+    .confirmation { margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--edge); }
+    .confirmation .description { color: #cccccc; }
+    .actions { display: flex; gap: 8px; margin-top: 11px; }
+    .history-lock-actions { flex-wrap: wrap; margin-top: 0; }
+    .note { margin: 0 1px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .about-brand { display: flex; align-items: center; gap: 15px; margin: 0 0 22px; }
+    .about-logo { width: 48px; height: 55px; }
+    .about-name { margin: 0 0 5px; font-size: 20px; font-weight: 600; letter-spacing: .08em; }
+    .about-meta { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .engine-note { max-width: 430px; margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .history-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .history-toolbar input { flex: 1; min-width: 0; margin: 0; font-family: inherit; font-size: 12px; }
+    .history-list { margin: 0; padding: 0; list-style: none; }
+    .history-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 15px; }
+    .login-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+    .favourite-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    #panel-logins .history-toolbar { flex-wrap: wrap; }
+    #logins-filter { min-width: 120px; }
+    .history-row + .history-row { border-top: 1px solid var(--edge); }
+    .history-open { display: block; width: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; }
+    .history-query { display: block; overflow: hidden; color: #f5f5f5; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
+    .history-open:hover .history-query { text-decoration: underline; text-underline-offset: 3px; }
+    .history-date { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .history-empty { margin: 0; padding: 22px 15px; color: var(--muted); font-size: 12px; }
+    .history-error { color: #ffb36b; font-size: 11px; line-height: 1.6; }
+    /* Search History timeline (5.0 The new age): day headings, glyph, query, time on the right. */
+    .history-day { padding: 16px 15px 6px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+    .history-day:first-child { padding-top: 6px; }
+    .history-day + .history-row { border-top: 0 !important; }
+    .history-timeline-row .history-open { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 0 !important; padding: 4px 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+    .history-timeline-row .button.history-action { min-height: 28px; padding: 3px 12px; font-size: 11px; }
+    .history-timeline-row .history-date { margin-top: 0; font-variant-numeric: tabular-nums; }
+    .history-glyph { width: 16px; height: 16px; color: var(--muted); }
+    .about-section { padding: 16px 17px; }
+    .about-section + .about-section { border-top: 1px solid var(--edge); }
+    .credits { margin: 11px 0 0; padding: 0; list-style: none; font-size: 11px; line-height: 1.8; }
+    .credits li + li { margin-top: 4px; }
+    .credits a { color: #dddddd; }
+    .about-section .description + .description { margin-top: 9px; }
+    .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    html.presentation-revealed, html.presentation-revealed body { background: var(--page); color: var(--foreground); }
+    a, .history-query, .credits a { color: var(--foreground); }
+    :focus-visible { outline-color: var(--foreground); }
+    .category:hover, .button:hover:enabled { background: var(--hover); }
+    .category[aria-selected="true"] { background: var(--selected); }
+    select, input[type="text"] { border-color: var(--control-edge); background: var(--control); }
+    .button { background: var(--button); }
+    .button.primary { border-color: var(--accent); color: #101010; background: var(--accent); }
+    .field-message, .save-status[data-state="saved"], output, .icon { color: var(--muted); }
+    input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
+    .toolbar-list { margin: 13px 0 0; padding: 0; list-style: none; }
+    .toolbar-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 0; }
+    .toolbar-item + .toolbar-item { border-top: 1px solid var(--edge); }
+    .toolbar-item-title { font-size: 12px; font-weight: 600; }
+    .toolbar-item-note { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .toolbar-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+    .toolbar-visibility { display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; color: var(--muted); font-size: 11px; }
+    .toolbar-visibility input { margin: 0; width: 14px; height: 14px; }
+    .toolbar-actions .button { min-height: 29px; padding: 4px 8px; }
+    @media (max-width: 790px) {
+      .shell { grid-template-columns: 175px minmax(0, 1fr); }
+      .sidebar { padding-right: 9px; padding-left: 9px; }
+      .content { padding: 27px 23px 32px; }
+      .category { gap: 8px; padding-right: 8px; padding-left: 9px; font-size: 11px; }
+      .setting { grid-template-columns: minmax(0, 1fr); gap: 11px; padding: 15px; }
+      .clear-control { justify-self: start; }
+      .login-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .login-row .history-open { grid-column: 1 / -1; }
+      .favourite-row { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .shell { display: block; }
+      .sidebar { padding: 16px 14px 12px; border-right: 0; border-bottom: 1px solid var(--edge); }
+      .brand { margin: 0 0 14px; }
+      .categories { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+      .category { justify-content: center; min-height: 38px; padding: 6px 3px; font-size: 10px; line-height: 1.5; text-align: center; }
+      .category .icon { display: none; }
+      .content { padding: 23px 16px 30px; }
+      h1 { font-size: 21px; }
+    }
+    .settings-region { margin-top: 28px; }
+    .settings-region > h3 { font-size: 16px; }
+    .settings-search { width: 100%; margin: 0 0 8px; }
+    .settings-results { margin: 0 0 18px; border: 1px solid var(--edge); border-radius: 6px; }
+    .settings-results button { display: block; width: 100%; border: 0; border-bottom: 1px solid var(--edge); border-radius: 0; padding: 9px 12px; background: transparent; text-align: left; color: var(--foreground); cursor: pointer; }
+    .settings-results button:last-child { border-bottom: 0; }
+    .settings-results button:hover, .settings-results button:focus-visible { background: var(--panel); }
+    .settings-results p { margin: 12px; color: var(--muted); }
+    .setting.search-highlight { outline: 1px solid #AAAAAA; outline-offset: -1px; }
+      .search-advanced summary { padding:16px 20px; cursor:pointer; color:var(--text); font-size:14px; }
+    .search-advanced[open] summary { border-bottom:1px solid var(--edge); }
+    button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--foreground, #ededed); outline-offset: 3px; }
+    .button { min-height: 34px; }
+    .description { overflow-wrap: anywhere; }
+    [data-reduced-motion] *, [data-reduced-motion] *::before, [data-reduced-motion] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    /* ===== UI preview (25 Nov 2026): settings in the installer's style. Built on the theme variables,
+       so Light, Charcoal, Black and Stone all follow. Overrides the rules above. ===== */
+    :root { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+    html.presentation-revealed body { background: radial-gradient(1100px 560px at 78% -12%, rgba(167,115,72,.10), transparent 62%), var(--page); }
+    :root[data-theme="light"] body { background: var(--page) !important; }
+    .shell { grid-template-columns: 252px minmax(0, 1fr); }
+    .sidebar { padding: 30px 14px 22px; background: transparent; border-right-color: var(--edge); }
+    .brand { gap: 12px; margin: 0 10px 34px; }
+    .logo { width: 34px; height: 38px; }
+    /* Same CORION as the start page: the Mods letters picture (default: Bhimbetka horse) inside the letters. */
+    .brand-name { font: 900 28px/1 "Segoe UI Variable Display", "Segoe UI", sans-serif; letter-spacing: .1em; color: transparent;
+      background: var(--wordmark-picture, url(../assets/backgrounds/bhimbetka-horse-1920.jpg)) center / cover; -webkit-background-clip: text; background-clip: text;
+      -webkit-text-stroke: 1px rgba(243,238,228,.9); filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
+    :root[data-contrast="high"] .brand-name { background: none; color: #fff; -webkit-text-stroke: 0; }
+    @media (forced-colors: active) { .brand-name { background: none; color: CanvasText; -webkit-text-stroke: 0; filter: none; } }
+    .brand-label { font-size: 12px; margin-top: 4px; }
+    .categories { gap: 4px; }
+    .category { min-height: 40px; padding: 0 14px; border-radius: 10px; font-size: 13.5px; border-color: transparent; transition: background-color .15s; }
+    .category[aria-selected="true"] { border-color: transparent; font-weight: 600; }
+    .content { max-width: 900px; padding: 46px 56px 64px; }
+    h1 { font: 600 30px "Segoe UI Variable Display", "Segoe UI", sans-serif; letter-spacing: -.01em; }
+    .intro { max-width: 640px; margin-bottom: 30px; font-size: 14px; line-height: 1.6; }
+    .save-status { font-size: 12px; }
+    h2 { margin: 34px 0 12px; font: 600 16px "Segoe UI Variable Display", "Segoe UI", sans-serif; }
+    h3 { font-size: 14px; }
+    .group { border-radius: 14px; border-color: var(--edge); margin-bottom: 22px; }
+    .setting { padding: 18px 20px; gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(170px, 240px); }
+    .setting-title { font-size: 14px; margin-bottom: 4px; }
+    .description, .note, .engine-note, .about-meta { font-size: 12.5px; line-height: 1.6; }
+    select, input[type="text"] { min-height: 38px; border-radius: 10px; font-size: 13px; transition: border-color .15s; }
+    select { padding: 0 30px 0 12px; }
+    input[type="text"] { padding: 8px 12px; font-size: 12.5px; }
+    select:hover, input[type="text"]:hover { border-color: var(--muted); }
+    .button { min-height: 36px; padding: 7px 16px; border-radius: 10px; font-size: 13px; background: transparent; border-color: var(--control-edge); transition: background-color .15s, border-color .15s; }
+    .button:hover:enabled { background: var(--hover); border-color: var(--muted); }
+    .button.primary { background: var(--foreground); border-color: var(--foreground); color: var(--page); }
+    .button.primary:hover:enabled { background: var(--foreground); opacity: .9; }
+    /* Checkboxes become switches, like the installer's. */
+    input[type="checkbox"] { appearance: none; -webkit-appearance: none; position: relative; width: 40px; height: 22px; margin: 0; flex: 0 0 auto;
+      border-radius: 11px; background: var(--control-edge); transition: background-color .18s; vertical-align: middle; }
+    input[type="checkbox"]::before { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
+      background: #ffffff; transition: transform .18s cubic-bezier(.2,0,0,1); box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+    input[type="checkbox"]:checked { background: var(--foreground); }
+    input[type="checkbox"]:checked::before { transform: translateX(18px); background: var(--page); }
+    input[type="range"] { accent-color: var(--foreground); }
+    .history-row { padding: 12px 18px; }
+    .history-query { font-size: 13px; }
+    .about-name { font: 600 22px "Segoe UI Variable Display", "Segoe UI", sans-serif; letter-spacing: .3em; }
+    .about-logo { width: 56px; height: 64px; }
+    [role="tabpanel"]:not([hidden]) { animation: settings-in .3s cubic-bezier(.2,0,0,1); }
+    @keyframes settings-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { [role="tabpanel"]:not([hidden]) { animation: none; } input[type="checkbox"], input[type="checkbox"]::before { transition: none; } }
+    @media (max-width: 760px) { .shell { grid-template-columns: 1fr; } .content { padding: 28px 22px 40px; } }
+    input[type="search"] { display: block; width: 100%; min-height: 42px; padding: 0 14px; border: 1px solid var(--control-edge); border-radius: 12px;
+      background: var(--control); color: var(--foreground); font-size: 13.5px; outline: none; transition: border-color .15s; }
+    input[type="search"]:hover { border-color: var(--muted); }
+    input[type="search"]:focus { border-color: var(--foreground); }
+    input[type="search"]::placeholder { color: var(--muted); }
+    /* ===== UI preview round 4: closer to Corion Setup. Cave painting under a dark veil, glass panels,
+       and a real search field. Light theme and high contrast keep plain solid surfaces. ===== */
+    :root:not([data-theme="light"]):not([data-contrast="high"]) body::before { content: ""; position: fixed; inset: -20px; z-index: -2; background: #1A1715 url("../assets/backgrounds/bhimbetka-hunt.jpg") center / cover no-repeat; filter: blur(3px) saturate(.85); }
+    :root:not([data-theme="light"]):not([data-contrast="high"]) body::after { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(10,9,8,.93) 0%, rgba(10,9,8,.86) 45%, rgba(10,9,8,.78) 100%); }
+    :root:not([data-theme="light"]):not([data-contrast="high"]) html.presentation-revealed body, :root:not([data-theme="light"]):not([data-contrast="high"]) body { background: transparent; }
+    :root:not([data-theme="light"]):not([data-contrast="high"]) html.presentation-revealed { background: #0c0b0a; }
+    .shell { grid-template-columns: 268px minmax(0, 1fr); }
+    .sidebar { position: sticky; top: 14px; align-self: start; height: calc(100vh - 28px); margin: 14px 0 14px 14px; padding: 26px 12px 18px; overflow-y: auto;
+      border: 1px solid var(--edge); border-radius: 18px; background: var(--panel); scrollbar-width: thin; }
+    :root:not([data-theme="light"]):not([data-contrast="high"]) .sidebar { border-color: rgba(255,255,255,.08); background: rgba(18,17,16,.6); backdrop-filter: blur(26px) saturate(1.1); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+    :root:not([data-theme="light"]):not([data-contrast="high"]) .category:hover { background: rgba(255,255,255,.06); }
+    :root:not([data-theme="light"]):not([data-contrast="high"]) .category[aria-selected="true"] { background: rgba(255,255,255,.11); }
+    .content { max-width: 940px; padding: 54px 60px 72px; }
+    h1 { font-size: 40px; letter-spacing: -.02em; margin-bottom: 6px; }
+    .intro { color: var(--muted); }
+    :root:not([data-theme="light"]):not([data-contrast="high"]) .group { border-color: rgba(255,255,255,.08); background: rgba(20,19,18,.62); backdrop-filter: blur(22px) saturate(1.1); box-shadow: 0 12px 34px rgba(0,0,0,.22); }
+    :root:not([data-theme="light"]):not([data-contrast="high"]) .setting { border-color: rgba(255,255,255,.07); }
+    :root:not([data-theme="light"]):not([data-contrast="high"]) select, :root:not([data-theme="light"]):not([data-contrast="high"]) input[type="text"] { background: rgba(0,0,0,.32); border-color: rgba(255,255,255,.14); }
+    :root:not([data-theme="light"]):not([data-contrast="high"]) select:hover, :root:not([data-theme="light"]):not([data-contrast="high"]) input[type="text"]:hover { border-color: rgba(255,255,255,.3); }
+    :root:not([data-theme="light"]):not([data-contrast="high"]) .button { border-color: rgba(255,255,255,.2); }
+    :root:not([data-theme="light"]):not([data-contrast="high"]) .button.primary { background: #f5f5f5; border-color: #f5f5f5; color: #111; }
+    :root:not([data-theme="light"]):not([data-contrast="high"]) .settings-results, :root:not([data-theme="light"]):not([data-contrast="high"]) .connection-error { border-color: rgba(255,255,255,.1); border-radius: 14px; background: rgba(20,19,18,.7); backdrop-filter: blur(20px); }
+    html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.22) transparent; }
+    :root[data-theme="light"] { scrollbar-color: rgba(0,0,0,.25) transparent; }
+    /* Search field: icon, rounded glass box, clear button, Ctrl+F hint. */
+    .settings-search-field { display: flex; align-items: center; gap: 12px; height: 50px; margin: 0 0 14px; padding: 0 10px 0 18px; border: 1px solid var(--control-edge);
+      border-radius: 16px; background: var(--control); cursor: text; transition: border-color .15s, background-color .15s, box-shadow .15s; }
+    :root:not([data-theme="light"]):not([data-contrast="high"]) .settings-search-field { border-color: rgba(255,255,255,.12); background: rgba(16,15,14,.66); backdrop-filter: blur(22px); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    .settings-search-field:hover { border-color: var(--muted); }
+    .settings-search-field:focus-within { border-color: var(--foreground); }
+    :root:not([data-theme="light"]):not([data-contrast="high"]) .settings-search-field:hover { border-color: rgba(255,255,255,.24); }
+    :root:not([data-theme="light"]):not([data-contrast="high"]) .settings-search-field:focus-within { border-color: rgba(255,255,255,.5); background: rgba(12,11,10,.84); }
+    .settings-search-field > .icon { width: 18px; height: 18px; color: var(--muted); }
+    .settings-search-field:focus-within > .icon { color: var(--foreground); }
+    .settings-search-field input[type="search"] { flex: 1; min-width: 0; height: 48px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; font-size: 14.5px; box-shadow: none; }
+    .settings-search-field input[type="search"]:focus-visible { outline: none; }
+    .settings-search-field input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; cursor: pointer; opacity: .7;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 6 12 12M18 6 6 18' stroke='%23bbbbbb' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+    .settings-search-key { flex: 0 0 auto; padding: 3px 8px; border: 1px solid var(--control-edge); border-radius: 7px; color: var(--muted); font: 600 11px "Segoe UI Variable Text", "Segoe UI", sans-serif; letter-spacing: .02em; }
+    :root:not([data-theme="light"]):not([data-contrast="high"]) .settings-search-key { border-color: rgba(255,255,255,.14); }
+    /* The hint leaves the row (not just turns invisible) so the clear button sits at the right edge, not in a gap. */
+    .settings-search-field:focus-within .settings-search-key, .settings-search-field:has(input:not(:placeholder-shown)) .settings-search-key { display: none; }
+    @media (max-width: 760px) { .sidebar { position: static; height: auto; margin: 10px; } .content { padding: 28px 22px 40px; } h1 { font-size: 30px; } }
+    /* Narrow windows and split view: the preview blocks above set wide-window columns for .shell and .setting,
+       which hid the one-column rules at 790px/760px and squeezed descriptions to a few letters per line. */
+    @media (max-width: 790px) { .setting { grid-template-columns: minmax(0, 1fr); gap: 11px; } }
+    @media (max-width: 760px) { .shell { grid-template-columns: 1fr; } }
+    /* ===== Window shape (Corion Mods): where the tabs live, plus address-bar and page-frame options. ===== */
+    .layout-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 4px; }
+    .layout-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 9px; cursor: pointer; }
+    .layout-card input { appearance: none; -webkit-appearance: none; position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+    .layout-thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; border: 1px solid var(--edge); border-radius: 10px; background: var(--control); overflow: hidden; transition: border-color 140ms ease, box-shadow 140ms ease; }
+    .layout-card:hover .layout-thumb { border-color: var(--control-edge); }
+    .layout-card input:checked + .layout-thumb { border-color: var(--foreground); box-shadow: 0 0 0 1px var(--foreground); }
+    .layout-card input:focus-visible + .layout-thumb { outline: 2px solid var(--foreground); outline-offset: 3px; }
+    .layout-card input:disabled + .layout-thumb { opacity: .55; cursor: default; }
+    .layout-thumb i { position: absolute; height: 7%; border-radius: 3px; background: var(--muted); opacity: .55; }
+    .layout-thumb .bar { left: 4%; right: 4%; }
+    .layout-thumb .t1 { left: 4%; width: 18%; } .layout-thumb .t2 { left: 24%; width: 18%; } .layout-thumb .t3 { left: 44%; width: 18%; }
+    .thumb-classic .tabs { top: 5%; } .thumb-classic .bar { top: 15%; }
+    .thumb-dynamic .bar { top: 5%; } .thumb-dynamic .tabs { top: 15%; }
+    .thumb-compact .bar { top: 5%; right: auto; width: 38%; } .thumb-compact .tabs { top: 5%; }
+    .thumb-compact .t1 { left: 45%; width: 15%; } .thumb-compact .t2 { left: 62%; width: 15%; } .thumb-compact .t3 { left: 79%; width: 15%; }
+    .thumb-vertical .bar { top: 5%; } .thumb-vertical .side { left: 4%; width: 22%; }
+    .thumb-vertical .s1 { top: 17%; } .thumb-vertical .s2 { top: 27%; } .thumb-vertical .s3 { top: 37%; }
+    .thumb-right .bar { top: 5%; } .thumb-right .side { left: auto; right: 4%; width: 22%; }
+    .thumb-right .s1 { top: 17%; } .thumb-right .s2 { top: 27%; } .thumb-right .s3 { top: 37%; }
+    .thumb-right::after { content: ""; position: absolute; top: 15%; bottom: 0; right: 29%; width: 1px; background: var(--edge); }
+    .thumb-vertical::after { content: ""; position: absolute; top: 15%; bottom: 0; left: 29%; width: 1px; background: var(--edge); }
+    .layout-name { font-size: 13px; color: var(--foreground); }
+    .layout-card input:checked ~ .layout-name { font-weight: 600; }
+    .switch-control { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    @media (max-width: 720px) { .layout-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    /* ui-options.js warmSettings: warm brown and cream like the start page (Charcoal theme only). */
+    :root[data-ui-warm-settings]:not([data-theme="light"]):not([data-theme="black"]):not([data-theme="stone"]):not([data-contrast="high"]) {
+      --muted: #BFB3A0; --edge: rgba(245,234,211,.14); --control-edge: rgba(245,234,211,.22); --foreground: #F3EBDD; color: #F3EBDD; }
+    :root[data-ui-warm-settings]:not([data-theme="light"]):not([data-theme="black"]):not([data-theme="stone"]):not([data-contrast="high"]) .sidebar,
+    :root[data-ui-warm-settings]:not([data-theme="light"]):not([data-theme="black"]):not([data-theme="stone"]):not([data-contrast="high"]) .group,
+    :root[data-ui-warm-settings]:not([data-theme="light"]):not([data-theme="black"]):not([data-theme="stone"]):not([data-contrast="high"]) .settings-search-field {
+      background: rgba(34,26,20,.72); border-color: rgba(245,234,211,.13); }
+    :root[data-ui-warm-settings]:not([data-theme="light"]):not([data-theme="black"]):not([data-theme="stone"]):not([data-contrast="high"]) .setting { border-color: rgba(245,234,211,.09); }
+    :root[data-ui-warm-settings]:not([data-theme="light"]):not([data-theme="black"]):not([data-theme="stone"]):not([data-contrast="high"]) .category:hover { background: rgba(245,234,211,.07); }
+    :root[data-ui-warm-settings]:not([data-theme="light"]):not([data-theme="black"]):not([data-theme="stone"]):not([data-contrast="high"]) .category[aria-selected="true"] {
+      background: rgba(167,115,72,.28); box-shadow: inset 3px 0 0 #C9925F; }
+    :root[data-ui-warm-settings]:not([data-theme="light"]):not([data-theme="black"]):not([data-theme="stone"]):not([data-contrast="high"]) select,
+    :root[data-ui-warm-settings]:not([data-theme="light"]):not([data-theme="black"]):not([data-theme="stone"]):not([data-contrast="high"]) input[type="text"] {
+      background: rgba(20,15,12,.6); border-color: rgba(245,234,211,.18); }
+    :root[data-ui-warm-settings]:not([data-theme="light"]):not([data-theme="black"]):not([data-theme="stone"]):not([data-contrast="high"]) .button.primary {
+      background: #EFE5C8; border-color: #EFE5C8; color: #1C1612; }
+  .thanks-intro { margin: -4px 2px 10px; color: var(--muted); font-size: 13px; }
+  .thanks-card { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 4px 18px; align-items: start; padding: 18px 20px; border: 1px solid var(--edge, rgba(255,255,255,.12)); border-radius: 14px; background: var(--tile, rgba(255,255,255,.03)); }
+  .thanks-card > img { grid-row: 1 / span 3; width: 72px; height: 72px; border-radius: 16px; object-fit: contain; }
+  .thanks-card .thanks-tag { color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .thanks-card h4 { margin: 0; font-size: 19px; font-weight: 700; }
+  .thanks-card p { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; max-width: 60ch; }
+  .thanks-card .actions { grid-column: 2; display: flex; gap: 8px; margin-top: 12px; }
+</style>
+  <link rel="stylesheet" href="mods-plain.css">
+  <link rel="stylesheet" href="mods-look.css">
+  <link rel="stylesheet" href="mods-rooms.css">
+  <link rel="stylesheet" href="settings-clean.css">
+</head>
+<body>
+  <div id="presentation-veil" aria-hidden="true"></div>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-general" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 3v4M16 10v4M10 17v4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+      <symbol id="icon-profiles" viewBox="0 0 16 16"><path d="M8,1 A3,3 0 1 1 8,7 A3,3 0 1 1 8,1 Z M2,15 L2,12 C2,9 14,9 14,12 L14,15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-appearance" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M9 9v11" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="icon-look" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.6 0 2-1 2-2 0-1.4-1-1.6-1-2.6 0-.8.7-1.4 1.6-1.4H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="11" cy="7" r="1.2" fill="currentColor"/><circle cx="16" cy="8.5" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="icon-hunting" viewBox="0 0 24 24"><path d="M4 20 18 6M13 4l7 0 0 7M4 20l1-5M4 20l5-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-4.6 8.1-8 10-3.4-1.9-8-5-8-10V6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.5 11.5 2.3 2.3 4.7-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-tabs" viewBox="0 0 24 24"><rect x="6" y="6" width="15" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 3H5a2 2 0 0 0-2 2v12M6 11h15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="icon-updates" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-payments" viewBox="0 0 24 24"><path d="M3 6h18v12H3Z M3 10h18 M7 15h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-taskbar" viewBox="0 0 24 24"><path d="M3 5h18v14H3Z M3 15h18 M7 17h2M11 17h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 10.5V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1" fill="currentColor"/></symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="icon-history" viewBox="0 0 24 24"><path d="M5 7a9 9 0 1 1-2 9M3 3v6h6M12 7v5l4 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-logins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m12 12 9 9m-5-5 3-3m-1 5 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="icon-extensions" viewBox="0 0 24 24"><path d="M9 4V2h5v2a3 3 0 0 0 6 0h2v7h-2a3 3 0 0 0 0 6h2v5h-7v-2a3 3 0 0 0-6 0v2H2v-7h2a3 3 0 0 0 0-6H2V4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Settings navigation">
+      <div class="brand">
+        <svg class="logo" viewBox="135 116 226 260" aria-hidden="true"><image href="../assets/brand/corion-logo.png" width="500" height="500"/></svg>
+        <div><div class="brand-name">CORION</div><div class="brand-label">Settings</div></div>
+      </div>
+      <nav class="categories" role="tablist" aria-label="Settings categories" aria-orientation="vertical">
+        <button class="category" id="tab-general" type="button" role="tab" aria-selected="true" aria-controls="panel-general" tabindex="0"><svg class="icon" aria-hidden="true"><use href="#icon-general"/></svg><span>General</span></button>
+        <button class="category" id="tab-profiles" type="button" role="tab" aria-selected="false" aria-controls="panel-profiles" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#icon-profiles"/></svg><span>Profiles</span></button>
+        <button class="category" id="tab-payments" type="button" role="tab" aria-selected="false" aria-controls="panel-payments" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#icon-payments"/></svg><span>Payments</span></button>
+        <button class="category" id="tab-study" type="button" role="tab" aria-selected="false" aria-controls="panel-study" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#icon-tabs"/></svg><span>Tools</span></button>
+        <button class="category" id="tab-taskbar" type="button" role="tab" aria-selected="false" aria-controls="panel-taskbar" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#icon-taskbar"/></svg><span>Taskbar</span></button>
+        <button class="category" id="tab-look" type="button" role="tab" aria-selected="false" aria-controls="panel-look" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#icon-look"/></svg><span data-new="look">Appearance</span></button>
+        <button class="category" id="tab-mods" type="button" role="tab" aria-selected="false" aria-controls="panel-mods" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#icon-appearance"/></svg><span>Corion Mods</span></button>
+        <button class="category" id="tab-hunting" type="button" role="tab" aria-selected="false" aria-controls="panel-hunting" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#icon-hunting"/></svg><span data-new="hunting">AI Hunting</span><span class="nav-badge" id="hunting-badge" hidden>Off</span></button>
+        <button class="category" id="tab-shield" type="button" role="tab" aria-selected="false" aria-controls="panel-shield" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg><span>Shield / Privacy</span></button>
+        <button class="category" id="tab-history" type="button" role="tab" aria-selected="false" aria-controls="panel-history" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#icon-history"/></svg><span>Search History</span></button>
+        <button class="category" id="tab-extensions" type="button" role="tab" aria-selected="false" aria-controls="panel-extensions" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#icon-extensions"/></svg><span>Extensions</span></button>
+        <button class="category" id="tab-updates" type="button" role="tab" aria-selected="false" aria-controls="panel-updates" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#icon-general"/></svg><span>Updates</span></button>
+        <button class="category" id="tab-about" type="button" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#icon-about"/></svg><span>About</span></button>
+      </nav>
+    </aside>
+    <main class="content">
+      <header>
+        <div class="page-heading"><h1>Settings</h1><p class="save-status" id="save-status" role="status" aria-live="polite" data-state="loading">Connecting…</p></div>
+        <p class="intro">Make Corion yours. Changes save automatically.</p>
+        <label class="settings-search-field" for="settings-search"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><input class="settings-search" id="settings-search" type="search" placeholder="Search settings" aria-label="Search settings" maxlength="100" autocomplete="off"><kbd class="settings-search-key" aria-hidden="true">Ctrl F</kbd></label>
+        <div class="settings-results" id="settings-results" aria-label="Matching settings" hidden></div>
+        <div class="connection-error" id="connection-error" hidden><p id="connection-message" role="alert"></p><button class="button" id="reconnect" type="button">Reconnect</button></div>
+      </header>
+      <section id="panel-general" role="tabpanel" aria-labelledby="tab-general" tabindex="0">
+        <h2>General</h2>
+        <div class="group">
+          <div class="setting"><div><label class="setting-title" for="uiLanguage">Language</label><p class="description" id="language-description">Corion's menus, buttons and pages. Websites keep their own language.</p></div>
+            <div class="control"><select id="uiLanguage" data-key="uiLanguage" aria-describedby="language-description uiLanguage-message" disabled><option value="en">English</option><option value="bs">Bosanski</option><option value="de">Deutsch</option><option value="es">Español</option></select><p class="field-message" id="uiLanguage-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><span class="setting-title">On startup</span><p class="description">What you see when Corion opens.</p></div><div class="seg-cell"><div class="seg" role="group" aria-label="On startup" data-seg="startupBehavior"><button class="seg-btn" type="button" data-value="restore" disabled>My tabs</button><button class="seg-btn" type="button" data-value="start" disabled>Start page</button></div><input type="hidden" id="startupBehavior" data-key="startupBehavior" value="restore" disabled><p class="field-message" id="startupBehavior-message" aria-live="polite"></p></div></div>
+        </div>
+        <h3>Search</h3>
+        <div class="group">
+          <div class="setting">
+            <div class="with-logo"><span class="engine-logo" id="engine-logo" aria-hidden="true"></span><div><label class="setting-title" for="searchProvider">Search engine</label><p class="description">For the address bar and the start page. Searches go straight to it.</p></div></div>
+            <div class="control"><select id="searchProvider" disabled><option value="https://search.brave.com/search?q={query}">Brave Search</option><option value="https://duckduckgo.com/?q={query}">DuckDuckGo</option><option value="https://www.google.com/search?q={query}">Google</option><option value="https://www.bing.com/search?q={query}">Bing</option><option value="custom">Custom HTTPS provider</option></select></div>
+          </div>
+          <div class="setting"><div><label class="setting-title" for="searchSuggestionsEnabled">Search suggestions</label><p class="description">Suggests words and sites while you type. What you type goes to Brave, DuckDuckGo or Google. Never from private tabs.</p></div>
+            <div class="control"><select id="searchSuggestionsEnabled" data-key="searchSuggestionsEnabled" aria-describedby="searchSuggestionsEnabled-message" disabled><option value="true">On</option><option value="false">Off</option></select><p class="field-message" id="searchSuggestionsEnabled-message" aria-live="polite"></p></div></div>
+          <details id="search-advanced" class="search-advanced"><summary>Advanced search settings</summary>
+          <div class="setting stacked">
+            <label class="setting-title" for="searchEndpoint">Search endpoint</label>
+            <p class="description" id="search-description">An HTTPS address with one <code>{query}</code> in it. Corion puts your search there.</p>
+            <input id="searchEndpoint" data-key="searchEndpoint" type="text" value="https://search.brave.com/search?q={query}" maxlength="2048" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="search-description searchEndpoint-message" disabled>
+            <p class="field-message" id="searchEndpoint-message" aria-live="polite"></p>
+          </div>
+          </details>
+        </div>
+        <section id="panel-performance" class="settings-region" role="region" aria-labelledby="performance-heading">
+        <h3 id="performance-heading">Speed and memory</h3>
+        <div class="group">
+          <div class="setting"><div><label class="setting-title" for="performanceMode">Performance mode</label><p class="description" id="performance-says">Balanced puts quiet tabs to sleep after 30 minutes.</p></div><div class="control"><select id="performanceMode" data-key="performanceMode" disabled><option value="custom" disabled>Custom settings</option><option value="balanced">Balanced</option><option value="battery">Battery Saver</option><option value="performance">Performance</option><option value="ultra">Ultra Optimisation</option></select><p class="field-message" id="performanceMode-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><label class="setting-title" for="hibernationMinutes">Put quiet tabs to sleep</label><p class="description" id="hibernation-description">Frees their memory. They load again when you come back.</p></div>
+            <div class="control"><select id="hibernationMinutes" data-key="hibernationMinutes" aria-describedby="hibernation-description hibernationMinutes-message" disabled><option value="0">Never</option><option value="5">After 5 minutes</option><option value="15">After 15 minutes</option><option value="30">After 30 minutes</option><option value="60">After 60 minutes</option></select><p class="field-message" id="hibernationMinutes-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><label class="setting-title" for="tabMemoryLimitMb">Tab memory limit</label><p class="description" id="memory-limit-description">A background tab whose page uses more than this sleeps after a minute.</p></div>
+            <div class="control"><select id="tabMemoryLimitMb" data-key="tabMemoryLimitMb" aria-describedby="memory-limit-description tabMemoryLimitMb-message" disabled><option value="0">Off</option><option value="250">250 MB</option><option value="400">400 MB</option><option value="700">700 MB</option><option value="1000">1 GB</option></select><p class="field-message" id="tabMemoryLimitMb-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><label class="setting-title" for="showTabPreviews">Tab pictures</label><p class="description">A small picture of the page when you point at its tab. Kept in memory only.</p></div><div class="control"><select id="showTabPreviews" data-key="showTabPreviews" disabled><option value="false">Off</option><option value="true">On</option></select><p class="field-message" id="showTabPreviews-message" aria-live="polite"></p></div></div>
+        </div>
+        <p class="note">The tab you are on, pinned and private tabs, and tabs that play, download, record or hold something you typed stay awake.</p>
+        </section>
+        <h3>Notices</h3>
+        <div class="group">
+          <div class="setting"><div><label class="setting-title" for="downloadNotifications">A download finished</label><p class="description">A Windows notice. Never from private browsing.</p></div><div class="control"><select id="downloadNotifications" data-key="downloadNotifications" disabled><option value="false">Off</option><option value="true">On</option></select><p class="field-message" id="downloadNotifications-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><label class="setting-title" for="watchNotifications">A watched page changed</label><p class="description">A Windows notice from Corion Watch.</p></div><div class="control"><select id="watchNotifications" data-key="watchNotifications" disabled><option value="false">Off</option><option value="true">On</option></select><p class="field-message" id="watchNotifications-message" aria-live="polite"></p></div></div>
+        </div>
+        <p id="notification-status" class="note" role="status"></p>
+      </section>
+
+      <section id="panel-taskbar" role="tabpanel" aria-labelledby="tab-taskbar" tabindex="0" hidden>
+        <h2>Taskbar</h2>
+        <p class="intro">Right-click Corion on the Windows taskbar and your sites are right there, even when Corion is closed.</p>
+        <div class="jump">
+          <div class="jump-menu" role="group" aria-label="The taskbar menu">
+            <div class="jump-head">Favourites <span id="favourite-count"></span></div>
+            <ul id="favourites-list" class="history-list" aria-label="Taskbar Favourites"></ul><p id="favourites-empty" class="history-empty" role="status">Connecting to Favourites…</p>
+            <div class="jump-foot" aria-hidden="true"><img src="../assets/brand/corion-logo.png" alt=""><span>Corion</span></div>
+          </div>
+          <div class="jump-side">
+            <div class="group"><div class="setting stacked">
+              <h3 id="favourite-form-heading">Add a Favourite</h3>
+              <form id="favourite-form">
+                <label class="setting-title" for="favourite-title">Name</label><input id="favourite-title" type="text" maxlength="120" placeholder="e.g. School portal" autocomplete="off" disabled>
+                <label class="setting-title" for="favourite-url" style="margin-top:12px">Website</label><input id="favourite-url" type="text" maxlength="2048" placeholder="https://example.com" required autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="favourite-message" disabled><p class="field-message" id="favourite-message" aria-live="polite"></p>
+                <div class="actions"><button id="save-favourite" class="button primary" type="submit" disabled>Add Favourite</button><button id="cancel-favourite-edit" class="button" type="button" hidden>Cancel edit</button></div>
+              </form>
+            </div></div>
+            <div class="group">
+              <div class="setting"><div><label class="setting-title" for="showTaskbarHistory">Most visited and recent sites</label><p class="description">Shown in the same menu. Private tabs are never in it.</p></div><div class="control"><select id="showTaskbarHistory" data-key="showTaskbarHistory" disabled><option value="true">On</option><option value="false">Off</option></select><p class="field-message" id="showTaskbarHistory-message" aria-live="polite"></p></div></div>
+              <div class="setting"><div><span class="setting-title">Clear taskbar history</span><p class="description">Your Favourites stay.</p></div><button id="clear-taskbar-history" class="button" type="button" disabled>Clear…</button></div>
+            </div>
+          </div>
+        </div>
+        <p id="taskbar-error" class="history-error" role="status" hidden></p><p id="taskbar-status" class="note" role="status" hidden></p>
+        <button id="recover-taskbar" class="button" type="button" hidden disabled>Back up and reset unreadable taskbar data…</button>
+        <p class="note">Windows decides how many fit. If you remove one in the Windows menu, Restore brings it back.</p>
+      </section>
+
+      <section id="panel-profiles" role="tabpanel" aria-labelledby="tab-profiles" tabindex="0" hidden>
+        <div id="profiles-home">
+          <button class="seg-btn manage-door" id="profiles-manage" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6Z M8.5 11V8a3.500 3.500 0 0 1 7 0v3 M12 14.500v2.500"/></svg><span><b>Manage profiles</b><small>Lock with a PIN, set limits, choose which one opens first</small></span><i aria-hidden="true">›</i></button>
+          <div class="room-head"><h2>Profiles</h2><button class="button" id="profile-new" type="button" disabled>Add a profile</button></div>
+          <form class="profile-form" id="profile-form" hidden><input id="profile-form-name" type="text" maxlength="40" autocomplete="off" aria-label="Profile name" placeholder="Name"><button class="button primary" type="submit" id="profile-form-go">Add</button><button class="button" type="button" id="profile-form-cancel">Cancel</button></form>
+          <ul class="people" id="profile-list" aria-label="Profiles"></ul>
+          <p class="note">Each profile keeps its own accounts, history, bookmarks, extensions and settings, and opens in its own window.</p>
+        </div>
+        <div id="profiles-manager" hidden>
+          <button class="folded-back" id="profiles-back" type="button">← Profiles</button>
+          <h2>Manage profiles</h2>
+          <div class="group" id="manage-locked" hidden><div class="setting"><div><span class="setting-title">Locked</span><p class="description">Type the PIN for managing to change locks, limits and the start-up profile.</p></div><button class="button primary" id="manage-unlock" type="button">Unlock</button></div></div>
+          <div id="manage-open">
+            <h3>Opens on start-up</h3>
+            <div class="start-choices" id="startup-choices" role="radiogroup" aria-label="Opens on start-up"></div>
+            <h3>Locks and limits</h3>
+            <div id="manage-list"></div>
+            <h3>This page</h3>
+            <div class="group"><div class="setting"><div><span class="setting-title">A PIN for managing</span><p class="description" id="managepin-says">Without one, anyone in any profile can change what is set here.</p></div><div class="actions"><button class="button" id="managepin-set" type="button">Set a PIN</button><button class="button" id="managepin-remove" type="button" hidden>Remove</button></div></div></div>
+            <p class="note">A PIN stops Corion from opening a profile. It does not encrypt its files, and someone who can use this Windows account can still reach them.</p>
+          </div>
+        </div>
+      </section>
+      <section id="panel-payments" role="tabpanel" aria-labelledby="tab-payments" tabindex="0" hidden>
+        <h2>Payments</h2>
+        <div class="cave-wall vault" id="vault-room" data-made="false">
+          <span class="man" aria-hidden="true"></span><span class="cave-mouth" aria-hidden="true"><i></i></span>
+          <div class="wall-words"><b id="vault-title">Your cards, behind a boulder</b><p id="vault-text">Encrypted, and only yours to open.</p><button class="button primary" id="vault-open" type="button" disabled>Make a vault</button></div>
+        </div>
+        <p class="field-message" id="vault-problem" role="status"></p>
+        <div class="room-head"><h2>Ways in</h2><button class="button" id="vault-way" type="button" disabled>Add a way in</button></div>
+        <div class="people ways" id="vault-ways"></div>
+        <p class="note">Any one of them opens the vault. Fingerprint and face come from Windows Hello. An authenticator's code is asked on top.</p>
+        <h3>When you pay</h3>
+        <div class="group">
+          <div class="setting"><div><label class="setting-title" for="askToSaveCards">Offer to keep a card</label><p class="description">After you pay somewhere, Corion asks if it should keep that card. Nothing is kept unless you say yes.</p></div><div class="control"><select id="askToSaveCards" data-key="askToSaveCards" disabled><option value="true">On</option><option value="false">Off</option></select><p class="field-message" id="askToSaveCards-message" aria-live="polite"></p></div></div>
+          <div class="setting stacked"><span class="setting-title">Pay with a saved card</span><p class="description">On a checkout page, click the key on the toolbar. Corion asks for your way in, you pick the card, and it fills everything but the security code.</p></div>
+        </div>
+        <h3>How it is kept</h3>
+        <div class="leaves">
+          <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6Z M8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg><b>Always encrypted</b><span>AES-256, on this PC only</span></summary><p>Cards are sealed with AES-256-GCM. The key is never stored: it is made again each time from your password or by Windows Hello. The file is also sealed for your Windows account. Cards never leave this PC and are not in backups.</p></details>
+          <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M6 4h14v14"/></svg><b>No way around it</b><span>No reset, no spare key</span></summary><p>Corion keeps no copy of the key and no recovery. If you lose every way in, the cards can't be brought back by anyone. Add two ways in to be safe.</p></details>
+          <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3Z M3 10h18 M15 15h3"/></svg><b>What is not kept</b><span>The security code on the back</span></summary><p>The three or four digits on the back are never saved. You type them when you pay. Corion does not read them.</p></details>
+          <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20Z M12 9v5M12 17v.500"/></svg><b>What it can't stop</b><span>Someone already inside your PC</span></summary><p>While the vault is open, or once a card is filled into a page, that page and any bad program running as you can read it. Keep Windows clean and pay only on sites you trust. Adding the authenticator makes using the vault harder, but the encryption itself comes from your password or Windows Hello.</p></details>
+        </div>
+        <button class="button quiet" id="vault-destroy" type="button" hidden>Delete the vault and every card…</button>
+      </section>
+      <section id="panel-look" role="tabpanel" aria-labelledby="tab-look" tabindex="0" hidden>
+        <h2>Appearance</h2>
+        <div class="look" id="look" data-shape="classic" data-size="normal" aria-hidden="true">
+          <div class="p-tabs"><span class="p-tab on"><i></i>Cave paintings</span><span class="p-tab"><i></i>Weather</span><span class="p-tab"><i></i>Homework</span><span class="p-tab"><i></i>Music</span></div>
+          <div class="p-bar"><i></i><i></i><span class="p-url" id="look-url">https://corion.space/caves/bhimbetka</span></div>
+          <div class="p-side"><div class="p-row on"><i></i>Cave paintings</div><div class="p-row"><i></i>Weather</div><div class="p-row"><i></i>Homework</div><div class="p-row"><i></i>Music</div></div>
+          <div class="p-page"><div class="p-scroll"><b>Rock Shelter 8</b><span>Bhimbetka, India. Paintings of hunts, dances and animals, some around ten thousand years old.</span><em></em><span>The painters used red and white made from crushed stone. Later visitors painted over the older scenes, so one wall can hold many ages.</span><span>Horses, boar and deer appear most often. The shelters were found again in 1957 from the window of a train.</span></div></div>
+        </div>
+        <section id="panel-layout" class="settings-region" role="region" aria-labelledby="layout-heading">
+        <h3 id="layout-heading">Window shape</h3>
+        <div class="group">
+          <div class="setting stacked">
+            <p class="setting-title">Where your tabs live</p>
+            <p class="description">Pick how the tabs and the toolbar sit around your pages. Changes apply straight away.</p>
+            <input type="hidden" id="browserLayout" data-key="browserLayout" value="classic" disabled>
+            <div class="layout-cards" role="radiogroup" aria-label="Where your tabs live">
+              <label class="layout-card"><input type="radio" name="layout-choice" value="classic" disabled><span class="layout-thumb thumb-classic" aria-hidden="true"><i class="tabs t1"></i><i class="tabs t2"></i><i class="tabs t3"></i><i class="bar"></i></span><span class="layout-name">Tabs on top</span></label>
+              <label class="layout-card"><input type="radio" name="layout-choice" value="dynamic" disabled><span class="layout-thumb thumb-dynamic" aria-hidden="true"><i class="bar"></i><i class="tabs t1"></i><i class="tabs t2"></i><i class="tabs t3"></i></span><span class="layout-name">Toolbar first</span></label>
+              <label class="layout-card"><input type="radio" name="layout-choice" value="compact" disabled><span class="layout-thumb thumb-compact" aria-hidden="true"><i class="bar"></i><i class="tabs t1"></i><i class="tabs t2"></i><i class="tabs t3"></i></span><span class="layout-name">One row</span></label>
+              <label class="layout-card"><input type="radio" name="layout-choice" value="vertical" disabled><span class="layout-thumb thumb-vertical" aria-hidden="true"><i class="bar"></i><i class="side s1"></i><i class="side s2"></i><i class="side s3"></i></span><span class="layout-name">Tabs left</span></label>
+              <label class="layout-card"><input type="radio" name="layout-choice" value="right" disabled><span class="layout-thumb thumb-right" aria-hidden="true"><i class="bar"></i><i class="side s1"></i><i class="side s2"></i><i class="side s3"></i></span><span class="layout-name">Tabs right</span></label>
+            </div>
+            <p class="field-message" id="browserLayout-message" aria-live="polite"></p>
+          </div>
+          <div class="setting"><div><label class="setting-title" for="centeredAddressBar-switch">Narrow address bar</label><p class="description">Keeps the address bar a comfortable width in the middle of the toolbar, even in a wide window.</p></div><div class="switch-control"><input type="checkbox" id="centeredAddressBar-switch" data-mirror="centeredAddressBar" disabled><input type="hidden" id="centeredAddressBar" data-key="centeredAddressBar" value="false" disabled><p class="field-message" id="centeredAddressBar-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><label class="setting-title" for="minimalUrl-switch">Show only the site name</label><p class="description">The address bar shows just the site, like corion.space. Click it to see the full address.</p></div><div class="switch-control"><input type="checkbox" id="minimalUrl-switch" data-mirror="minimalUrl" disabled><input type="hidden" id="minimalUrl" data-key="minimalUrl" value="false" disabled><p class="field-message" id="minimalUrl-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><label class="setting-title" for="addressLoadingProgress-switch">Loading line</label><p class="description">A thin line runs along the address bar while a page loads.</p></div><div class="switch-control"><input type="checkbox" id="addressLoadingProgress-switch" data-mirror="addressLoadingProgress" disabled><input type="hidden" id="addressLoadingProgress" data-key="addressLoadingProgress" value="true" disabled><p class="field-message" id="addressLoadingProgress-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><label class="setting-title" for="framelessMode-switch">Hide the bars</label><p class="description">Tabs and toolbar tuck away so pages get the whole window. Move the pointer to the top edge to bring them back.</p></div><div class="switch-control"><input type="checkbox" id="framelessMode-switch" data-mirror="framelessMode" disabled><input type="hidden" id="framelessMode" data-key="framelessMode" value="false" disabled><p class="field-message" id="framelessMode-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><label class="setting-title" for="roundedWebFrame-switch">Rounded pages</label><p class="description">Leaves a small gap around websites and rounds their corners.</p></div><div class="switch-control"><input type="checkbox" id="roundedWebFrame-switch" data-mirror="roundedWebFrame" disabled><input type="hidden" id="roundedWebFrame" data-key="roundedWebFrame" value="false" disabled><p class="field-message" id="roundedWebFrame-message" aria-live="polite"></p></div></div>
+        </div>
+        </section>
+        <h3>Colours</h3>
+        <div class="group">
+          <div class="setting"><div><span class="setting-title" data-new="look">Theme</span><p class="description">System follows Windows light and dark.</p></div><div class="seg-cell"><div class="seg" role="group" aria-label="Theme" id="theme-seg"><button class="seg-btn" type="button" data-theme-choice="dark" disabled>Dark</button><button class="seg-btn" type="button" data-theme-choice="light" disabled>Light</button><button class="seg-btn" type="button" data-theme-choice="system" disabled>System</button></div><input type="hidden" id="themePreset" data-key="themePreset" value="charcoal" disabled><input type="hidden" id="followWindowsTheme" data-key="followWindowsTheme" value="false" disabled><p class="field-message" id="themePreset-message" aria-live="polite"></p><p class="field-message" id="followWindowsTheme-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><span class="setting-title" data-new="look">Dark shade</span><p class="description">How dark the dark theme is.</p></div><div class="seg-cell"><div class="seg" role="group" aria-label="Dark shade" data-seg="themePreset"><button class="seg-btn" type="button" data-value="charcoal" disabled>Charcoal</button><button class="seg-btn" type="button" data-value="black" disabled>Black</button><button class="seg-btn" type="button" data-value="stone" disabled>Stone</button></div></div></div>
+          <div class="setting"><div><span class="setting-title" data-new="look">Tint</span><p class="description"><span id="tint-name">Rock</span></p></div><div class="seg-cell"><div class="tints" role="group" aria-label="Tint" data-seg="chromeTint"><button class="seg-btn" type="button" data-value="none" style="--dot:#6d6d6d" title="Rock" aria-label="Rock" disabled></button><button class="seg-btn" type="button" data-value="river" style="--dot:#4f7fb0" title="River" aria-label="River" disabled></button><button class="seg-btn" type="button" data-value="moss" style="--dot:#5e8f5a" title="Moss" aria-label="Moss" disabled></button><button class="seg-btn" type="button" data-value="ochre" style="--dot:#b88a3c" title="Ochre" aria-label="Ochre" disabled></button><button class="seg-btn" type="button" data-value="clay" style="--dot:#b05a45" title="Clay" aria-label="Clay" disabled></button><button class="seg-btn" type="button" data-value="dusk" style="--dot:#7d68b0" title="Dusk" aria-label="Dusk" disabled></button></div><input type="hidden" id="chromeTint" data-key="chromeTint" value="none" disabled><p class="field-message" id="chromeTint-message" aria-live="polite"></p></div></div>
+        </div>
+        <h3>Bars</h3>
+        <div class="group">
+          <div class="setting"><div><label class="setting-title" data-new="look" for="floatingAddressBar-switch">Floating address bar</label><p class="description">Ctrl+L opens the address in the middle of the page, with your matching tabs and bookmarks.</p></div><div class="switch-control"><input type="checkbox" id="floatingAddressBar-switch" data-mirror="floatingAddressBar" disabled><input type="hidden" id="floatingAddressBar" data-key="floatingAddressBar" value="false" disabled><p class="field-message" id="floatingAddressBar-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><span class="setting-title">Favourites bar</span><p class="description">The row of bookmarks below the address bar.</p></div><div class="seg-cell"><div class="seg" role="group" aria-label="Favourites bar" data-seg="bookmarksBarMode"><button class="seg-btn" type="button" data-value="always" disabled>Always</button><button class="seg-btn" type="button" data-value="new-tab" disabled>New tab</button><button class="seg-btn" type="button" data-value="hidden" disabled>Never</button></div><input type="hidden" id="bookmarksBarMode" data-key="bookmarksBarMode" value="always" disabled><p class="field-message" id="bookmarksBarMode-message" aria-live="polite"></p></div></div>
+          <div class="setting" id="peek-row"><div><span class="setting-title" data-new="look">Side peek</span><p class="description">Move the pointer to the window's edge and your tabs slide over the page, even over a full screen video.</p><button class="button study-tool try-it" data-tool="peek" type="button" disabled>Show me</button></div><div class="seg-cell"><div class="seg" role="group" aria-label="Side peek" data-seg="sidePeek"><button class="seg-btn" type="button" data-value="off" disabled>Off</button><button class="seg-btn" type="button" data-value="fullscreen" disabled>Full screen</button><button class="seg-btn" type="button" data-value="always" disabled>Always</button></div><input type="hidden" id="sidePeek" data-key="sidePeek" value="fullscreen" disabled><p class="field-message" id="sidePeek-message" aria-live="polite"></p></div></div>
+        </div>
+        <h3>Day / night cycle</h3>
+        <div class="group">
+          <div class="setting"><div><label class="setting-title" for="autoHomeShortcuts-switch">Fill shortcuts with sites you visit</label><p class="description">Two pages of shortcuts on the start page, most visited first. Lock a site from its menu to keep it in place.</p></div><div class="switch-control"><input type="checkbox" id="autoHomeShortcuts-switch" data-mirror="autoHomeShortcuts" disabled><input type="hidden" id="autoHomeShortcuts" data-key="autoHomeShortcuts" value="true" disabled><p class="field-message" id="autoHomeShortcuts-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><label class="setting-title" for="homeSky-switch">Day / night cycle</label><p class="description">Light on the start page's cave painting, with a painted sun or moon.</p></div><div class="switch-control"><input type="checkbox" id="homeSky-switch" data-mirror="homeSky" disabled><input type="hidden" id="homeSky" data-key="homeSky" value="false" disabled><p class="field-message" id="homeSky-message" aria-live="polite"></p></div></div>
+          <div class="setting" id="daynight-row"><div><span class="setting-title">Time of day</span><p class="description" id="daynight-says">Auto follows your clock.</p></div><div class="seg-cell"><div class="seg sky-seg" role="group" aria-label="Time of day" data-seg="dayNight">
+            <button class="seg-btn" type="button" data-value="day" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100"/></svg>Day</button>
+            <button class="seg-btn" type="button" data-value="night" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10Z"/></svg>Night</button>
+            <button class="seg-btn" type="button" data-value="auto" disabled><span id="auto-sky" aria-hidden="true"></span>Auto</button></div><input type="hidden" id="dayNight" data-key="dayNight" value="auto" disabled><p class="field-message" id="dayNight-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><label class="setting-title" for="homeWeather-switch">Paint the weather</label><p class="description">Rain, snow or cloud on the wall. Off until you turn it on: the town below is sent to Open-Meteo, nothing else.</p></div><div class="switch-control"><input type="checkbox" id="homeWeather-switch" data-mirror="homeWeather" disabled><input type="hidden" id="homeWeather" data-key="homeWeather" value="false" disabled><p class="field-message" id="homeWeather-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><label class="setting-title" for="weatherPlace">Your town</label><p class="description">Used only for the weather.</p></div><div class="control"><input id="weatherPlace" style="font-family:inherit" data-key="weatherPlace" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Town or city" disabled><p class="field-message" id="weatherPlace-message" aria-live="polite"></p></div></div>
+        </div>
+        <section id="panel-companion" class="settings-region" role="region" aria-labelledby="companion-heading">
+        <h3 id="companion-heading">Caveman friend</h3>
+        <div class="group friend">
+          <div class="friend-stage" id="friend-stage" aria-hidden="true"><span class="man" id="friend-man"></span><span class="friend-says" id="friend-says">Ooga.</span></div>
+          <div class="setting"><div><label class="setting-title" for="companion-switch">Keep him around</label><p class="description">He stands on the edge of the window. Touch him and he murmurs, drag him and drop him where you like. Give him a task for your AI agent and he sharpens his axe by the fire until it is done. Left alone he sits, then sleeps.</p></div><div class="switch-control"><input type="checkbox" id="companion-switch" data-mirror="companion" disabled><input type="hidden" id="companion" data-key="companion" value="false" disabled><p class="field-message" id="companion-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><span class="setting-title">Furs</span><p class="description">What he wears.</p></div><div class="seg-cell"><div class="furs" role="group" aria-label="Furs" data-seg="companionFurs"><button class="seg-btn" type="button" data-value="0" title="Brown" aria-label="Brown furs" disabled><img src="cave/furs-0.png" alt=""></button><button class="seg-btn" type="button" data-value="1" title="Wolf" aria-label="Wolf furs" disabled><img src="cave/furs-1.png" alt=""></button><button class="seg-btn" type="button" data-value="2" title="Lion" aria-label="Lion furs" disabled><img src="cave/furs-2.png" alt=""></button><button class="seg-btn" type="button" data-value="3" title="Bear" aria-label="Bear furs" disabled><img src="cave/furs-3.png" alt=""></button><button class="seg-btn" type="button" data-value="4" title="Goat" aria-label="Goat furs" disabled><img src="cave/furs-4.png" alt=""></button><button class="seg-btn" type="button" data-value="5" title="Fox" aria-label="Fox furs" disabled><img src="cave/furs-5.png" alt=""></button></div><input type="hidden" id="companionFurs" data-key="companionFurs" value="0" disabled><p class="field-message" id="companionFurs-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><span class="setting-title">Size</span></div><div class="seg-cell"><div class="seg" role="group" aria-label="Size" data-seg="companionSize"><button class="seg-btn" type="button" data-value="small" disabled>Small</button><button class="seg-btn" type="button" data-value="normal" disabled>Normal</button><button class="seg-btn" type="button" data-value="big" disabled>Big</button></div><input type="hidden" id="companionSize" data-key="companionSize" value="normal" disabled><p class="field-message" id="companionSize-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><label class="setting-title" for="companionVoice-switch">Murmur out loud</label><p class="description">A short low hum when you touch him.</p></div><div class="switch-control"><input type="checkbox" id="companionVoice-switch" data-mirror="companionVoice" disabled><input type="hidden" id="companionVoice" data-key="companionVoice" value="false" disabled><p class="field-message" id="companionVoice-message" aria-live="polite"></p></div></div>
+        </div>
+        </section>
+        <h3>Tabs</h3>
+        <div class="group">
+          <div class="setting"><div><label class="setting-title" data-new="look" for="scrollingTabs-switch">Scrolling tabs</label><p class="description">Off, tabs shrink down to their icons.</p></div><div class="switch-control"><input type="checkbox" id="scrollingTabs-switch" data-mirror="scrollingTabs" disabled><input type="hidden" id="scrollingTabs" data-key="scrollingTabs" value="true" disabled><p class="field-message" id="scrollingTabs-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><span class="setting-title" data-new="look">Tab size</span><p class="description">How wide tabs get before they share the row.</p></div><div class="seg-cell"><div class="seg" role="group" aria-label="Tab size" data-seg="tabSize"><button class="seg-btn" type="button" data-value="long" disabled>Long</button><button class="seg-btn" type="button" data-value="normal" disabled>Normal</button><button class="seg-btn" type="button" data-value="short" disabled>Short</button></div><input type="hidden" id="tabSize" data-key="tabSize" value="normal" disabled><p class="field-message" id="tabSize-message" aria-live="polite"></p></div></div>
+        </div>
+        <h3>Motion</h3>
+        <div class="group">
+          <div class="setting"><div><label class="setting-title" for="reduceMotion-switch">Reduce motion</label><p class="description">Holds Corion's own animations and the start page's moving backgrounds still.</p></div><div class="switch-control"><input type="checkbox" id="reduceMotion-switch" data-mirror="reduceMotion" disabled><input type="hidden" id="reduceMotion" data-key="reduceMotion" value="false" disabled><p class="field-message" id="reduceMotion-message" aria-live="polite"></p></div></div>
+        </div>
+      </section>
+      <section id="panel-hunting" role="tabpanel" aria-labelledby="tab-hunting" tabindex="0" hidden>
+        <h2>AI Hunting</h2>
+        <div class="group">
+          <div class="setting"><div><label class="setting-title" data-new="hunting" for="aiHunting-switch">AI Hunting</label><p class="description" id="hunting-status">AI Hunting is disabled. Do you want to connect your AI agent to Corion?</p></div><div class="switch-control"><input type="checkbox" id="aiHunting-switch" data-mirror="aiHunting" disabled><input type="hidden" id="aiHunting" data-key="aiHunting" value="false" disabled><p class="field-message" id="aiHunting-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><span class="setting-title" data-new="hunting">How much it can do</span><p class="description" id="hunting-level">Navigate, Assist, Delegate or your own mix, action by action.</p></div><button class="button study-tool" data-tool="huntinglevel" type="button" disabled>Change</button></div>
+          <div class="setting"><div><span class="setting-title" data-new="hunting">Your agents</span><p class="description">Ollama or LM Studio on this PC, your own server, or a key from OpenRouter, OpenAI, Anthropic, Google Gemini, Mistral, xAI, DeepSeek, Groq, Perplexity or Cerebras.</p><ul class="agent-list" id="agent-list"></ul></div><button class="button study-tool" data-tool="hunting" id="open-hunting" type="button" disabled>Connect an agent</button></div>
+        </div>
+        <p class="note">Nothing is sent until you ask. Then your question, and a page's text if you pick one, goes straight from this PC to the service you connected, under their terms. Keys are encrypted for your Windows account. Off in private windows.</p>
+      </section>
+      <section id="panel-mods" role="tabpanel" aria-labelledby="tab-mods" tabindex="0" hidden>
+        <h2>Corion Mods</h2>
+        <div class="cave-wall workshop">
+          <div class="mini" aria-hidden="true"><div class="mini-word">CORION</div><div class="mini-tiles"><i></i><i></i><i></i><i></i></div><div class="mini-search"></div><div class="mini-clock">12:00</div><u class="h1"></u><u class="h2"></u><u class="h3"></u><u class="h4"></u></div>
+          <span class="man" aria-hidden="true"></span>
+          <div class="wall-words"><b>Paint your own Corion</b><p>Move the clock, logo, shortcuts and folders on the real start page. Change shapes, pictures, sounds, toolbar and tabs.</p><button class="button primary" id="open-mods" type="button">Open the workshop</button></div>
+        </div>
+        <section id="panel-appearance" class="settings-region" role="region" aria-labelledby="appearance-heading">
+        <h3 id="appearance-heading">Your tools</h3>
+        <p class="description" id="toolbar-help"><span id="toolbar-description">Click one to put it on the toolbar or away in the ≡ menu.</span> To move one, drag it on the toolbar itself.</p>
+        <div class="shelf">
+          <input type="hidden" id="toolbarOrder" data-key="toolbarOrder" value='["player","music","logins","dock","reminders","calculator","hunting","extensions","downloads","settings","menu"]' disabled>
+          <input type="hidden" id="toolbarHiddenItems" data-key="toolbarHiddenItems" value='[]' disabled>
+          <ol class="toolbar-list chips" id="toolbar-list" aria-labelledby="toolbar-description" aria-describedby="toolbar-help"></ol>
+          <p class="field-message" id="toolbarOrder-message" aria-live="polite"></p>
+          <p class="field-message" id="toolbarHiddenItems-message" aria-live="polite"></p>
+        </div>
+        </section>
+        <section id="panel-customization" class="settings-region" role="region" aria-labelledby="customization-heading">
+        <h3 id="customization-heading">More to carve</h3>
+        <div class="tiles fold-here">
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1-8.500 6"/><path d="M12 8v7M9 12.500l3 3 3-3"/></svg><div><span class="setting-title">Download ring</span><p class="description">The colour of the ring while a file loads.</p></div><button class="button" id="open-native-customization" type="button">Choose</button></div>
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4Z M4 16l5-5 4 4 3-3 4 4"/><circle cx="15.500" cy="9" r="1.500"/></svg><div><span class="setting-title">Shortcut pictures</span><p class="description">Covers you gave your shortcuts: reuse or remove them.</p></div><button class="button" id="open-shortcut-media" type="button">Open</button></div>
+        </div>
+        </section>
+        <h3>Sound</h3>
+        <div class="group">
+          <div class="setting"><div class="with-logo"><span class="engine-logo" id="music-logo" aria-hidden="true"></span><div><span class="setting-title">Where music comes from</span><p class="description">Used by the music player on your toolbar.</p></div></div><div class="seg-cell"><div class="seg" role="group" aria-label="Where music comes from" data-seg="musicPlayerSource"><button class="seg-btn" type="button" data-value="spotify" disabled>Spotify</button><button class="seg-btn" type="button" data-value="apple" disabled>Apple Music</button><button class="seg-btn" type="button" data-value="custom" disabled>My site</button></div><input type="hidden" id="musicPlayerSource" data-key="musicPlayerSource" value="spotify" disabled><p class="field-message" id="musicPlayerSource-message" aria-live="polite"></p></div></div>
+          <div class="setting" id="music-custom-row"><div><label class="setting-title" for="musicPlayerCustomUrl">My music site</label><p class="description">An HTTPS address.</p></div><div class="control"><input id="musicPlayerCustomUrl" data-key="musicPlayerCustomUrl" type="url" maxlength="2048" placeholder="https://example.com/music" autocomplete="off" disabled><p class="field-message" id="musicPlayerCustomUrl-message" aria-live="polite"></p></div></div>
+          <div class="setting"><div><span class="setting-title">Private tab sound</span><p class="description" id="private-sound-selection">Your own MP3 for the Private Cave.</p></div><button class="button study-tool" id="open-private-sound" type="button" disabled>Choose…</button></div>
+          <div class="setting"><div><span class="setting-title">Spotify</span><p class="description">Spotify's songs are protected (DRM) and don't play in Corion. This opens Spotify in your video browser below.</p></div><button class="button study-tool" id="open-spotify-external" type="button" disabled>Open Spotify</button></div>
+        </div>
+        <p class="note">Ambient sound starts off; set it in the workshop. It and moving backgrounds stop while Corion is hidden.</p>
+        <h3>Video</h3>
+        <div class="group">
+          <div class="setting"><div><span class="setting-title">Protected video</span><p class="description">Corion plays MP4 (H.264/AAC), YouTube and most other video. It doesn't play protected video (DRM), such as Netflix, Spotify, Disney+ and Prime Video. When a page needs it, or a video's format won't play, Corion shows a bar under the toolbar to open that page in another browser. Nothing opens by itself.</p></div></div>
+          <div class="setting"><div><label class="setting-title" for="videoBrowser">Open that video in</label><p class="description">Private tabs open the other browser's private window. Automatic uses Brave, or Edge if Brave isn't installed.</p></div><div class="control"><select id="videoBrowser" data-key="videoBrowser" disabled><option value="auto">Automatic</option><option value="brave">Brave</option><option value="edge">Microsoft Edge</option><option value="chrome">Google Chrome</option><option value="firefox">Firefox</option></select><p class="field-message" id="videoBrowser-message" aria-live="polite"></p></div></div>
+        </div>
+      </section>
+      <section id="panel-study" role="tabpanel" aria-labelledby="tab-study" tabindex="0" hidden>
+        <h2>Tools</h2>
+        <h3>Every day</h3>
+        <div class="tiles">
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a6 6 0 0 1 6 6v4l2 3H4l2-3v-4a6 6 0 0 1 6-6Z M10 20h4"/></svg><div><span class="setting-title">Reminders and to do</span><p class="description">Tasks with alerts while Corion is open.</p></div><button class="button everyday-tool" id="open-reminders" type="button" disabled>Open</button></div>
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6Z M9 7h6 M9 12h1M14 12h1M9 16h1M14 16h1"/></svg><div><span class="setting-title">Calculator</span><p class="description">Standard and scientific.</p></div><button class="button everyday-tool" id="open-calculator" type="button" disabled>Open</button></div>
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v5H4Z M7 14h10 M7 18h6"/></svg><div><span class="setting-title">Command palette</span><p class="description">Find anything. Ctrl+K.</p></div><button class="button study-tool" data-tool="palette" type="button" disabled>Open</button></div>
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4Z M14 5v14"/></svg><div><span class="setting-title">Website side panels</span><p class="description">A site in a narrow drawer beside your page.</p></div><button class="button" id="open-web-panels" type="button" aria-label="Open website panel">Open</button></div>
+        </div>
+        <h3>Study and reading</h3>
+        <div class="tiles">
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6l2 2h8v10H4Z"/></svg><div><span class="setting-title">Workspaces</span><p class="description">Save a set of tabs and open it again.</p></div><button class="button study-tool" data-tool="workspaces" type="button" disabled>Open</button></div>
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16l-7-4-7 4Z"/></svg><div><span class="setting-title">Study sessions</span><p class="description">Named collections of tabs.</p></div><div class="actions"><button class="button" id="open-study-sessions" type="button">Open</button><button class="button quiet" id="clear-study-sessions" type="button">Clear</button></div></div>
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5Z M8 11h8M8 15h6"/></svg><div><span class="setting-title">Page notes</span><p class="description">Quotes and notes on the pages they came from.</p></div><div class="actions"><button class="button" id="open-page-notes" type="button">Open</button><button class="button quiet" id="clear-page-notes" type="button">Clear</button></div></div>
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-8-1v13c2-1 5-1 8 1 3-2 6-2 8-1V5c-2-1-5-1-8 1Z M12 6v13"/></svg><div><span class="setting-title">Offline reading</span><p class="description">Articles kept for when there is no internet.</p></div><button class="button study-tool" data-tool="reading" type="button" disabled>Open</button></div>
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m15.500 15.500 5 5"/></svg><div><span class="setting-title">Library</span><p class="description">Search everything you saved. Ctrl+Shift+L.</p></div><button class="button study-tool" data-tool="library" type="button" disabled>Open</button></div>
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 8l4-4 4 4M5 14v6h14v-6"/></svg><div><span class="setting-title">Research export</span><p class="description">Sources and quotes as Markdown, HTML or JSON.</p></div><button class="button study-tool" data-tool="export" type="button" disabled>Open</button></div>
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.500"/></svg><div><span class="setting-title">Corion Watch</span><p class="description">Tells you when part of a page changes.</p></div><button class="button study-tool" data-tool="watches" type="button" disabled>Open</button></div>
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7M17 14v6M14 17h6"/></svg><div><span class="setting-title">Form rescue</span><p class="description">Long text you typed, kept encrypted for 7 days.</p></div><button class="button study-tool" data-tool="drafts" type="button" disabled>Open</button></div>
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v9M8 10l4 4 4-4M4 19h16"/></svg><div><span class="setting-title">Download rules</span><p class="description">Send files to folders by site or type.</p></div><button class="button study-tool" data-tool="rules" type="button" disabled>Open</button></div>
+        </div>
+        <h3>Setup and rescue</h3>
+        <div class="tiles">
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg><div><span class="setting-title">Browser setup</span><p class="description">Bring bookmarks, choose search and looks again.</p></div><button class="button study-tool" data-tool="setup" type="button" disabled>Open</button></div>
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4Z M8 7V4h8v3 M12 11v4M10 13h4"/></svg><div><span class="setting-title">Backup</span><p class="description">Save bookmarks, notes, workspaces and reading.</p></div><button class="button study-tool" data-tool="backup" type="button" disabled>Open</button></div>
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3 6M4 12V6M4 12h6"/></svg><div><span class="setting-title">Recover last session</span><p class="description">After a crash: your tabs back.</p></div><button class="button" id="open-recovery" type="button">Open</button></div>
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h4l2-6 4 11 2-5h6"/></svg><div><span class="setting-title">Browser health</span><p class="description">Memory, processes and sleeping tabs.</p></div><button class="button study-tool" data-tool="health" type="button" disabled>Open</button></div>
+        </div>
+      </section>
+
+      <section id="panel-shield" role="tabpanel" aria-labelledby="tab-shield" tabindex="0" hidden>
+        <h2>Shield / Privacy</h2>
+        <div class="cave-wall guard" id="shield-room" data-on="true">
+          <span class="man" aria-hidden="true"></span>
+          <div class="cracks" id="shield-stones" aria-hidden="true"></div>
+          <div class="wall-words"><b id="shield-room-title">He is hunting</b><p id="shield-room-text">Ads and trackers are smashed before they load.</p>
+            <div class="counts"><div><b id="shield-today">0</b><span>today</span></div><div><b id="shield-week">0</b><span>last 7 days</span></div><div><b id="shield-all">0</b><span>all time</span></div></div></div>
+          <div class="strokes" id="shield-strokes" role="img" aria-label="Blocked each day"></div>
+        </div>
+        <h3>What he does</h3>
+        <div class="choices" role="group" aria-label="What he does" data-seg="defaultProtectionEnabled">
+          <button class="seg-btn choice" type="button" data-value="true" disabled><span class="choice-man hunt" aria-hidden="true"></span><span><b>Hunting</b><small>Smashes ads and trackers on every site. Sites you changed keep their own choice.</small></span></button>
+          <button class="seg-btn choice" type="button" data-value="false" disabled><span class="choice-man rest" aria-hidden="true"></span><span><b>Relaxing</b><small>Lets everything through. For when a site breaks.</small></span></button>
+        </div>
+        <input type="hidden" id="defaultProtectionEnabled" data-key="defaultProtectionEnabled" value="true" disabled><p class="field-message" id="defaultProtectionEnabled-message" aria-live="polite"></p>
+        <h3>How hard he hits</h3>
+        <div class="choices" role="group" aria-label="How hard he hits" data-seg="shieldAggressiveness">
+          <button class="seg-btn choice slim" type="button" data-value="standard" disabled><span class="stones one" aria-hidden="true"><i></i></span><span><b>Standard</b><small>Ads and trackers, also in embedded frames.</small></span></button>
+          <button class="seg-btn choice slim" type="button" data-value="strict" disabled><span class="stones three" aria-hidden="true"><i></i><i></i><i></i></span><span><b>Strict</b><small>Also cuts tracking codes out of addresses.</small></span></button>
+        </div>
+        <input type="hidden" id="shieldAggressiveness" data-key="shieldAggressiveness" value="standard" disabled><p class="field-message" id="shieldAggressiveness-message" aria-live="polite"></p>
+        <div class="group"><div class="setting"><div><span class="setting-title">Filters</span><p class="description" id="shield-engine-status" role="status" aria-live="polite">Loading filter status…</p><p class="description">Fresh ones come by themselves at 1:00. Not every ad can be caught, and sites change.</p></div><button class="button" id="refresh-shield" type="button" aria-describedby="shield-engine-status" disabled>Update filters</button></div></div>
+        <h3>Your doors</h3>
+        <div class="tiles fold-here">
+          <div class="setting tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h9v17M15 6l4 1v14h-4M12 12v1.500"/></svg><div><span class="setting-title">Website permissions</span><p class="description">Camera, microphone, location and notices, site by site.</p></div><button class="button study-tool" data-tool="permissions" type="button" disabled>Manage</button></div>
+        </div>
+        <h3>What leaves this PC</h3>
+        <div class="leaves" id="privacy-center">
+          <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m15.500 15.500 5 5"/></svg><b>Searches</b><span>Only to the search engine you chose</span></summary><p>Submitting a search sends its text to your selected search provider. Online suggestions also send typed search text before submission when enabled; they start off for new profiles and are disabled in private tabs. Change your provider and suggestions in General.</p></details>
+          <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-4.600 8.100-8 10-3.400-1.900-8-5-8-10V6Z"/></svg><b>Filter lists and updates</b><span>Downloaded from their publishers</span></summary><p>Shield downloads filter lists from their publishers. Checking for releases contacts the configured release feed. Visited websites, installed extensions and website panels have their own network behavior.</p></details>
+          <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg><b>Music recognition and translation</b><span>Only when you ask for it</span></summary><p>Music recognition is optional: after your permission and action, an acoustic fingerprint is sent to the unofficial recognition service. Microphone permission is separate from website microphone rules. Translation previews the page URL or selected text and sends it to Google Translate only after confirmation. Private translation still makes an online request.</p></details>
+          <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8 12 4l8 4v8l-8 4-8-4Z M4 8l8 4 8-4M12 12v8"/></svg><b>What stays here</b><span>History, bookmarks, notes, logins, settings</span></summary><p>Profiles keep history, bookmarks, notes, saved logins and settings on this Windows computer. Private tabs use temporary browsing sessions; websites and network providers can still see connections. Workspaces and offline articles remain in this profile until deleted. Unified Library searches local content; opening a website or rerunning a search contacts its provider.</p></details>
+          <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5Z M8 12h8M8 16h5"/></svg><b>Crash logs</b><span>Never sent by Corion</span></summary><p>This build writes crash.log and Chromium cef.log locally. It contains no automatic Corion usage or crash-report uploader. The managed crash log omits free-form details and exception messages and is limited to 1 MiB; Chromium logs are separate. Review and redact any logs before sharing them. Older logs can contain paths or other personal information.</p></details>
+        </div>
+        <h3>Sweep the cave</h3>
+        <div class="group">
+          <div class="setting" id="clear-row">
+            <div><span class="setting-title">Clear browsing data</span><p class="description" id="clear-description">Signs you out of sites and removes cookies, cache, site storage and installed extensions. Settings, bookmarks, notes, workspaces and saved logins stay.</p></div>
+            <button class="button clear-control" id="clear-data" type="button" aria-describedby="clear-description" aria-expanded="false" aria-controls="clear-confirmation" disabled>Clear browsing data…</button>
+            <div class="confirmation" id="clear-confirmation" hidden style="grid-column: 1 / -1;">
+              <p class="description" id="clear-warning">Clear this profile’s browsing data and close its normal/private tabs? Sites will sign you out. Installed extensions, website data, search/taskbar history, site zoom levels, research trails, recovery snapshots, rescued drafts, AI Hunting chats, Watches and notification receipts are removed. Settings, bookmarks, page notes, saved logins, study sessions, workspaces, offline articles, native shortcuts and artwork are kept. Delete saved collections in their own libraries. The native confirmation lists the full scope. This cannot be undone.</p>
+              <div class="actions"><button class="button primary" id="confirm-clear" type="button" aria-describedby="clear-warning">Clear data</button><button class="button" id="cancel-clear" type="button">Cancel</button></div>
+            </div>
+            <p class="field-message" id="clear-message" role="status" aria-live="polite" style="grid-column: 1 / -1;"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" tabindex="0" hidden>
+        <h2>Search History</h2>
+        <p class="intro">Your last 500 searches, saved on this computer. Private-tab searches are never saved. Click a search to run it again in a new tab.</p>
+        <div class="group"><div class="setting">
+          <div><span class="setting-title">Search History lock</span><p id="history-lock-state" class="description" role="status">Connecting…</p><p class="description">Protect the full list in Settings with a 5-digit passcode. Recent searches in the address bar stay visible.</p></div>
+          <div class="control actions history-lock-actions"><button id="enable-history-lock" class="button" type="button" disabled>Enable passcode</button><button id="change-history-code" class="button" type="button" hidden disabled>Change code</button><button id="disable-history-lock" class="button" type="button" hidden disabled>Remove lock</button><button id="lock-history-now" class="button" type="button" hidden disabled>Lock now</button></div>
+        </div></div>
+        <p id="history-lock-error" class="history-error" role="status" hidden></p>
+        <div id="history-locked" class="group" hidden><div class="about-section"><h3>Search History locked</h3><p class="description">Enter your passcode to view or manage saved searches. It locks again when you leave Search History.</p><div class="actions"><button id="unlock-history" class="button" type="button" disabled>Unlock history</button><button id="reset-history-lock" class="button" type="button" disabled>Forgot passcode / reset…</button></div></div></div>
+        <p id="history-error" class="history-error" role="status" hidden></p>
+        <div id="history-content" hidden>
+        <div class="history-toolbar"><input id="history-filter" type="text" placeholder="Filter your searches" aria-label="Filter search history" maxlength="2048" disabled><button id="clear-history" class="button" type="button" aria-controls="history-confirmation" aria-expanded="false" disabled>Clear history</button></div>
+        <div id="history-confirmation" class="group" hidden><div class="about-section"><p class="description">Delete all saved searches from this computer? This leaves your bookmarks, settings, and open tabs intact.</p><div class="actions"><button id="confirm-history-clear" class="button" type="button" disabled>Delete all searches</button><button id="cancel-history-clear" class="button" type="button">Cancel</button></div></div></div>
+        <div class="group"><ul id="history-list" class="history-list" aria-label="Saved searches"></ul><p id="history-empty" class="history-empty" role="status">Connecting to search history…</p></div>
+        </div>
+        <section id="panel-logins" class="settings-region" role="region" aria-labelledby="logins-heading">
+        <h3 id="logins-heading">Saved Logins</h3>
+        <p class="intro">Save usernames, email addresses and passwords on this computer. Use the key icon on an HTTPS sign-in page to choose an account and fill it. Corion does not submit the login for you.</p>
+        <div class="group"><div class="setting"><div><label class="setting-title" for="askToSaveLogins">Offer to save logins</label><p class="description">Ask when you submit a supported login form. Private tabs do not save or fill logins.</p></div><div class="control"><select id="askToSaveLogins" data-key="askToSaveLogins" disabled><option value="true">On</option><option value="false">Off</option></select><p class="field-message" id="askToSaveLogins-message" aria-live="polite"></p></div></div></div>
+        <div class="history-toolbar"><input id="logins-filter" type="text" placeholder="Filter sites or accounts" aria-label="Filter saved logins" maxlength="512" disabled><button id="add-login" class="button" type="button" disabled>Add login…</button><button id="import-logins" class="button with-stack" type="button" disabled><span class="browser-stack" aria-hidden="true"><img src="engine-icons/setup-chrome.png" alt=""><img src="engine-icons/setup-edge.png" alt=""><img src="engine-icons/setup-brave.png" alt=""><img src="engine-icons/setup-firefox.png" alt=""></span>Bring from another browser…</button><button id="clear-logins" class="button" type="button" disabled>Delete all…</button></div>
+        <p id="logins-error" class="history-error" role="status" hidden></p>
+        <div class="group"><ul id="logins-list" class="history-list" aria-label="Saved accounts"></ul><p id="logins-empty" class="history-empty" role="status">Connecting to saved logins…</p></div>
+        <p class="note">Saved logins keep their Windows account protection, separately from the Search History passcode. They are kept when you burn a tab or clear site data; remove them here. Some sites use custom or multi-step forms: add the login manually, then use the key icon at each sign-in step.</p>
+        </section>
+      </section>
+
+
+      <section id="panel-extensions" role="tabpanel" aria-labelledby="tab-extensions" tabindex="0" hidden>
+        <h2>Extensions</h2>
+        <div class="group">
+          <div class="setting">
+            <div><span class="setting-title">Installed extensions</span><p class="description">Enable, disable, remove or reload extensions. Review each extension's permissions and options in the manager.</p></div>
+            <button class="button extension-action" id="manage-extensions" type="button" disabled>Manage extensions</button>
+          </div>
+          <div class="setting">
+            <div><span class="setting-title">Install from folder</span><p class="description">Choose an unpacked extension folder containing manifest.json. Keep the folder in place after installation.</p></div>
+            <button class="button extension-action" id="install-extension" type="button" disabled>Choose folder…</button>
+          </div>
+          <div class="setting">
+            <div><span class="setting-title">Find extensions</span><p class="description">Browse the Chrome Web Store. Store installation and individual extensions may have compatibility limits.</p></div>
+            <button class="button extension-action" id="browse-extensions" type="button" disabled>Browse store</button>
+          </div>
+        </div>
+        <p class="note">Use modern Manifest V3 extensions. Extensions run in normal tabs only; management from a private window opens a normal window. Some Chrome-specific features, including toolbar action popups, are not available yet.</p>
+      </section>
+      <section id="panel-updates" role="tabpanel" aria-labelledby="tab-updates" tabindex="0" hidden>
+        <h2>Updates</h2>
+        <div class="group"><div class="setting"><div><span class="setting-title">Automatic browser updates</span><p class="description">Choose Stable or Preview, background checks and explicit restart. This development build has no production update feed or signing configuration; no automatic download is performed until configured.</p></div><button class="button study-tool" data-tool="automaticupdates" type="button" disabled>Manage automatic updates</button></div></div>
+        <div id="updates-release-summary"></div>
+        <div class="group"><div class="setting stacked">
+          <span class="setting-title">Installed browser</span>
+          <p id="updates-installed" class="description">Connecting to Corion?</p>
+          <p id="updates-build" class="note" style="overflow-wrap:anywhere"></p>
+          <p id="updates-source" class="note" style="overflow-wrap:anywhere"></p>
+          <p id="updates-installer" class="description"></p>
+        </div></div>
+        <div class="group"><div class="setting stacked">
+          <span class="setting-title">Release information</span>
+          <p id="updates-status" class="description" role="status" aria-live="polite">No check performed.</p>
+          <p id="updates-time" class="note"></p>
+          <p id="updates-cache-error" class="description" role="status" hidden></p>
+          <div class="actions"><button id="updates-check" class="button" type="button" disabled>Check for updates</button><button id="updates-cancel" class="button" type="button" hidden>Cancel check</button></div>
+          <p class="note">Checks run only when you ask. Corion does not automatically download, install or restart. Download metadata is not an authenticity guarantee.</p>
+        </div></div>
+        <h3>Published release</h3><div id="updates-published" class="group"><p class="history-empty">Release feed not published yet.</p></div>
+        <h3>Notes bundled with this build</h3><ul id="updates-highlights" class="credits"></ul><ul id="updates-limits" class="credits"></ul>
+      </section>
+      <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0" hidden>
+        <h2>About</h2>
+        <div class="cave-wall about-wall">
+          <span class="man" aria-hidden="true"></span><svg class="camp" viewBox="0 0 90 70" aria-hidden="true"><path d="M14 66 76 54M14 54l62 12" stroke="#a87447" stroke-width="8" stroke-linecap="round"/><path class="f1" d="M24 56C18 40 34 34 38 12c10 14 30 22 24 44Z" fill="#ec8a42"/><path class="f2" d="M35 56c-4-10 6-14 8-25 7 9 13 15 9 25Z" fill="#f7c55a"/></svg>
+          <div class="wall-words"><div class="about-word brand-name">CORION</div><p class="about-version">Version <span id="version">Loading…</span></p><p class="about-age">The new age: Corion 5.0, rebuilt from the cave up.</p><p>Your privacy is our main concern. Made by Coritex Network.</p>
+            <div class="actions"><button class="button primary study-tool" data-tool="whatsnew" type="button" disabled>What's new</button><a class="button as-link" href="https://corion.space/">corion.space</a></div></div>
+        </div>
+        <div class="tiles fold-here">
+          <a class="setting tile" href="https://corion.space/legal.html#privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-4.600 8.100-8 10-3.400-1.900-8-5-8-10V6Z"/></svg><div><span class="setting-title">Privacy</span><p class="description">What Corion does and doesn't do with your data.</p></div></a>
+          <a class="setting tile" href="https://corion.space/eula.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5Z M8 12h8M8 16h5"/></svg><div><span class="setting-title">Terms</span><p class="description">The rules for using Corion (EULA).</p></div></a>
+          <a class="setting tile" href="https://corion.space/support.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a4 4 0 0 1 8 0M7 12a5 5 0 0 0 10 0v-2H7Z M12 10v9M3 9l4 2M21 9l-4 2M3 19l4-3M21 19l-4-3"/></svg><div><span class="setting-title">Report a problem</span><p class="description">Tell us on corion.space. Never send passwords or private files.</p></div></a>
+        </div>
+        <h3>Thank you</h3>
+        <p class="thanks-intro">We always appreciate the people who helped us along the way.</p>
+        <div class="thanks-card">
+          <img src="thanks/blackrift.png" alt="BlackRift Studios logo">
+          <span class="thanks-tag">Where it started</span>
+          <h4>BlackRift Studios ❤️</h4>
+          <p>Minecraft projects that push the game past what it was made for. Hexiono was a developer there before Coritex Network. Huge thanks for everything.</p>
+          <div class="actions"><a class="button as-link" href="https://blackriftstudios.com/">Website</a><a class="button as-link" href="https://discord.gg/GSDssTwqtw">Discord</a></div>
+        </div>
+        <h3>Under the furs</h3>
+        <div class="leaves">
+          <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.500"/><path d="M12 8.500h8M9 14 5 7M15 14l-4 7"/></svg><b>The engine</b><span>Chromium, through CEF</span></summary><p>Pages are drawn by Chromium. Enter <strong>about:credits</strong> or <strong>about:license</strong> in the address bar for its notices and CEF's. Shield uses Brave's open-source filter engine. Corion supports Brave Search, DuckDuckGo, Google and Bing. We are working on our own search engine &lt;3.</p></details>
+          <details id="legal-information"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 8h12M4 14l2-6 2 6a2 2 0 0 1-4 0ZM16 14l2-6 2 6a2 2 0 0 1-4 0ZM9 20h6"/></svg><b>Legal information</b><span>Rights and licences</span></summary><p>Corion is free software under the GNU General Public License v3.0. The Corion name, the caveman logo and Coritex Network are trademarks and not covered by that licence. Earlier Corion material released under the Unlicense retains that permission. Third-party components and photographs keep their own licenses; no ownership of those components is claimed. The distribution includes license texts and third-party notices.</p><p>For the current public privacy notes, open <a href="https://corion.space/legal.html#privacy">Privacy and data notes</a>. Never send passwords, cookies, raw profile data or sensitive security reports in a problem report.</p></details>
+          <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg><b>This build</b><span>5.0 · The new age</span></summary><p>Corion 5.0 "The new age" is the first release of the 5.0 line: a new look, AI Hunting, payment cards, profiles with PINs, the caveman friend and a lighter engine. Corion Updater checks corion.space for new versions; Shield filter updates do not update the browser engine. Get Corion only from corion.space. Mandatory consumer and privacy rights remain applicable.</p></details>
+          <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4Z M4 16l5-5 4 4 3-3 4 4"/></svg><b>The cave paintings</b><span>Bhimbetka, India</span></summary><p>Photographs by <a href="https://commons.wikimedia.org/wiki/User:Bgag" target="_blank" rel="noopener noreferrer">Bernard Gagnon / Bgag</a>, 4 December 2013. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>: <a href="https://commons.wikimedia.org/wiki/File:Rock_Shelter_8,_Bhimbetka_03.jpg" target="_blank" rel="noopener noreferrer">Hunt · Rock Shelter 8</a>, <a href="https://commons.wikimedia.org/wiki/File:Rock_Shelter_9,_Bhimbetka_02.jpg" target="_blank" rel="noopener noreferrer">Horse · Rock Shelter 9</a>, <a href="https://commons.wikimedia.org/wiki/File:Rock_Shelter_15,_Bhimbetka_02.jpg" target="_blank" rel="noopener noreferrer">Boar · Rock Shelter 15</a>. Bundled photographs are resized Commons copies. The start page uses a viewport crop and dark overlay; the stored photographs are unchanged. Their license is separate from Corion’s code and branding.</p></details>
+          <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4 2-6 6-6 10a6 6 0 0 0 12 0c0-4-2-8-6-10Z"/></svg><b>The logo</b><span>Unchanged artwork</span></summary><p>The <a href="../assets/brand/corion-logo.png" target="_blank" rel="noopener noreferrer">original transparent artwork</a> supplied for Corion is used unchanged.</p></details>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="mods-rooms.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const token = () => window.crypto && typeof window.crypto.randomUUID === 'function'
+        ? window.crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+      const documentId = token();
+      const presentationVeil = document.getElementById('presentation-veil');
+      let presentationReady = false;
+      let presentationRevealed = false;
+
+      function revealPresentation(expectedDocumentId, animate) {
+        if (expectedDocumentId !== documentId || !presentationReady) return false;
+        if (presentationRevealed) return true;
+        presentationRevealed = true;
+        document.documentElement.classList.add('presentation-revealed');
+        if (animate === false || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          presentationVeil.hidden = true;
+          return true;
+        }
+        // The shell shows the HWND before calling reveal. Hidden renderers can
+        // pause animation frames, so asset readiness never waits for a frame.
+        window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+          presentationVeil.style.opacity = '0';
+          const finish = () => { presentationVeil.hidden = true; };
+          presentationVeil.addEventListener('transitionend', finish, { once: true });
+          window.setTimeout(finish, 180);
+        }));
+        return true;
+      }
+
+      function waitForPresentation(task) {
+        return new Promise((resolve) => {
+          const timeout = window.setTimeout(resolve, 5000);
+          const finish = () => { window.clearTimeout(timeout); resolve(); };
+          Promise.resolve(task).then(finish, finish);
+        });
+      }
+
+      function decodePresentationImage(source) {
+        return waitForPresentation(new Promise((resolve) => {
+          const image = new Image();
+          image.onload = () => {
+            if (typeof image.decode === 'function') image.decode().then(resolve, resolve);
+            else resolve();
+          };
+          image.onerror = resolve;
+          image.src = source;
+        }));
+      }
+
+      function preparePresentation(imageSources) {
+        const fonts = document.fonts ? waitForPresentation(document.fonts.ready) : Promise.resolve();
+        Promise.all([...imageSources.map(decodePresentationImage), fonts]).then(() => {
+          presentationReady = true;
+          if (window.CefSharp && typeof window.CefSharp.PostMessage === 'function') {
+            try { window.CefSharp.PostMessage({ type: 'corion.presentation.ready', documentId }); }
+            catch (_) { /* The shell can also read the readiness API. */ }
+          } else revealPresentation(documentId, true);
+        });
+      }
+
+      window.corionPresentation = Object.freeze({
+        documentId,
+        get ready() { return presentationReady; },
+        reveal: revealPresentation
+      });
+      const fields = Array.from(document.querySelectorAll('[data-key]'));
+      const keys = new Set(fields.map((field) => field.dataset.key));
+      const booleanPreferenceKeys = new Set(['defaultProtectionEnabled', 'askToSaveLogins', 'showTaskbarHistory', 'searchSuggestionsEnabled', 'reduceMotion',
+        'showHomeLogo', 'showHomeClock', 'showHomeShortcuts', 'showHomeBlockedCount', 'showTabPreviews', 'downloadNotifications', 'watchNotifications', 'privateAudioEnabled', 'privateAudioMuted', 'musicWidgetEnabled',
+        'centeredAddressBar', 'minimalUrl', 'addressLoadingProgress', 'framelessMode', 'roundedWebFrame',
+        'followWindowsTheme', 'scrollingTabs', 'floatingAddressBar', 'aiHunting', 'homeSky', 'homeWeather', 'companion', 'companionVoice', 'askToSaveCards', 'autoHomeShortcuts']);
+      const toolbarItems = { player: 'Floating media', music: 'Music finder', logins: 'Saved logins', dock: 'Dock', reminders: 'Reminders', calculator: 'Calculator', hunting: 'AI Hunting', extensions: 'Extensions', downloads: 'Downloads', settings: 'Settings', menu: 'Menu' };
+      const toolbarIds = Object.keys(toolbarItems);
+      const arrayPreferenceKeys = new Set(['toolbarOrder', 'toolbarHiddenItems']);
+      const pendingFields = new Map();
+      const dirtyFields = new Set();
+      const fieldErrors = new Map();
+      const queue = [];
+      let preferences = {};
+      let activeRequest = null;
+      let ready = false;
+      let connectionError = '';
+      let lastStatus = 'Saved';
+      let history = [];
+      let historyError = '';
+      let historyAllowed = false, historyLockEnabled = false, historyLockManageAllowed = false, historyLockError = '';
+      let historyEpoch = 0, historyAccessRevision = -1;
+      let logins = [];
+      let loginsError = '';
+      let loginsAllowed = false;
+      let favourites = [], taskbarError = '', taskbarStatus = '', favouriteEditId = null, taskbarAllowed = false;
+      let taskbarNeedsRecovery = false;
+
+      // A mistake in the Favourite form is shown under the Website box, not as a lost connection with Reconnect.
+      function showFavouriteError(text) {
+        $('favourite-message').textContent = text;
+        if (text) $('favourite-url').setAttribute('aria-invalid', 'true'); else $('favourite-url').removeAttribute('aria-invalid');
+      }
+      function resetFavouriteForm() {
+        favouriteEditId = null; $('favourite-form').reset(); showFavouriteError('');
+        $('favourite-form-heading').textContent = 'Add a Favourite';
+        $('save-favourite').textContent = 'Add Favourite'; $('cancel-favourite-edit').hidden = true;
+      }
+      function renderFavourites() {
+        const list = $('favourites-list'); list.replaceChildren();
+        favourites.forEach((entry, index) => {
+          const row = document.createElement('li'); row.className = 'history-row favourite-row';
+          const label = document.createElement('div'); label.className = 'history-open'; label.style.cursor = 'default';
+          const title = document.createElement('span'); title.className = 'history-query'; title.textContent = entry.title;
+          const url = document.createElement('span'); url.className = 'history-date'; url.textContent = entry.url + (entry.hidden ? ' — hidden through Windows' : '');
+          const mark = document.createElement('span'); mark.className = 'fav-mark'; mark.setAttribute('aria-hidden', 'true'); mark.textContent = (entry.title.trim()[0] || '?').toUpperCase();
+          label.append(title, url); row.append(mark, label);
+          const actions = document.createElement('div'); actions.className = 'favourite-actions'; row.append(actions);
+          const actionButton = (text, action, unavailable = false) => {
+            const button = document.createElement('button'); button.type = 'button'; button.className = 'button favourite-action'; button.textContent = text;
+            button.dataset.unavailable = String(unavailable); button.setAttribute('aria-label', (text === '↑' ? 'Move up' : text === '↓' ? 'Move down' : text) + ' ' + entry.title);
+            button.addEventListener('click', action); actions.append(button);
+          };
+          actionButton('Edit', () => {
+            if (!ready || activeRequest || queue.length || !taskbarAllowed) return;
+            favouriteEditId = entry.id; $('favourite-title').value = entry.title; $('favourite-url').value = entry.url;
+            $('favourite-form-heading').textContent = 'Edit Favourite'; $('save-favourite').textContent = 'Save changes';
+            $('cancel-favourite-edit').hidden = false; renderState(); $('favourite-title').focus();
+          });
+          actionButton('↑', () => requestTaskbar('up', entry.id), index === 0);
+          actionButton('↓', () => requestTaskbar('down', entry.id), index === favourites.length - 1);
+          if (entry.hidden) actionButton('Restore', () => requestTaskbar('restore', entry.id));
+          actionButton('Remove', () => requestTaskbar('remove', entry.id)); list.append(row);
+        });
+        $('favourite-count').textContent = favourites.length + ' of 8';
+        $('favourites-empty').hidden = favourites.length > 0;
+        $('favourites-empty').textContent = !taskbarAllowed ? 'Open normal Settings to manage Favourites.' : 'No Favourites saved yet.';
+        $('taskbar-error').hidden = !taskbarError; $('taskbar-error').textContent = taskbarError;
+        $('taskbar-status').hidden = !taskbarStatus; $('taskbar-status').textContent = taskbarStatus;
+      }
+      function requestTaskbar(action, id, value) {
+        if (!ready || !taskbarAllowed || activeRequest || queue.length) return;
+        connectionError = '';
+        queue.push({type:'corion.settings.taskbar.' + action, key:id, value, requestId:token()}); sendNext();
+      }
+
+      function renderLogins() {
+        const filter = $('logins-filter').value.trim().toLocaleLowerCase();
+        const list = $('logins-list');
+        list.replaceChildren();
+        const matches = logins.filter((entry) => (entry.origin + ' ' + entry.username).toLocaleLowerCase().includes(filter));
+        for (const entry of matches) {
+          const row = document.createElement('li'); row.className = 'history-row login-row';
+          const open = document.createElement('button'); open.type = 'button'; open.className = 'history-open login-action';
+          open.setAttribute('aria-label', 'Open ' + entry.origin);
+          const site = document.createElement('span'); site.className = 'history-query'; site.textContent = entry.origin;
+          const account = document.createElement('span'); account.className = 'history-date'; account.textContent = entry.username;
+          open.append(site, account); open.addEventListener('click', () => requestLogin('open', entry.id));
+          const update = document.createElement('button'); update.type = 'button'; update.className = 'button login-action'; update.textContent = 'Update password';
+          update.addEventListener('click', () => requestLogin('update', entry.id));
+          const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'button login-action'; remove.textContent = 'Remove';
+          remove.addEventListener('click', () => requestLogin('remove', entry.id));
+          row.append(open, update, remove); list.append(row);
+        }
+        $('logins-empty').hidden = matches.length > 0;
+        $('logins-empty').textContent = !ready ? 'Saved logins are unavailable until Corion connects.' : filter ? 'No matching sites or accounts.' : 'No logins saved yet.';
+        $('logins-error').hidden = !loginsError;
+        $('logins-error').textContent = loginsError;
+      }
+
+      function requestLogin(action, id) {
+        if (!ready || !loginsAllowed || activeRequest || queue.length) return;
+        connectionError = '';
+        queue.push({type:'corion.settings.logins.' + action, key:id, requestId:token()});
+        sendNext();
+      }
+
+      function renderHistory() {
+        if (!historyAllowed) { history = []; $('history-filter').value = ''; $('history-confirmation').hidden = true; }
+        $('history-content').hidden = !historyAllowed;
+        $('history-locked').hidden = !ready || !historyLockManageAllowed || !historyLockEnabled || historyAllowed;
+        $('history-lock-state').textContent = !ready ? 'Connecting…' : !historyLockManageAllowed ? 'Use normal Settings to manage search history.' :
+          !historyLockEnabled ? 'Off' : historyAllowed ? 'Unlocked until you leave Search History' : 'On — history is locked';
+        $('history-lock-error').hidden = !historyLockError;
+        $('history-lock-error').textContent = historyLockError;
+        $('enable-history-lock').hidden = historyLockEnabled;
+        $('change-history-code').hidden = !historyLockEnabled;
+        $('disable-history-lock').hidden = !historyLockEnabled;
+        $('lock-history-now').hidden = !historyLockEnabled || !historyAllowed;
+        const filter = $('history-filter').value.trim().toLocaleLowerCase();
+        const list = $('history-list');
+        list.replaceChildren();
+        const matches = history.filter((entry) => entry.query.toLocaleLowerCase().includes(filter));
+        // 5.0 "The new age": a timeline, one heading per day (Today, Yesterday, weekday, then the date).
+        let lastDay = '';
+        for (const entry of matches) {
+          const timestamp = new Date(entry.searchedAt);
+          const day = historyDayLabel(timestamp);
+          if (day !== lastDay) {
+            lastDay = day;
+            const heading = document.createElement('li');
+            heading.className = 'history-day'; heading.setAttribute('role', 'presentation'); heading.textContent = day;
+            list.append(heading);
+          }
+          const row = document.createElement('li');
+          row.className = 'history-row history-timeline-row';
+          const open = document.createElement('button');
+          open.type = 'button'; open.className = 'history-open history-action';
+          open.setAttribute('aria-label', 'Search again for ' + entry.query);
+          const glyph = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          glyph.setAttribute('class', 'history-glyph'); glyph.setAttribute('aria-hidden', 'true'); glyph.setAttribute('viewBox', '0 0 24 24');
+          glyph.innerHTML = '<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
+          const query = document.createElement('span'); query.className = 'history-query'; query.textContent = entry.query;
+          const date = document.createElement('time'); date.className = 'history-date';
+          date.dateTime = entry.searchedAt;
+          date.textContent = Number.isFinite(timestamp.getTime()) ? timestamp.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'}) : '';
+          open.append(glyph, query, date);
+          open.addEventListener('click', () => requestHistory('open', entry.id));
+          const remove = document.createElement('button');
+          remove.type = 'button'; remove.className = 'button history-action'; remove.textContent = 'Remove';
+          remove.setAttribute('aria-label', 'Remove ' + entry.query + ' from search history');
+          remove.addEventListener('click', () => requestHistory('remove', entry.id));
+          row.append(open, remove); list.append(row);
+        }
+        $('history-empty').hidden = matches.length > 0;
+        $('history-empty').textContent = !ready ? 'Search history is unavailable until Corion connects.' :
+          filter ? 'No searches match your filter.' : 'No searches saved yet.';
+        $('history-error').hidden = !historyError;
+        $('history-error').textContent = historyError;
+      }
+
+      function historyDayLabel(when) {
+        if (!Number.isFinite(when.getTime())) return 'Earlier';
+        const start = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+        const days = Math.round((start(new Date()) - start(when)) / 86400000);
+        if (days <= 0) return 'Today';
+        if (days === 1) return 'Yesterday';
+        if (days < 7) return when.toLocaleDateString([], {weekday: 'long'});
+        return when.toLocaleDateString([], {weekday: 'long', day: 'numeric', month: 'long', year: when.getFullYear() === new Date().getFullYear() ? undefined : 'numeric'});
+      }
+
+      function requestHistory(action, id) {
+        if (!ready || !historyAllowed || activeRequest || queue.length) return;
+        connectionError = '';
+        queue.push({ type: 'corion.settings.history.' + action, key: id, requestId: token() });
+        if (action === 'clear') {
+          $('history-confirmation').hidden = true;
+          $('clear-history').setAttribute('aria-expanded', 'false');
+        }
+        sendNext();
+      }
+
+      function requestHistoryLock(action) {
+        if (!ready || !historyLockManageAllowed || activeRequest || queue.length) return;
+        connectionError = '';
+        queue.push({type: 'corion.settings.history.' + action, requestId: token()});
+        sendNext();
+      }
+
+      function publishHistorySection() {
+        if (!ready || !hasBridge()) return;
+        try { window.CefSharp.PostMessage({type: 'corion.settings.history.section', documentId,
+          requestId: token(), historyEpoch, value: !$('panel-history').hidden && !document.hidden}); }
+        catch (_) { /* Native navigation and tab guards also revoke access. */ }
+      }
+
+      function hasBridge() {
+        return Boolean(window.CefSharp && typeof window.CefSharp.PostMessage === 'function');
+      }
+      function fieldValue(field) {
+        if (booleanPreferenceKeys.has(field.dataset.key)) return field.value === 'true';
+        if (field.dataset.key === 'backgroundDim' || field.dataset.key === 'hibernationMinutes' || field.dataset.key === 'tabMemoryLimitMb' || field.dataset.key === 'privateAudioVolume') return Number(field.value);
+        if (arrayPreferenceKeys.has(field.dataset.key)) {
+          try { return JSON.parse(field.value); } catch (_) { return null; }
+        }
+        return field.value.trim();
+      }
+      // Layout section: the picture cards and switches mirror hidden data-key fields, so saving goes through the normal queue.
+      function layoutMirrors(key) {
+        if (key === 'browserLayout') return Array.from(document.querySelectorAll('input[name="layout-choice"]'));
+        const theme = key === 'themePreset' ? Array.from(document.querySelectorAll('[data-theme-choice]')) : [];
+        return Array.from(document.querySelectorAll('[data-mirror="' + key + '"], [data-seg="' + key + '"] button')).concat(theme);
+      }
+      function renderLayoutControls() {
+        const layout = $('browserLayout').value;
+        for (const radio of layoutMirrors('browserLayout')) radio.checked = radio.value === layout;
+        for (const toggle of document.querySelectorAll('[data-mirror]')) toggle.checked = $(toggle.dataset.mirror).value === 'true';
+        for (const group of document.querySelectorAll('[data-seg]'))
+          for (const choice of group.querySelectorAll('button')) choice.setAttribute('aria-pressed', String(choice.dataset.value === $(group.dataset.seg).value));
+        showMusicLogo();
+        const follows = $('followWindowsTheme').value === 'true', light = $('themePreset').value === 'light';
+        if (!light) darkTheme = $('themePreset').value;
+        for (const choice of document.querySelectorAll('[data-theme-choice]'))
+          choice.setAttribute('aria-pressed', String(choice.dataset.themeChoice === (follows ? 'system' : light ? 'light' : 'dark')));
+        $('tint-name').textContent = document.querySelector('[data-seg="chromeTint"] [aria-pressed="true"]')?.title || '';
+        // The live preview.
+        const look = $('look');
+        look.dataset.shape = layout; look.dataset.size = $('tabSize').value;
+        look.classList.toggle('rounded', $('roundedWebFrame').value === 'true');
+        look.classList.toggle('narrow', $('centeredAddressBar').value === 'true');
+        look.classList.toggle('hide', $('framelessMode').value === 'true');
+        $('look-url').textContent = $('minimalUrl').value === 'true' ? 'corion.space' : 'https://corion.space/caves/bhimbetka';
+      }
+      let darkTheme = 'charcoal';
+      for (const group of document.querySelectorAll('[data-seg]')) for (const choice of group.querySelectorAll('button')) choice.addEventListener('click', () => {
+        const field = $(group.dataset.seg); if (field.value === choice.dataset.value) return;
+        field.value = choice.dataset.value; enqueueSetting(field); renderLayoutControls();
+      });
+      for (const choice of document.querySelectorAll('[data-theme-choice]')) choice.addEventListener('click', () => {
+        const wanted = choice.dataset.themeChoice, system = wanted === 'system';
+        const field = $(system ? 'followWindowsTheme' : 'themePreset'), value = system ? 'true' : wanted === 'light' ? 'light' : darkTheme;
+        // Picking Light or Dark by hand also ends following Windows; that is saved even when the colour stays the same.
+        if (!system && $('followWindowsTheme').value === 'true' && field.value === value) { const follow = $('followWindowsTheme'); follow.value = 'false'; enqueueSetting(follow); renderLayoutControls(); return; }
+        field.value = value; enqueueSetting(field); renderLayoutControls();
+      });
+      // Side peek shows itself in the preview while its row is pointed at.
+      $('peek-row').addEventListener('pointerenter', () => $('look').classList.add('full', 'peek'));
+      $('peek-row').addEventListener('pointerleave', () => $('look').classList.remove('full', 'peek'));
+      for (const radio of document.querySelectorAll('input[name="layout-choice"]')) radio.addEventListener('change', () => {
+        if (!radio.checked) return; const field = $('browserLayout'); field.value = radio.value; enqueueSetting(field); renderLayoutControls();
+      });
+      for (const toggle of document.querySelectorAll('[data-mirror]')) toggle.addEventListener('change', () => {
+        const field = $(toggle.dataset.mirror); field.value = String(toggle.checked); enqueueSetting(field); renderLayoutControls();
+      });
+      function serializeFieldValue(key, value) { return arrayPreferenceKeys.has(key) ? JSON.stringify(value) : String(value); }
+      function samePreference(left, right) {
+        return Array.isArray(left) || Array.isArray(right) ? JSON.stringify(left) === JSON.stringify(right) : left === right;
+      }
+      const toolbarDrawings = { player: 'M4 5h16v11H4Z M9 20h6 M10 8.500v4l3.500-2Z', music: 'M9 18V6l10-2v12 M6.500 20.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z M16.500 18.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z', logins: 'M8 13a5 5 0 1 1 4.500-2.800L21 18v3h-3l-1-2-2-1-3.500-3.500 M7.500 8h.01', dock: 'M4 4h16v16H4Z M4 14h16', reminders: 'M12 4a6 6 0 0 1 6 6v4l2 3H4l2-3v-4a6 6 0 0 1 6-6Z M10 20h4', calculator: 'M6 3h12v18H6Z M9 7h6 M9 12h1M14 12h1M9 16h1M14 16h1', hunting: 'M4 20 18 6M13 4h7v7M4 20l1-5M4 20l5-1', extensions: 'M9 4h5v3a2.500 2.500 0 0 1 5 0h1v7h-2a2.500 2.500 0 0 0 0 5v1H4v-6h2a2.500 2.500 0 0 0 0-5H4V7h5Z', downloads: 'M12 4v10M8 10.500l4 4 4-4M4 19h16', settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5' };
+      function renderToolbar() {
+        const active = document.activeElement;
+        const focusId = active?.dataset.toolbarId;
+        const focusAction = active?.dataset.toolbarAction;
+        const rawOrder = fieldValue($('toolbarOrder'));
+        const order = validPreference('toolbarOrder', rawOrder) ? rawOrder.concat(toolbarIds.filter((id) => !rawOrder.includes(id))) : toolbarIds;
+        const rawHidden = fieldValue($('toolbarHiddenItems'));
+        const hidden = validPreference('toolbarHiddenItems', rawHidden) ? rawHidden : [];
+        const list = $('toolbar-list'); list.replaceChildren();
+        for (const id of order) {
+          if (id === 'menu') continue;
+          const row = document.createElement('li'); row.className = 'toolbar-item';
+          const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.checked = hidden.includes(id); checkbox.id = 'hide-' + id;
+          checkbox.dataset.toolbarId = id; checkbox.dataset.toolbarAction = 'visibility';
+          checkbox.setAttribute('aria-label', 'Hide ' + toolbarItems[id]);
+          const art = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          art.setAttribute('viewBox', '0 0 24 24'); art.setAttribute('aria-hidden', 'true'); line.setAttribute('d', toolbarDrawings[id] || ''); art.append(line);
+          checkbox.addEventListener('change', () => {
+            if (!toolbarEditable()) return;
+            setToolbarPreference('toolbarHiddenItems', checkbox.checked ? [...hidden, id] : hidden.filter((item) => item !== id));
+          });
+          const chip = document.createElement('label'), name = document.createElement('span'), where = document.createElement('small');
+          name.textContent = toolbarItems[id]; where.textContent = hidden.includes(id) ? 'In the menu' : 'On the toolbar';
+          chip.append(checkbox, art, name, where); row.append(chip); list.append(row);
+        }
+        updateToolbarState();
+        if (focusId && focusAction) {
+          const target = Array.from(list.querySelectorAll('[data-toolbar-action]')).find((item) => item.dataset.toolbarId === focusId && item.dataset.toolbarAction === focusAction);
+          target?.focus();
+        }
+      }
+      function toolbarEditable() {
+        return ready && !(activeRequest && activeRequest.type === 'corion.settings.clear') &&
+          !pendingFields.has('toolbarOrder') && !pendingFields.has('toolbarHiddenItems');
+      }
+      function updateToolbarState() {
+        for (const control of $('toolbar-list').querySelectorAll('[data-toolbar-action]'))
+          control.disabled = !toolbarEditable() || control.dataset.unavailable === 'true';
+        $('toolbar-list').setAttribute('aria-busy', String(pendingFields.has('toolbarOrder') || pendingFields.has('toolbarHiddenItems')));
+      }
+      function setToolbarPreference(key, value) {
+        if (!toolbarEditable() || !validPreference(key, value)) return;
+        const field = $(key); field.value = JSON.stringify(value);
+        renderToolbar(); enqueueSetting(field);
+      }
+      function applyPageAppearance() {
+        if (validPreference('themePreset', preferences.themePreset)) document.documentElement.dataset.theme = preferences.themePreset;
+        if (validPreference('uiContrast', preferences.uiContrast)) document.documentElement.dataset.contrast = preferences.uiContrast;
+        if (validPreference('chromeTint', preferences.chromeTint)) document.documentElement.dataset.tint = preferences.chromeTint;
+      }
+      function updateDim() {
+        if (!$('backgroundDim')) return;
+        const percent = Math.round(Number($('backgroundDim').value) * 100);
+        $('dim-value').value = percent + '%';
+        $('backgroundDim').setAttribute('aria-valuetext', percent + ' percent');
+      }
+      function renderState() {
+        renderUpdatesState();
+        const clearing = activeRequest && activeRequest.type === 'corion.settings.clear';
+        for (const field of fields) {
+          const key = field.dataset.key;
+          field.disabled = !ready || Boolean(clearing) || pendingFields.has(key);
+          for (const mirror of layoutMirrors(key)) mirror.disabled = field.disabled;
+          field.setAttribute('aria-busy', String(pendingFields.has(key)));
+          const error = fieldErrors.get(key) || '';
+          if (key === 'searchEndpoint' && error) $('search-advanced').open = true;
+          field.setAttribute('aria-invalid', String(Boolean(error)));
+          $(key + '-message').textContent = pendingFields.has(key) ? 'Saving…' : error;
+        }
+        updateToolbarState();
+        const busy = Boolean(activeRequest) || queue.length > 0;
+        for (const button of document.querySelectorAll('.extension-action, .study-tool, .everyday-tool')) button.disabled = !ready || busy;
+        const taskbarBusy = !ready || !taskbarAllowed || busy;
+        $('favourite-title').disabled = taskbarBusy; $('favourite-url').disabled = taskbarBusy;
+        $('save-favourite').disabled = taskbarBusy || Boolean(taskbarError) || (!favouriteEditId && favourites.length >= 8);
+        $('cancel-favourite-edit').disabled = taskbarBusy;
+        $('clear-taskbar-history').disabled = taskbarBusy;
+        $('recover-taskbar').hidden = !taskbarNeedsRecovery;
+        $('recover-taskbar').disabled = taskbarBusy || !taskbarNeedsRecovery;
+        for (const button of document.querySelectorAll('.favourite-action')) button.disabled = taskbarBusy || button.dataset.unavailable === 'true';
+        $('logins-filter').disabled = !ready || !loginsAllowed;
+        $('add-login').disabled = !ready || !loginsAllowed || busy || Boolean(loginsError);
+        $('import-logins').disabled = !ready || !loginsAllowed || busy || Boolean(loginsError);
+        $('clear-logins').disabled = !ready || !loginsAllowed || busy || (!logins.length && !loginsError);
+        for (const button of document.querySelectorAll('.login-action')) button.disabled = !ready || !loginsAllowed || busy;
+        $('searchProvider').disabled = !ready || Boolean(clearing) || pendingFields.has('searchEndpoint');
+        const historyBusy = !ready || busy || !historyLockManageAllowed;
+        for (const id of ['enable-history-lock', 'change-history-code', 'disable-history-lock', 'unlock-history']) $(id).disabled = historyBusy || Boolean(historyLockError);
+        $('reset-history-lock').disabled = historyBusy;
+        $('lock-history-now').disabled = historyBusy || !historyAllowed;
+        $('history-filter').disabled = !ready || !historyAllowed;
+        $('clear-history').disabled = !ready || !historyAllowed || busy || (!history.length && !historyError);
+        $('confirm-history-clear').disabled = !ready || !historyAllowed || busy;
+        for (const button of document.querySelectorAll('.history-action')) button.disabled = !ready || !historyAllowed || busy;
+        $('clear-data').disabled = !ready || busy;
+        $('refresh-shield').disabled = !ready || busy;
+        $('confirm-clear').disabled = !ready || busy;
+        $('cancel-clear').disabled = Boolean(clearing);
+        $('connection-error').hidden = !connectionError;
+        $('connection-message').textContent = connectionError;
+        $('reconnect').disabled = Boolean(activeRequest);
+        const status = $('save-status');
+        if (connectionError) {
+          status.textContent = ready ? 'Could not save' : 'Unavailable';
+          status.dataset.state = 'error';
+        } else if (activeRequest && activeRequest.type === 'corion.settings.get') {
+          status.textContent = 'Connecting…';
+          status.dataset.state = 'loading';
+        } else if (clearing) {
+          status.textContent = 'Clearing…';
+          status.dataset.state = 'pending';
+        } else if (pendingFields.size) {
+          status.textContent = 'Saving…';
+          status.dataset.state = 'pending';
+        } else if (fieldErrors.size) {
+          status.textContent = 'Check your changes';
+          status.dataset.state = 'error';
+        } else if (dirtyFields.size) {
+          status.textContent = 'Editing…';
+          status.dataset.state = 'pending';
+        } else {
+          status.textContent = ready ? lastStatus : 'Unavailable';
+          status.dataset.state = ready ? 'saved' : 'error';
+        }
+      }
+      function validPreference(key, value) {
+        if (booleanPreferenceKeys.has(key)) return typeof value === 'boolean';
+        if (key === 'performanceMode') return ['custom','balanced','battery','performance','ultra'].includes(value);
+        if (key === 'musicPlayerSource') return ['spotify','apple','custom'].includes(value);
+        if (key === 'videoBrowser') return ['auto','brave','edge','chrome','firefox'].includes(value);
+        if (key === 'weatherPlace') return typeof value === 'string' && value.length <= 80;
+        if (key === 'musicPlayerCustomUrl') { if (typeof value !== 'string' || value.length > 2048 || /[\s\x00-\x1f\x7f]/.test(value)) return false; if (!value) return true; try { const u=new URL(value); return u.protocol==='https:' && !u.username && !u.password; } catch (_) { return false; } }
+        if (key === 'themePreset') return ['charcoal', 'black', 'stone', 'light'].includes(value);
+        if (key === 'sidePeek') return ['off', 'fullscreen', 'always'].includes(value);
+        if (key === 'chromeTint') return ['none', 'river', 'moss', 'ochre', 'clay', 'dusk'].includes(value);
+        if (key === 'dayNight') return ['auto', 'day', 'night'].includes(value);
+        if (key === 'companionSize') return ['small', 'normal', 'big'].includes(value);
+        if (key === 'companionFurs') return /^[0-5]$/.test(value);
+        if (key === 'tabSize') return ['long', 'normal', 'short'].includes(value);
+        if (key === 'uiContrast') return ['normal', 'high'].includes(value);
+        if (key === 'bookmarksBarMode') return ['always', 'new-tab', 'hidden'].includes(value);
+        if (key === 'browserLayout') return ['classic', 'dynamic', 'compact', 'vertical', 'right'].includes(value);
+        if (arrayPreferenceKeys.has(key)) return Array.isArray(value) && value.length <= toolbarIds.length &&
+          new Set(value).size === value.length && value.every((id) => typeof id === 'string' && toolbarIds.includes(id) && (key !== 'toolbarHiddenItems' || id !== 'menu')) &&
+          (key !== 'toolbarOrder' || value.length === toolbarIds.length);
+        if (key === 'backgroundDim') return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= .85;
+        if (key === 'privateAudioVolume') return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1;
+        if (key === 'hibernationMinutes') return [0, 5, 15, 30, 60].includes(value);
+        if (key === 'tabMemoryLimitMb') return [0, 250, 400, 700, 1000].includes(value);
+        if (key === 'startupBehavior') return ['start', 'restore'].includes(value);
+        if (key === 'uiLanguage') return ['en', 'bs', 'de', 'es'].includes(value);
+        if (key === 'clockFont') return ['modern', 'mono', 'serif'].includes(value);
+        if (key === 'quickbarPosition') return ['pos-center', 'pos-top-left', 'pos-bottom-left', 'pos-right'].includes(value);
+        if (key === 'shieldAggressiveness') return ['standard', 'strict'].includes(value);
+        return key === 'searchEndpoint' && typeof value === 'string' && !searchError(value);
+      }
+      // The logo of the engine in use, also for a custom address on one of these sites.
+      function showEngineLogo() {
+        const box = $('engine-logo'); let host = '';
+        try { host = new URL(($('searchEndpoint').value || '').replace('{query}', 'x')).hostname; } catch (_) { }
+        const known = [['search.brave.com', 'setup-brave-search'], ['duckduckgo.com', 'setup-duckduckgo'], ['google.', 'setup-google'], ['bing.com', 'setup-bing']].find(([site]) => ('.' + host).includes('.' + site));
+        const name = known ? known[1] : 'search';
+        if (box.dataset.logo === name) return;
+        box.dataset.logo = name;
+        if (known) { const image = document.createElement('img'); image.src = 'engine-icons/' + name + '.png'; image.alt = ''; box.replaceChildren(image); }
+        else box.innerHTML = '<svg class="icon"><use href="#icon-search"/></svg>';
+      }
+      // 5.0 The new age: the music row shows where music comes from (Spotify's own icon; a note for the others).
+      function showMusicLogo() {
+        const box = $('music-logo'); if (!box) return;
+        const source = $('musicPlayerSource').value;
+        if (box.dataset.logo === source) return;
+        box.dataset.logo = source;
+        if (source === 'spotify') { const image = document.createElement('img'); image.src = 'engine-icons/spotify.ico'; image.alt = ''; box.replaceChildren(image); }
+        else box.innerHTML = source === 'custom'
+          ? '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+          : '<svg class="icon" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+      }
+      function applyPreferences(values) {
+        values = { performanceMode: 'custom', reduceMotion: false, tabMemoryLimitMb: 0, uiLanguage: 'en', videoBrowser: 'auto', ...values };
+        if (!values || typeof values !== 'object' || Array.isArray(values)) return false;
+        if (fields.some((field) => !validPreference(field.dataset.key, values[field.dataset.key]))) return false;
+        preferences = Object.fromEntries(fields.map((field) => [field.dataset.key,
+          Array.isArray(values[field.dataset.key]) ? [...values[field.dataset.key]] : values[field.dataset.key]]));
+        for (const field of fields) {
+          const key = field.dataset.key;
+          if (pendingFields.has(key) || dirtyFields.has(key)) continue;
+          field.value = serializeFieldValue(key, preferences[key]);
+        }
+        if (pendingFields.has('themePreset')) $('followWindowsTheme').value = 'false';
+        showEngineLogo();
+        updateDim();
+        updatePrivateVolume();
+        applyPageAppearance();
+        document.documentElement.toggleAttribute('data-reduced-motion', preferences.reduceMotion);
+        renderToolbar();
+        renderLayoutControls();
+        if (!pendingFields.has('searchEndpoint') && !dirtyFields.has('searchEndpoint')) {
+          const endpoint = preferences.searchEndpoint;
+          if (!['https://search.brave.com/search?q={query}', 'https://duckduckgo.com/?q={query}', 'https://www.google.com/search?q={query}', 'https://www.bing.com/search?q={query}'].includes(endpoint)) $('search-advanced').open = true;
+          $('searchProvider').value = Array.from($('searchProvider').options).some((item) => item.value === endpoint) ? endpoint : 'custom';
+        }
+        return true;
+      }
+      function searchError(value) {
+        if (!value || !/^https:\/\//i.test(value) || /[\s\u0000-\u001f\u007f]/.test(value)) return 'Enter a complete HTTPS URL with one {query} placeholder.';
+        if (value.split('{query}').length !== 2 || /[{}]/.test(value.replace('{query}', 'corion-search-query'))) return 'Include exactly one {query} placeholder.';
+        try {
+          const url = new URL(value.replace('{query}', 'corion-search-query'));
+          if (url.protocol !== 'https:' || !url.hostname || url.username || url.password) return 'Use an HTTPS URL without a username or password.';
+        } catch (_) { return 'Enter a valid HTTPS URL with one {query} placeholder.'; }
+        return '';
+      }
+      function loseConnection(message) {
+        if (activeRequest) window.clearTimeout(activeRequest.timer);
+        activeRequest = null;
+        queue.length = 0;
+        pendingFields.clear();
+        dirtyFields.clear();
+        ready = false;
+        connectionError = message;
+        history = []; historyAllowed = false;
+        historyEpoch++;
+        $('version').textContent = 'Unavailable';
+        applyPreferences(preferences);
+        hideConfirmation();
+        $('history-confirmation').hidden = true;
+        renderHistory();
+        renderLogins();
+        renderState();
+      }
+      function sendNext() {
+        if (activeRequest || !queue.length) return;
+        if (!hasBridge()) {
+          loseConnection('Native settings are unavailable in this preview. Open this page in Corion to load and save your settings.');
+          return;
+        }
+        const request = queue.shift();
+        activeRequest = request;
+        request.timer = window.setTimeout(() => {
+          if (activeRequest !== request) return;
+          loseConnection('Corion has not confirmed this request. Reconnect to reload the settings saved by the browser.');
+        }, request.type === 'corion.settings.clear' || request.type === 'corion.settings.shield.refresh' || request.type.startsWith('corion.settings.history.') || request.type.startsWith('corion.settings.logins.') || request.type.startsWith('corion.settings.taskbar.') || request.type.startsWith('corion.settings.profiles.') || request.type.startsWith('corion.settings.cards.') ? 600000 : 15000);
+        renderState();
+        const message = { type: request.type, documentId, requestId: request.requestId, historyEpoch };
+        if (request.type === 'corion.settings.get') message.value = !$('panel-history').hidden && !document.hidden;
+        if (request.type === 'corion.settings.set' || request.type === 'corion.settings.tools.open' || request.type.startsWith('corion.settings.history.') || request.type.startsWith('corion.settings.logins.') || request.type.startsWith('corion.settings.taskbar.') || request.type.startsWith('corion.settings.profiles.') || request.type.startsWith('corion.settings.cards.')) {
+          if (typeof request.key === 'string') message.key = request.key;
+          if (request.type === 'corion.settings.set' || request.type.startsWith('corion.settings.taskbar.') || request.type.startsWith('corion.settings.profiles.') || request.type.startsWith('corion.settings.cards.')) message.value = request.value;
+        }
+        try {
+          window.CefSharp.PostMessage(message);
+        } catch (_) {
+          loseConnection('Corion could not receive this request. Reconnect to load your saved settings.');
+        }
+      }
+      function enqueueSetting(field) {
+        const key = field.dataset.key;
+        if (!ready || field.disabled || !keys.has(key)) return;
+        const value = fieldValue(field);
+        const error = key === 'searchEndpoint' ? searchError(value) : validPreference(key, value) ? '' : 'Choose a valid setting value.';
+        if (error) {
+          fieldErrors.set(key, error);
+          dirtyFields.add(key);
+          renderState();
+          return;
+        }
+        fieldErrors.delete(key);
+        dirtyFields.delete(key);
+        field.value = serializeFieldValue(key, value);
+        if (samePreference(preferences[key], value)) {
+          renderState();
+          return;
+        }
+        const requestId = token();
+        pendingFields.set(key, requestId);
+        queue.push({ type: 'corion.settings.set', key, value, requestId });
+        lastStatus = 'Saved';
+        connectionError = '';
+        renderState();
+        sendNext();
+      }
+      function connect() {
+        if (activeRequest) return;
+        connectionError = '';
+        fieldErrors.clear();
+        dirtyFields.clear();
+        pendingFields.clear();
+        queue.length = 0;
+        ready = false;
+        historyEpoch++;
+        history = []; historyAllowed = false; renderHistory();
+        $('version').textContent = 'Loading…';
+        queue.push({ type: 'corion.settings.get', requestId: token() });
+        sendNext();
+      }
+      function hideConfirmation() {
+        $('clear-confirmation').hidden = true;
+        $('clear-data').setAttribute('aria-expanded', 'false');
+      }
+      function receive(payload) {
+        if (!payload || typeof payload !== 'object' || Array.isArray(payload) || payload.documentId !== documentId || typeof payload.requestId !== 'string') return;
+        const request = activeRequest;
+        const isReply = payload.requestId !== '';
+        if (isReply && (!request || payload.requestId !== request.requestId)) return;
+        const error = typeof payload.error === 'string' ? payload.error.trim().slice(0, 1000) : '';
+        const notice = typeof payload.notice === 'string' ? payload.notice.trim().slice(0, 1000) : '';
+        if (isReply) {
+          window.clearTimeout(request.timer);
+          activeRequest = null;
+          if (request.type === 'corion.settings.set' && pendingFields.get(request.key) === request.requestId) pendingFields.delete(request.key);
+        }
+        const hydrated = applyPreferences(payload.preferences);
+        const brandName = document.querySelector('.brand-name');
+        if (typeof payload.wordmarkPicture === 'string' && payload.wordmarkPicture) brandName.style.setProperty('--wordmark-picture', 'url(' + JSON.stringify(payload.wordmarkPicture) + ')');
+        else brandName.style.removeProperty('--wordmark-picture');
+        if (typeof payload.darkTheme === 'string' && ['charcoal', 'black', 'stone'].includes(payload.darkTheme) && $('themePreset').value === 'light') darkTheme = payload.darkTheme;
+        if (Array.isArray(payload.newTags)) { const first = newTags === null; showNewTags(payload.newTags); if (first) { const open = categories.find((item) => item.getAttribute('aria-selected') === 'true'); if (open) window.setTimeout(() => openedNew(open.id.slice(4)), 1500); } }
+        const agent = payload.hunting;
+        const huntingOn = preferences.aiHunting === true && agent?.connected === true;
+        $('hunting-badge').hidden = huntingOn;
+        $('hunting-status').textContent = !agent ? 'Open normal Settings to use AI Hunting.' : huntingOn ? 'On. Asks ' + agent.agent + '. Open it from the menu or corion://hunting.'
+          : agent.connected ? 'Off. ' + agent.agent + ' is connected.' : 'AI Hunting is disabled. Do you want to connect your AI agent to Corion?';
+        const levelName = { navigate: 'Navigate: reads, scrolls and clicks, but never types.', assist: 'Assist: fills in forms, asks before submitting.', delegate: 'Delegate: works on its own, asks before destructive actions.', trust: 'No asking: does everything without asking first.', custom: 'Your own mix, action by action.' }[agent?.level];
+        if (levelName) $('hunting-level').textContent = levelName;
+        $('agent-list').replaceChildren(...(Array.isArray(agent?.agents) ? agent.agents : []).filter(item => /^[a-z]{2,12}$/.test(item.id)).map(item => {
+          const row = document.createElement('li'), icon = document.createElement('img'), text = document.createElement('span');
+          icon.src = 'hunting-icons/' + (item.id === 'openai' || item.id === 'anthropic' ? 'ai.svg' : item.id + '.svg'); icon.alt = ''; icon.dataset.brand = item.id;
+          text.textContent = item.name + (item.model ? ' · ' + item.model : '') + (item.isDefault ? ' · default' : '');
+          row.append(icon, text); return row;
+        }));
+        $('open-hunting').textContent = !agent?.connected ? 'Connect an agent' : huntingOn ? 'Open AI Hunting' : 'Manage agents';
+        $('notification-status').textContent = typeof payload.notificationStatus === 'string' ? payload.notificationStatus.slice(0,1000) : 'Windows notices are optional and can be suppressed by Windows notification settings.';
+        const currentHistoryView = payload.historyEpoch === historyEpoch && Number.isSafeInteger(payload.historyAccessRevision) && payload.historyAccessRevision >= historyAccessRevision;
+        if (currentHistoryView) {
+          historyAccessRevision = payload.historyAccessRevision;
+          historyLockEnabled = payload.historyLockEnabled === true;
+          historyLockManageAllowed = payload.historyLockManageAllowed === true;
+          historyLockError = typeof payload.historyLockError === 'string' ? payload.historyLockError.slice(0, 1000) : '';
+          historyAllowed = payload.historyAllowed === true && (!historyLockEnabled || !$('panel-history').hidden);
+        }
+        const historyChanged = Array.isArray(payload.history);
+        if (currentHistoryView && historyChanged && historyAllowed) history = payload.history.slice(0, 500).filter((entry) =>
+          entry && typeof entry.id === 'string' && /^[a-f0-9]{32}$/.test(entry.id) &&
+          typeof entry.query === 'string' && entry.query.length <= 2048 && typeof entry.searchedAt === 'string');
+        if (!historyAllowed) history = [];
+        if (currentHistoryView) historyError = typeof payload.historyError === 'string' ? payload.historyError.slice(0, 1000) : '';
+        const loginsChanged = Array.isArray(payload.logins);
+        if (loginsChanged) logins = payload.logins.slice(0, 500).filter((entry) => entry &&
+          typeof entry.id === 'string' && /^[a-f0-9]{32}$/.test(entry.id) && typeof entry.origin === 'string' &&
+          entry.origin.startsWith('https://') && typeof entry.username === 'string' && entry.username.length <= 512);
+        loginsError = typeof payload.loginsError === 'string' ? payload.loginsError.slice(0, 1000) : '';
+        loginsAllowed = payload.loginsAllowed === true;
+        if (!loginsAllowed) logins = [];
+        const favouritesChanged = Array.isArray(payload.favourites);
+        if (favouritesChanged) favourites = payload.favourites.slice(0, 8).filter((entry) => entry && typeof entry.id === 'string' && /^[a-f0-9]{32}$/.test(entry.id) && typeof entry.title === 'string' && entry.title.length <= 120 && typeof entry.url === 'string' && /^https?:\/\//.test(entry.url));
+        taskbarAllowed = payload.taskbarAllowed === true; if (!taskbarAllowed) favourites = [];
+        taskbarNeedsRecovery = taskbarAllowed && payload.taskbarNeedsRecovery === true;
+        taskbarError = typeof payload.taskbarError === 'string' ? payload.taskbarError.slice(0, 1000) : '';
+        taskbarStatus = typeof payload.taskbarStatus === 'string' ? payload.taskbarStatus.slice(0, 1000) : '';
+        if (typeof payload.version === 'string' && payload.version.trim()) $('version').textContent = payload.version.trim().slice(0, 120);
+        $('private-sound-selection').textContent = payload.privateSoundSelected === true
+          ? 'Local private MP3 selected. Choose or remove it in Corion Mods → Private Tab sound.'
+          : 'No private MP3 selected. Choose one in Corion Mods, then turn Private Tab sound on.';
+        if (typeof payload.shieldEngineStatus === 'string') $('shield-engine-status').textContent = payload.shieldEngineStatus.slice(0, 1000);
+        if (!hydrated) {
+          if (isReply) loseConnection('Corion returned incomplete settings. Reconnect to load your saved settings.');
+          return;
+        }
+        if (isReply && request.type === 'corion.settings.get') { ready = !error; publishHistorySection(); if (ready && !$('panel-updates').hidden) requestUpdates('get'); }
+        window.corionRooms.receive(payload, preferences);
+        renderHistory();
+        if (loginsChanged || (isReply && request.type === 'corion.settings.get')) renderLogins();
+        if (isReply && !error && (request.type === 'corion.settings.taskbar.add' || request.type === 'corion.settings.taskbar.edit')) resetFavouriteForm();
+        if (favouritesChanged || (isReply && request.type === 'corion.settings.get')) renderFavourites();
+        if (notice) { $('clear-message').textContent = notice; lastStatus = notice; }
+        if (isReply && request.type === 'corion.settings.set') {
+          if (error) fieldErrors.set(request.key, error);
+          else fieldErrors.delete(request.key);
+        }
+        if (isReply && request.type === 'corion.settings.clear') {
+          hideConfirmation();
+          $('clear-message').textContent = error || notice || 'Browsing data cleared.';
+        }
+        const favouriteReply = isReply && (request.type === 'corion.settings.taskbar.add' || request.type === 'corion.settings.taskbar.edit');
+        if (favouriteReply) showFavouriteError(error || '');
+        if (error && !favouriteReply) connectionError = error;
+        else if (isReply) connectionError = '';
+        if (isReply && !error) lastStatus = notice || (request.type === 'corion.settings.clear' ? 'Data cleared' : 'Saved');
+        renderState();
+        if (isReply && request.type === 'corion.settings.clear') $('clear-data').focus();
+        if (ready) sendNext();
+      }
+      const categories = Array.from(document.querySelectorAll('[role="tab"]'));
+      // Index only static labels/descriptions, never values or stored account/history rows.
+      const settingsIndex = Array.from(document.querySelectorAll('.setting')).flatMap(row => {
+        const panel = row.closest('[role="tabpanel"]');
+        const title = row.querySelector('.setting-title')?.textContent.trim();
+        if (!panel || !title) return [];
+        const category = categories.find(item => item.getAttribute('aria-controls') === panel.id);
+        // The section heading above the row counts too, so "window shape" finds the rows under "Window shape".
+        let section = '';
+        for (let node = row; node && node !== panel && !section; node = node.parentElement)
+          for (let before = node.previousElementSibling; before && !section; before = before.previousElementSibling)
+            if (before.matches('h2, h3')) section = before.textContent.trim();
+        return category ? [{ row, title, category, text: (title + ' ' + (row.querySelector('.description')?.textContent || '') + ' ' + section).toLocaleLowerCase() }] : [];
+      });
+      const settingsSearch = $('settings-search'), settingsResults = $('settings-results');
+      document.addEventListener('keydown', (event) => { if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'f') { event.preventDefault(); settingsSearch.focus(); settingsSearch.select(); } });
+      let highlightedSetting = null;
+      settingsSearch.addEventListener('input', () => {
+        const query = settingsSearch.value.trim().toLocaleLowerCase();
+        settingsResults.replaceChildren(); settingsResults.hidden = !query;
+        if (!query) return;
+        const words = query.split(/\s+/);
+        const matches = settingsIndex.filter(item => words.every(word => item.text.includes(word))).slice(0, 12);
+        for (const match of matches) {
+          const button = document.createElement('button'); button.type = 'button'; button.className = 'settings-result';
+          button.textContent = match.title + ' · ' + match.category.textContent.trim();
+          button.addEventListener('click', () => {
+            selectCategory(match.category);
+            const details = match.row.closest('details'); if (details) details.open = true;
+            highlightedSetting?.classList.remove('search-highlight');
+            highlightedSetting = match.row; match.row.classList.add('search-highlight');
+            match.row.scrollIntoView({ block: 'center', behavior: 'instant' });
+            const control = match.row.querySelector('select,input,button');
+            if (control && !control.disabled) control.focus({ preventScroll: true });
+            else { match.row.tabIndex = -1; match.row.focus({ preventScroll: true }); }
+            settingsResults.hidden = true;
+          });
+          settingsResults.append(button);
+        }
+        if (!matches.length) { const message = document.createElement('p'); message.textContent = 'No matching settings.'; settingsResults.append(message); }
+      });
+      settingsSearch.addEventListener('keydown', event => {
+        if (event.key === 'Escape') { settingsSearch.value = ''; settingsResults.hidden = true; }
+        if (event.key === 'ArrowDown' || event.key === 'Enter') {
+          const first = settingsResults.querySelector('button');
+          if (!settingsResults.hidden && first) { event.preventDefault(); first.focus(); }
+        }
+      });
+      // mods-ui-options.js fewerSections: Search History, Extensions and Updates leave the sidebar and open from a row
+      // in Shield / Privacy, Corion Mods and About. Their panels stay separate: the history lock and update checks
+      // depend on their own panel being the one shown.
+      const foldedInto = document.documentElement.hasAttribute('data-ui-fewer-sections')
+        ? { 'tab-history': 'tab-shield', 'tab-extensions': 'tab-mods', 'tab-updates': 'tab-about' } : {};
+      // "New": gone from the list at the first click, from the rows the next time Settings opens, and then for good.
+      let newTags = null;
+      function showNewTags(ids) {
+        if (newTags !== null) return;
+        newTags = new Set(ids);
+        for (const item of document.querySelectorAll('[data-new]')) item.classList.toggle('is-new', newTags.has(item.dataset.new));
+      }
+      function openedNew(id) {
+        if (!newTags?.has(id) || document.hidden || !ready) return;
+        newTags.delete(id);
+        document.querySelector('.category [data-new="' + id + '"]')?.classList.remove('is-new');
+        queue.push({ type: 'corion.settings.tools.open', key: 'seen' + id, requestId: token() }); sendNext();
+      }
+      function selectCategory(category, focus = false) {
+        const switching = category.getAttribute('aria-selected') !== 'true';
+        openedNew(category.id.slice(4));
+        for (const item of categories) item.classList.toggle('host-lit', foldedInto[category.id] === item.id);
+        if (category.id !== "tab-updates") cancelUpdates();
+        historyEpoch++;
+        for (const item of categories) {
+          const selected = item === category;
+          item.setAttribute('aria-selected', String(selected));
+          item.tabIndex = selected ? 0 : -1;
+          $(item.getAttribute('aria-controls')).hidden = !selected;
+        }
+        // A new section starts at its top; the page kept the old section's scroll and opened the new one halfway down.
+        // Search results and links into a part of a section scroll to that part after this.
+        if (switching) window.scrollTo({ top: 0, behavior: 'instant' });
+        if (historyLockEnabled && category.id !== 'tab-history') {
+          historyAllowed = false; history = []; renderHistory(); renderState();
+        }
+        publishHistorySection();
+        // A tool's notice ("Reminders opened…") belongs to the section it came from; the next section shows the plain save state.
+        if (lastStatus !== 'Saved') { lastStatus = 'Saved'; renderState(); }
+        if (category.id === "tab-updates" && ready) requestUpdates("get");
+        hideConfirmation();
+        if (focus) (category.hidden ? $(foldedInto[category.id]) : category).focus();
+        $('history-confirmation').hidden = true;
+        $('clear-history').setAttribute('aria-expanded', 'false');
+      }
+      for (const category of categories) {
+        category.addEventListener('click', () => selectCategory(category));
+        category.addEventListener('keydown', (event) => {
+          const shown = categories.filter((item) => !item.hidden);
+          const index = shown.indexOf(category);
+          let next = index;
+          if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % shown.length;
+          else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index + shown.length - 1) % shown.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = shown.length - 1;
+          else return;
+          event.preventDefault();
+          selectCategory(shown[next], true);
+        });
+      }
+      for (const field of fields) {
+        field.addEventListener('change', () => enqueueSetting(field));
+        field.addEventListener('input', () => {
+          if (field.tagName === 'SELECT') return;
+          dirtyFields.add(field.dataset.key);
+          fieldErrors.delete(field.dataset.key);
+          if (field.dataset.key === 'backgroundDim') updateDim();
+          if (field.dataset.key === 'privateAudioVolume') updatePrivateVolume();
+          renderState();
+        });
+      }
+      $('searchEndpoint').addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter') return;
+        event.preventDefault();
+        enqueueSetting($('searchEndpoint'));
+      });
+      $('searchProvider').addEventListener('change', () => {
+        if ($('searchProvider').value === 'custom') { $('search-advanced').open = true; $('searchEndpoint').focus(); return; }
+        $('searchEndpoint').value = $('searchProvider').value; showEngineLogo();
+        enqueueSetting($('searchEndpoint'));
+      });
+      $('clear-data').addEventListener('click', () => {
+        if (!ready || activeRequest || queue.length) return;
+        $('clear-message').textContent = '';
+        $('clear-confirmation').hidden = false;
+        $('clear-data').setAttribute('aria-expanded', 'true');
+        $('cancel-clear').focus();
+      });
+      for (const button of document.querySelectorAll('.study-tool[data-tool]')) button.addEventListener('click', () => {
+        if (!ready || activeRequest || queue.length) return;
+        queue.push({type:'corion.settings.tools.open',key:button.dataset.tool,requestId:token()}); sendNext();
+      });
+      $('open-spotify-external').addEventListener('click', () => {
+        if (!ready || activeRequest || queue.length) return;
+        queue.push({type:'corion.settings.music.external',requestId:token()});sendNext();
+      });
+      $('open-native-customization').addEventListener('click', () => {
+        if (!ready || activeRequest || queue.length) return;
+        queue.push({ type: 'corion.settings.customization.open', requestId: token() });
+        sendNext();
+      });
+      function updatePrivateVolume() {
+        if (!$('privateAudioVolume')) return;
+        const percent = Math.round(Number($('privateAudioVolume').value) * 100);
+        $('private-volume-value').textContent = percent + '%';
+        $('privateAudioVolume').setAttribute('aria-valuetext', percent + ' percent');
+      }
+      $('open-private-sound').addEventListener('click', () => {
+        if (!ready || activeRequest || queue.length) return;
+        queue.push({ type: 'corion.settings.mods.open', value: 'private-sound', requestId: token() });
+        sendNext();
+      });
+      for (const [id, type] of [['open-mods', 'corion.settings.mods.open'], ['open-web-panels', 'corion.settings.panels.open'], ['open-page-notes', 'corion.settings.pagenotes.open'], ['clear-page-notes', 'corion.settings.pagenotes.clear'], ['open-study-sessions', 'corion.settings.study.open'], ['clear-study-sessions', 'corion.settings.study.clear'], ['open-recovery', 'corion.settings.recovery.open'], ['open-shortcut-media', 'corion.settings.media.open'], ['open-reminders', 'corion.settings.reminders.open'], ['open-calculator', 'corion.settings.calculator.open']]) {
+        $(id).addEventListener('click', () => {
+          if (!ready || activeRequest || queue.length) return;
+          queue.push({ type, requestId: token() });
+          sendNext();
+        });
+      }
+      $('refresh-shield').addEventListener('click', () => {
+        if (!ready || activeRequest || queue.length) return;
+        queue.push({ type: 'corion.settings.shield.refresh', requestId: token() });
+        sendNext();
+      });
+      for (const [id, action] of [['manage-extensions', 'manage'], ['install-extension', 'install'], ['browse-extensions', 'store']]) {
+        $(id).addEventListener('click', () => {
+          if (!ready || activeRequest || queue.length) return;
+          queue.push({ type: 'corion.settings.extensions.' + action, requestId: token() });
+          sendNext();
+        });
+      }
+      $('cancel-clear').addEventListener('click', () => { hideConfirmation(); $('clear-data').focus(); });
+      $('confirm-clear').addEventListener('click', () => {
+        if (!ready || activeRequest || queue.length) return;
+        connectionError = '';
+        $('clear-message').textContent = 'Clearing browsing data…';
+        queue.push({ type: 'corion.settings.clear', requestId: token() });
+        sendNext();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !$('clear-confirmation').hidden && !(activeRequest && activeRequest.type === 'corion.settings.clear')) {
+          hideConfirmation();
+          $('clear-data').focus();
+        }
+      });
+      $('reconnect').addEventListener('click', connect);
+      $('enable-history-lock').addEventListener('click', () => requestHistoryLock('enable'));
+      $('unlock-history').addEventListener('click', () => requestHistoryLock('unlock'));
+      $('change-history-code').addEventListener('click', () => requestHistoryLock('change'));
+      $('disable-history-lock').addEventListener('click', () => requestHistoryLock('disable'));
+      $('lock-history-now').addEventListener('click', () => requestHistoryLock('lock'));
+      $('reset-history-lock').addEventListener('click', () => requestHistoryLock('reset'));
+      $('history-filter').addEventListener('input', () => { renderHistory(); renderState(); });
+      $('logins-filter').addEventListener('input', () => { renderLogins(); renderState(); });
+      $('add-login').addEventListener('click', () => requestLogin('add'));
+      $('import-logins').addEventListener('click', () => requestLogin('import'));
+      $('clear-logins').addEventListener('click', () => requestLogin('clear'));
+      $('favourite-url').addEventListener('input', () => showFavouriteError(''));
+      $('favourite-form').addEventListener('submit', (event) => {
+        event.preventDefault(); requestTaskbar(favouriteEditId ? 'edit' : 'add', favouriteEditId || undefined, {title:$('favourite-title').value.trim(), url:$('favourite-url').value.trim()});
+      });
+      $('cancel-favourite-edit').addEventListener('click', () => { resetFavouriteForm(); renderState(); });
+      $('clear-taskbar-history').addEventListener('click', () => requestTaskbar('clear'));
+      $('recover-taskbar').addEventListener('click', () => requestTaskbar('recover'));
+      $('clear-history').addEventListener('click', () => {
+        if (!ready || activeRequest || queue.length) return;
+        $('history-confirmation').hidden = false;
+        $('clear-history').setAttribute('aria-expanded', 'true');
+        $('cancel-history-clear').focus();
+      });
+      $('cancel-history-clear').addEventListener('click', () => {
+        $('history-confirmation').hidden = true;
+        $('clear-history').setAttribute('aria-expanded', 'false');
+        $('clear-history').focus();
+      });
+      $('confirm-history-clear').addEventListener('click', () => requestHistory('clear'));
+      window.addEventListener('pagehide', () => {
+        if (activeRequest) window.clearTimeout(activeRequest.timer);
+        historyAllowed = false; history = []; renderHistory();
+        historyEpoch++;
+        if (ready && hasBridge()) {
+          try { window.CefSharp.PostMessage({type: 'corion.settings.history.section', documentId, requestId: token(), historyEpoch, value: false}); }
+          catch (_) { /* The native navigation handler also revokes access. */ }
+        }
+      });
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) { activeRequest = null; connect(); }
+      });
+      document.addEventListener('visibilitychange', () => {
+        historyEpoch++;
+        if (document.hidden) { historyAllowed = false; history = []; renderHistory(); renderState(); }
+        publishHistorySection();
+      });
+      let updatesRequest = null, updatesConfigured = false, updatesTimer = null, updatesRevision = null;
+      function renderUpdatesState() {
+        $('updates-check').disabled = !ready || !updatesConfigured || updatesRequest !== null;
+        $('updates-cancel').hidden = updatesRequest === null;
+        for (const button of $('updates-published').querySelectorAll('button'))
+          button.disabled = !ready || updatesRequest !== null || updatesRevision === null || $('panel-updates').hidden;
+      }
+      function cancelUpdates() {
+        if (updatesTimer) window.clearTimeout(updatesTimer);
+        updatesTimer = null;
+        if ((updatesRequest || updatesRevision) && ready && hasBridge()) {
+          try { window.CefSharp.PostMessage({type:'corion.settings.updates.cancel', documentId, requestId:token()}); }
+          catch (_) { /* Native document teardown also cancels the check. */ }
+        }
+        updatesRequest = null;
+        updatesRevision = null;
+        renderUpdatesState();
+      }
+      function requestUpdates(action) {
+        if (!ready || !hasBridge() || $('panel-updates').hidden) return;
+        cancelUpdates();
+        updatesRequest = token();
+        const expected = updatesRequest;
+        $('updates-status').textContent = action === 'check' ? 'Checking release information?' : 'Reading local release information?';
+        renderUpdatesState();
+        updatesTimer = window.setTimeout(() => {
+          if (updatesRequest !== expected) return;
+          cancelUpdates(); $('updates-status').textContent = 'No update response received. Status is unknown; reconnect Settings to retry.';
+        }, 15000);
+        try { window.CefSharp.PostMessage({type:'corion.settings.updates.' + action, documentId, requestId:expected}); }
+        catch (_) { cancelUpdates(); $('updates-status').textContent = 'Update information is unavailable. Reconnect Settings to retry.'; }
+      }
+      function receiveUpdates(payload) {
+        if (!payload || payload.documentId !== documentId || payload.requestId !== updatesRequest || $('panel-updates').hidden) return;
+        if (updatesTimer) window.clearTimeout(updatesTimer);
+        updatesTimer = null; updatesRequest = null;
+        updatesRevision = typeof payload.revision === 'string' && payload.revision.length > 0 && payload.revision.length <= 80 ? payload.revision : null;
+        updatesConfigured = payload.configured === true;
+        window.corionReleaseSummary?.render($('updates-release-summary'), payload.summary);
+        if (typeof payload.installed === 'string') $('updates-installed').textContent = payload.installed;
+        if (typeof payload.informationalVersion === 'string') $('updates-build').textContent = 'Build: ' + payload.informationalVersion;
+        if (typeof payload.source === 'string') $('updates-source').textContent = 'Source: ' + payload.source;
+        if (typeof payload.installer === 'string') $('updates-installer').textContent = payload.installer;
+        $('updates-status').textContent = typeof payload.message === 'string' ? payload.message : 'Update status is unknown.';
+        const stamp = payload.lastSuccessUtc ? new Date(payload.lastSuccessUtc) : null;
+        $('updates-time').textContent = stamp && Number.isFinite(stamp.getTime()) ? 'Last successful check: ' + stamp.toLocaleString() + (payload.isCached ? ' (cached)' : '') : 'No successful online check recorded.';
+        $('updates-cache-error').hidden = !payload.cacheError;
+        $('updates-cache-error').textContent = typeof payload.cacheError === 'string' ? payload.cacheError : '';
+        const published = $('updates-published'); published.replaceChildren();
+        if (payload.release && typeof payload.release.displayName === 'string') {
+          const info = document.createElement('div'); info.className = 'setting stacked';
+          const heading = document.createElement('p'); heading.className = 'setting-title';
+          heading.textContent = Number(payload.release.appVersion).toFixed(2) + ' ? ' + payload.release.displayName;
+          const notes = document.createElement('p'); notes.className = 'description'; notes.style.whiteSpace = 'pre-wrap';
+          notes.textContent = typeof payload.release.releaseNotes === 'string' ? payload.release.releaseNotes : '';
+          info.append(heading, notes);
+          const artifacts = Array.isArray(payload.release.artifacts) ? payload.release.artifacts.slice(0,8) : [];
+          if (!artifacts.length) { const empty = document.createElement('p'); empty.className = 'description'; empty.textContent = 'Installer not published.'; info.append(empty); }
+          artifacts.forEach((artifact,index) => {
+            const revision = updatesRevision;
+            const button = document.createElement('button'); button.type = 'button'; button.className = 'button';
+            button.textContent = 'Open ' + artifact.kind + ' ' + Number(artifact.version).toFixed(2) + ' download link';
+            button.addEventListener('click', () => {
+              if (!ready || !hasBridge() || updatesRequest !== null || revision === null || revision !== updatesRevision || $('panel-updates').hidden) return;
+              window.CefSharp.PostMessage({type:'corion.settings.updates.artifact', documentId, requestId:token(), revision, index});
+            });
+            const detail = document.createElement('p'); detail.className = 'note'; detail.style.overflowWrap = 'anywhere';
+            detail.textContent = artifact.url + '\nSHA-256 (metadata): ' + artifact.sha256;
+            info.append(button, detail);
+          });
+          published.append(info);
+        } else { const empty = document.createElement('p'); empty.className = 'history-empty'; empty.textContent = payload.configured ? 'No release metadata available.' : 'Release feed not published yet.'; published.append(empty); }
+        for (const [id,key] of [['updates-highlights','highlights'],['updates-limits','limits']]) {
+          const list = $(id); list.replaceChildren();
+          const items = Array.isArray(payload.bundled?.[key]) ? payload.bundled[key].slice(0,30) : [];
+          for (const value of items) { if (typeof value !== 'string') continue; const item = document.createElement('li'); item.textContent = value; list.append(item); }
+        }
+        if (payload.bundled?.error) { const item = document.createElement('li'); item.textContent = payload.bundled.error; $('updates-limits').append(item); }
+        renderUpdatesState();
+      }
+      $('updates-check').addEventListener('click', () => requestUpdates('check'));
+      $('updates-cancel').addEventListener('click', () => { cancelUpdates(); $('updates-status').textContent = 'Check cancelled. Update status is unknown.'; });
+      window.addEventListener('pagehide', cancelUpdates);
+      const sectionAliases = Object.freeze({
+        appearance: ['mods', 'panel-appearance'], customization: ['mods', 'panel-customization'], layout: ['look', 'panel-layout'],
+        performance: ['general', 'panel-performance'], companion: ['look', 'panel-companion'], manage: ['profiles', 'profiles-manager'],
+        logins: ['history', 'panel-logins']
+      });
+      function showSection(section) {
+        const alias = sectionAliases[section];
+        const category = categories.find((item) => item.id === 'tab-' + (alias?.[0] || section));
+        if (!category) return;
+        selectCategory(category);
+        window.corionRooms.show(section);
+        if (alias) $(alias[1])?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      window.addEventListener('hashchange', () => showSection(window.location.hash.slice(1)));
+      const foldedText = {
+        'tab-history': 'Searches you made, the history lock and saved logins.',
+        'tab-extensions': 'Chrome extensions installed in this profile.',
+        'tab-updates': 'Check for a new Corion and see what changed.'
+      };
+      for (const [childId, hostId] of Object.entries(foldedInto)) {
+        const child = $(childId), host = $(hostId);
+        if (!child || !host) continue;
+        child.hidden = true;
+        const name = child.textContent.trim();
+        const row = document.createElement('div');
+        row.className = 'group';
+        row.innerHTML = '<div class="setting"><div><span class="setting-title"></span><p class="description"></p></div><button class="button" type="button">Open</button></div>';
+        row.querySelector('.setting-title').textContent = name;
+        row.querySelector('.description').textContent = foldedText[childId];
+        row.querySelector('button').setAttribute('aria-label', 'Open ' + name);
+        // preventScroll: focus() scrolled the section's top and back link under the toolbar.
+        row.querySelector('button').addEventListener('click', () => { selectCategory(child); $(child.getAttribute('aria-controls')).focus({ preventScroll: true }); });
+        const shelf = $(host.getAttribute('aria-controls')).querySelector('.fold-here');
+        if (shelf) {
+          const art = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+          art.setAttribute('viewBox', '0 0 24 24'); art.setAttribute('aria-hidden', 'true'); use.setAttribute('href', '#icon-' + childId.slice(4)); art.append(use);
+          row.firstChild.classList.add('tile'); row.firstChild.prepend(art); shelf.append(row);
+        } else $(host.getAttribute('aria-controls')).append(row);
+        const back = document.createElement('button');
+        back.type = 'button'; back.className = 'folded-back'; back.textContent = '← ' + host.textContent.trim();
+        back.addEventListener('click', () => selectCategory(host, true));
+        $(child.getAttribute('aria-controls')).prepend(back);
+      }
+      window.corionRooms.start({ ready: () => ready && !activeRequest && !queue.length, send(type, key, value) { queue.push({ type, key, value, requestId: token() }); sendNext(); } });
+      window.corionSettings = Object.freeze({ receive, showSection, receiveUpdates });
+      showSection(window.location.hash.slice(1));
+      updateDim();
+      renderToolbar();
+      connect();
+      preparePresentation(['../assets/brand/corion-logo.png']);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+Package: psl-types 2.0.11
+Declared license expression: MIT/Apache-2.0
+Source crate: https://crates.io/crates/psl-types/2.0.11
+Source archive: https://crates.io/api/v1/crates/psl-types/2.0.11/download
+Repository: https://github.com/addr-rs/psl-types
+Published VCS commit: c0b9c35c4cc306c4f8a888814a68e652571e2730
+Package authors: "rushmorem <rushmore@webenchanter.com>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

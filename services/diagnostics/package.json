@@ -1,0 +1,14 @@
+{
+  "name": "corion-diagnostics",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "test": "node --test test/*.test.js",
+    "db:local": "wrangler d1 migrations apply corion-diagnostics --local",
+    "check": "wrangler deploy --dry-run",
+    "test:local": "node test/local-integration.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": { "wrangler": "4.158.0" }
+}

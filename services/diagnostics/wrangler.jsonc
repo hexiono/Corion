@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "corion-diagnostics",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-08",
+  "workers_dev": true,
+  "observability": { "enabled": false },
+  "vars": { "REPORTS_ENABLED": "true" },
+  "d1_databases": [{
+    "binding": "DB", "database_name": "corion-diagnostics",
+    "database_id": "00000000-0000-0000-0000-000000000000",
+    "migrations_dir": "migrations"
+  }],
+  "ratelimits": [{ "name": "REPORT_LIMITER", "namespace_id": "4010", "simple": { "limit": 10, "period": 60 } }],
+  "triggers": { "crons": ["17 * * * *"] }
+}

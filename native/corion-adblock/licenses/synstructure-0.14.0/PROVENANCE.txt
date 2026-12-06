@@ -1,0 +1,9 @@
+Package: synstructure 0.14.0
+Declared license expression: MIT
+Source crate: https://crates.io/crates/synstructure/0.14.0
+Source archive: https://crates.io/api/v1/crates/synstructure/0.14.0/download
+Repository: https://github.com/mystor/synstructure
+Published VCS commit: 30cfafe36e42405e717a8e55da042a2835a698d7
+Package authors: "Nika Layzell <nika@thelayzells.com>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

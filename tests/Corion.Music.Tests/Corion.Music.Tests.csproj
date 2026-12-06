@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF><PlatformTarget>x64</PlatformTarget><Nullable>enable</Nullable>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Corion.Shell/AmbientBackgroundResources.cs" Link="AmbientBackgroundResources.cs" />
+    <PackageReference Include="CefSharp.Wpf.HwndHost" Version="156.0.150" />
+    <Compile Include="../../src/Corion.Shell/AutomaticBackgroundPolicy.cs" Link="AutomaticBackgroundPolicy.cs" />
+    <Compile Include="../../src/Corion.Shell/ObservedTasks.cs" Link="ObservedTasks.cs" />
+    <Compile Include="../../src/Corion.Shell/MainWindow.MediaPlayer.cs" Link="MainWindow.MediaPlayer.cs" />
+    <Compile Include="../../src/Corion.Shell/MainWindow.FloatingVideo.cs" Link="MainWindow.FloatingVideo.cs" />
+    <Compile Include="../../src/Corion.Shell/MainWindow.MusicFinder.cs" Link="MainWindow.MusicFinder.cs" />
+    <Compile Include="../../src/Corion.Shell/FloatingAudioWindow.cs" Link="FloatingAudioWindow.cs" />
+    <Compile Include="../../src/Corion.Shell/FloatingVideoWindow.cs" Link="FloatingVideoWindow.cs" />
+    <Compile Include="../../src/Corion.Shell/MediaWidgetLayout.cs" Link="MediaWidgetLayout.cs" />
+    <Compile Include="../../src/Corion.Shell/MediaWidgetGeometry.cs" Link="MediaWidgetGeometry.cs" />
+    <Compile Include="../../src/Corion.Shell/NativeToolAccessibility.cs" Link="NativeToolAccessibility.cs" />
+    <Compile Include="../../src/Corion.Shell/NativeWindowBounds.cs" Link="NativeWindowBounds.cs" />
+    <Compile Include="../../src/Corion.Shell/MediaWindowGeometry.cs" Link="MediaWindowGeometry.cs" />
+    <Compile Include="../../src/Corion.Shell/MusicPlaybackPolicy.cs" Link="MusicPlaybackPolicy.cs" Condition="Exists('../../src/Corion.Shell/MusicPlaybackPolicy.cs')" />
+    <Compile Include="../../src/Corion.Shell/MusicPlaybackScripts.cs" Link="MusicPlaybackScripts.cs" Condition="Exists('../../src/Corion.Shell/MusicPlaybackScripts.cs')" />
+    <Compile Include="../../src/Corion.Shell/MemoryMusicArtwork.cs" Link="MemoryMusicArtwork.cs" Condition="Exists('../../src/Corion.Shell/MemoryMusicArtwork.cs')" />
+    <Compile Include="../../src/Corion.Shell/StoneArtworkView.cs" Link="StoneArtworkView.cs" />
+    <Compile Include="../../src/Corion.Shell/CaveStage.cs" Link="CaveStage.cs" />
+    <Compile Include="../../src/Corion.Shell/Art/CaveMan.cs" Link="CaveMan.cs" />
+    <Compile Include="../../src/Corion.Shell/Art/CavePoses.cs" Link="CavePoses.cs" />
+    <Compile Include="../../src/Corion.Shell/ShellMotion.cs" Link="ShellMotion.cs" />
+    <Compile Include="../../src/Corion.Shell/CorionStyledWindow.cs" Link="CorionStyledWindow.cs" />
+    <Compile Include="../../src/Corion.Shell/InstallerToolChrome.cs" Link="InstallerToolChrome.cs" />
+    <Compile Include="../../src/Corion.Shell/CorionMessageBox.cs" Link="CorionMessageBox.cs" />
+    <Compile Include="../../src/Corion.Shell/PlayerNoticeWindow.cs" Link="PlayerNoticeWindow.cs" />
+    <Compile Include="../../src/Corion.Shell/MusicRecognitionService.cs" Link="MusicRecognitionService.cs" />
+    <Compile Include="../../src/Corion.Shell/VinylArtworkView.cs" Link="VinylArtworkView.cs" Condition="Exists('../../src/Corion.Shell/VinylArtworkView.cs')" />
+  </ItemGroup>
+</Project>

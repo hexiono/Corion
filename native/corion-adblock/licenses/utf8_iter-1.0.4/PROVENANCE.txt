@@ -1,0 +1,9 @@
+Package: utf8_iter 1.0.4
+Declared license expression: Apache-2.0 OR MIT
+Source crate: https://crates.io/crates/utf8_iter/1.0.4
+Source archive: https://crates.io/api/v1/crates/utf8_iter/1.0.4/download
+Repository: https://github.com/hsivonen/utf8_iter
+Published VCS commit: 6b604ea2365bd535fb66eb4bfe92a9e00e333090
+Package authors: "Henri Sivonen <hsivonen@hsivonen.fi>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

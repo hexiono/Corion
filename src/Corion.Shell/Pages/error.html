@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+  <script>/* Corion bridge: CefSharp.PostMessage when page processes run without .NET (PageScriptBridge.cs) */(()=>{if(window.CefSharp&&window.CefSharp.PostMessage)return;const q=[];let t=0;const flush=()=>{const f=window.__corionPost;if(typeof f!=='function')return false;while(q.length)f(q.shift());return true;};const post=m=>{q.push(JSON.stringify(m===undefined?null:m));if(!flush()&&!t)t=setInterval(()=>{if(flush()){clearInterval(t);t=0;}},20);};window.CefSharp=Object.assign(window.CefSharp||{},{PostMessage:post,postMessage:post});window.cefSharp=window.CefSharp;})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page unavailable</title><script src="mods-ui-options.js"></script>
+<style>
+html,body{margin:0;min-height:100%;background:#101010;color:#F5F5F5;font:14px 'Segoe UI',sans-serif;color-scheme:dark}
+main{max-width:560px;margin:clamp(48px,14vh,160px) auto;padding:0 24px}h1{font-size:24px;font-weight:600}
+p{line-height:1.6;color:#AAA}.address{overflow-wrap:anywhere}.code{font-size:12px}
+button{background:#181818;color:#F5F5F5;border:1px solid #333;border-radius:6px;padding:9px 18px;cursor:pointer}button:hover{background:#282828}button:focus-visible{outline:2px solid #AAA;outline-offset:2px}
+
+/* ===== UI preview round 7: installer style for Corion's built-in pages. Same tokens as Settings and Corion Setup. ===== */
+:root{color-scheme:dark}
+html{background:#0d0c0b}
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;min-height:100vh;
+  background:radial-gradient(1100px 620px at 82% -12%,rgba(167,115,72,.15),transparent 62%),radial-gradient(900px 620px at -12% 112%,rgba(167,115,72,.08),transparent 60%),#0e0d0c !important;background-attachment:fixed !important}
+h1{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-weight:600 !important;letter-spacing:-.02em}
+h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif}
+button,select,input:not([type=checkbox]):not([type=radio]){border-radius:12px !important;border:1px solid rgba(255,255,255,.16) !important;background:rgba(255,255,255,.045) !important;color:#f5f5f5 !important;transition:background-color .15s,border-color .15s}
+button{min-height:38px;padding:8px 16px !important;cursor:pointer}
+button:hover:enabled{background:rgba(255,255,255,.1) !important;border-color:rgba(255,255,255,.32) !important}
+button.primary,#retry,#unlock{background:#f5f5f5 !important;color:#111 !important;border-color:#f5f5f5 !important;font-weight:600}
+button.primary:hover:enabled,#retry:hover,#unlock:hover:enabled{background:#fff !important}
+input:not([type=checkbox]):not([type=radio]),select{min-height:40px;padding:8px 14px !important;background:rgba(0,0,0,.35) !important}
+input:focus,select:focus{outline:none;border-color:rgba(255,255,255,.5) !important}
+:focus-visible{outline:2px solid rgba(255,255,255,.75) !important;outline-offset:3px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:8px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-track{background:transparent}
+.glass{background:rgba(22,21,20,.66);border:1px solid rgba(255,255,255,.09);border-radius:16px;backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(0,0,0,.28)}
+
+body{background:#0e0d0c !important}
+body::before{content:"";position:fixed;inset:-20px;z-index:-2;background:#1A1715 url("../assets/backgrounds/bhimbetka-hunt.jpg") center/cover no-repeat;filter:blur(3px) saturate(.85)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 90% at 50% 40%,rgba(12,11,10,.72),rgba(10,9,8,.93))}
+main{max-width:560px !important;margin:clamp(64px,18vh,200px) auto !important;padding:30px 32px 26px !important;background:rgba(22,21,20,.7);border:1px solid rgba(255,255,255,.1);border-radius:20px;backdrop-filter:blur(22px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+main::before{content:"";display:block;width:46px;height:46px;margin-bottom:18px;border-radius:14px;background:rgba(255,255,255,.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M2 8.5a15 15 0 0 1 20 0M5 12a10.5 10.5 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01M3 3l18 18'/%3E%3C/svg%3E") center/22px no-repeat;border:1px solid rgba(255,255,255,.16)}
+h1{font-size:28px !important;margin:0 0 6px}
+.address{color:#f5f5f5 !important;font-weight:600}
+.code{margin:0 0 6px;color:#8f8f8f !important}
+#retry{margin-top:8px;min-width:120px}
+
+/* UiOptions round 2 (mods-ui-options.js caveError): a cave-painting stickman whose cable has snapped, instead of the wifi tile. */
+.cave-scene{display:none}
+:root[data-ui-cave-error] main::before{display:none}
+:root[data-ui-cave-error] .cave-scene{display:block;width:220px;height:90px;margin:-6px 0 14px -8px;color:#C27443}
+.cave-scene .paint{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.cave-scene .dots{fill:#E8D9C0;opacity:.55}
+.cave-scene .tugger{transform-box:view-box;transform-origin:60px 74px;animation:tug 2.4s ease-in-out infinite}
+.cave-scene .end-a{transform-box:view-box;transform-origin:74px 44px;animation:sway 2.4s ease-in-out infinite}
+.cave-scene .end-b{transform-box:view-box;transform-origin:178px 56px;animation:sway 2.4s ease-in-out infinite reverse}
+.cave-scene .spark{stroke:#E8B25A;stroke-width:2.2;stroke-linecap:round;animation:spark 1.2s steps(2,end) infinite}
+@keyframes tug{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
+@keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+@keyframes spark{0%{opacity:1}100%{opacity:.15}}
+html{background:#0e0d0c !important}body{background:transparent !important;display:flow-root}.cave-scene{width:100% !important;height:auto !important;max-height:190px;margin:-10px 0 16px !important}
+.scene{display:none}:root[data-scene=offline] .scene[data-scene=offline],:root[data-scene=missing] .scene[data-scene=missing],:root[data-scene=unsafe] .scene[data-scene=unsafe],:root[data-scene=slow] .scene[data-scene=slow],:root[data-scene=refused] .scene[data-scene=refused]{display:inline}
+.peer,.guard,.sit,.shove,.eyes{transform-box:view-box;animation:tug 2.4s steps(4,end) infinite}.peer{transform-origin:78px 75px}.guard{transform-origin:104px 75px;animation:none}.shove{transform-origin:80px 75px;animation-duration:1.1s}.sit{transform-origin:70px 75px}
+.eyes{fill:#E8B25A;animation:spark 2.6s steps(2,end) infinite}.ask{fill:#E8B25A;font:700 15px "Segoe UI",sans-serif;animation:spark 1.6s steps(2,end) infinite}.flame{fill:#EC8A42;transform-box:view-box;transform-origin:150px 70px;animation:sway .7s steps(2,end) infinite}
+.snail{animation:creep 9s steps(30,end) infinite}@keyframes creep{from{transform:translateX(4px)}to{transform:translateX(-12px)}}
+@media (prefers-reduced-motion:reduce){.cave-scene *{animation:none !important}}
+@media (forced-colors:active){:root[data-ui-cave-error] .cave-scene{color:CanvasText}.cave-scene .spark{stroke:CanvasText}}
+</style><link rel="stylesheet" href="mods-plain.css"></head><body><main><svg class="cave-scene" viewBox="0 0 220 90" aria-hidden="true" focusable="false">
+<defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs>
+<g filter="url(#rough)"><path class="paint" d="M14 76 Q60 73 110 77 T206 75" opacity=".45"/><circle class="dots" cx="30" cy="20" r="1.6"/><circle class="dots" cx="38" cy="14" r="1.2"/><circle class="dots" cx="196" cy="26" r="1.2"/>
+<g class="scene" data-scene="offline"><g class="tugger"><circle class="paint" cx="57" cy="29" r="6.5"/><path class="paint" d="M58 36 L61 57 M61 57 L51 74 M61 57 L69 74 M59 42 L74 44 M60 46 L73 46"/></g>
+<path class="paint end-a" d="M74 44 Q88 36 98 46 T110 49"/>
+<path class="paint end-b" d="M124 48 Q138 58 152 50 T178 56"/>
+<path class="paint" d="M170 74 Q168 60 178 56 Q190 54 190 66 Q190 74 182 75 Z M172 62 L186 62"/>
+<g class="spark"><path d="M117 42 L117 36 M112 44 L108 40 M122 44 L126 40 M117 56 L117 61"/></g>
+</g>
+<g class="scene" data-scene="missing"><path class="paint" d="M112 76 Q104 20 150 18 Q198 20 196 75"/><path class="paint" d="M126 76 Q122 36 151 34 Q184 36 182 75" fill="#0b0908" opacity=".9"/>
+<g class="peer"><circle class="paint" cx="84" cy="31" r="6.5"/><path class="paint" d="M84 38 L78 58 M78 58 L70 75 M78 58 L87 75 M83 43 L97 36 M83 43 L72 52"/><path class="paint" d="M92 34 L98 30 M98 30 L104 31" opacity=".7"/></g>
+<g class="web"><path class="paint" d="M134 44 L150 52 L168 42 M150 52 L150 40 M141 46 Q150 44 160 46" stroke-width="1.4" opacity=".7"/></g><text class="ask" x="103" y="20">?</text></g>
+<g class="scene" data-scene="unsafe"><path class="paint" d="M128 76 Q120 16 164 15 Q210 18 208 75" opacity=".8"/><g class="eyes"><circle cx="160" cy="48" r="2.6"/><circle cx="172" cy="48" r="2.6"/><path class="paint" d="M156 58 L160 63 L164 58 L168 63 L172 58 L176 63" stroke-width="1.8"/></g>
+<g class="guard"><circle class="paint" cx="104" cy="28" r="6.5"/><path class="paint" d="M104 35 L104 58 M104 58 L92 75 M104 58 L116 75 M104 41 L86 34 M104 41 L124 36"/><path class="paint" d="M124 74 L126 12 M121 14 L126 6 L131 14"/></g></g>
+<g class="scene" data-scene="slow"><g class="sit"><circle class="paint" cx="70" cy="42" r="6.5"/><path class="paint" d="M70 49 L66 66 M66 66 L84 64 L84 76 M69 53 L80 60 L74 47"/></g><path class="paint" d="M130 76 L170 72 M130 72 L170 76"/><path class="flame" d="M140 70 C136 60 146 56 150 44 C156 56 164 60 160 70 Z"/><g class="snail"><path class="paint" d="M184 74 Q176 74 178 68 M184 74 L200 74 L204 66"/><circle class="paint" cx="190" cy="68" r="5.5"/></g></g>
+<g class="scene" data-scene="refused"><g class="shove"><circle class="paint" cx="92" cy="34" r="6.5"/><path class="paint" d="M93 41 L84 59 M84 59 L70 74 M84 59 L92 75 M91 46 L112 44 M92 49 L112 52"/></g><path class="paint" d="M116 76 Q112 26 146 22 Q186 24 184 75 Z" fill="#2a221d"/><path class="paint" d="M134 40 L146 50 L140 60 M160 34 L156 46" stroke-width="1.6" opacity=".7"/></g>
+</g></svg><h1>This page could not be loaded</h1><p class="address" id="address"></p><p id="reason">Check your connection or try again. You can also enter another address above.</p><p class="code" id="code"></p><button id="retry" type="button">Retry</button><p id="status" role="status"></p></main>
+<script>
+(() => { const params=new URLSearchParams(location.hash.slice(1)); const code=params.get('code')||'Network error';
+document.getElementById('address').textContent=params.get('url')||'';document.getElementById('code').textContent=code;
+let scene='offline',title='',why='';
+if(/InternetDisconnected|NetworkChanged|AddressUnreachable|ProxyConnection/i.test(code)||!navigator.onLine){title='The cable snapped';why='This computer has no internet right now. Check your connection, then try again.';}
+else if(/NameNotResolved|InvalidUrl|FileNotFound/i.test(code)){scene='missing';title='Nobody lives in this cave';why='The website address could not be found. Check the spelling or try again later.';}
+else if(/Cert|Ssl|Insecure/i.test(code)){scene='unsafe';title='He won\'t let you in there';why='The website has a certificate problem, so it may not be who it says it is. Corion has not bypassed its security checks.';}
+else if(/TimedOut|Timeout/i.test(code)){scene='slow';title='Still waiting by the fire';why='The website took too long to answer. It may be busy; try again in a moment.';}
+else if(/Refused|Reset|Closed|EmptyResponse|Aborted|Blocked|Failed/i.test(code)){scene='refused';title='The way in is blocked';why='The connection to the website did not go through. Try again in a moment.';}
+document.documentElement.dataset.scene=scene;if(title)document.querySelector('h1').textContent=title;if(why)document.getElementById('reason').textContent=why;
+document.getElementById('retry').addEventListener('click',()=>{if(window.CefSharp?.PostMessage)window.CefSharp.PostMessage({type:'corion.navigation.retry',token:params.get('token')});else document.getElementById('status').textContent='Use the toolbar Reload button to retry.';});
+})();
+</script></body></html>

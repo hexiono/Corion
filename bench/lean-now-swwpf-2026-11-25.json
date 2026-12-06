@@ -1,0 +1,42 @@
+﻿[
+    {
+        "Browser":  "lean-now-swwpf",
+        "Page":  "start",
+        "Run":  1,
+        "Processes":  4,
+        "InUseMB":  626.2,
+        "OwnedMB":  443.4,
+        "IdleCpu":  0.04,
+        "Title":  "New tab — Corion - Benchmark (temp)"
+    },
+    {
+        "Browser":  "lean-now-swwpf",
+        "Page":  "reddit",
+        "Run":  1,
+        "Processes":  5,
+        "InUseMB":  787.9,
+        "OwnedMB":  528.7,
+        "IdleCpu":  1.68,
+        "Title":  "The Rust Programming Language — Corion - Benchmark (temp)"
+    },
+    {
+        "Browser":  "lean-now-swwpf",
+        "Page":  "start",
+        "Run":  2,
+        "Processes":  4,
+        "InUseMB":  614.6,
+        "OwnedMB":  430.4,
+        "IdleCpu":  0.02,
+        "Title":  "New tab — Corion - Benchmark (temp)"
+    },
+    {
+        "Browser":  "lean-now-swwpf",
+        "Page":  "reddit",
+        "Run":  2,
+        "Processes":  5,
+        "InUseMB":  798.2,
+        "OwnedMB":  539.9,
+        "IdleCpu":  1.37,
+        "Title":  "The Rust Programming Language — Corion - Benchmark (temp)"
+    }
+]

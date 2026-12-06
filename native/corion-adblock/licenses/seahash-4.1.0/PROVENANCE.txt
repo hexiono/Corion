@@ -1,0 +1,12 @@
+Package: seahash 4.1.0
+Declared license expression: MIT
+Source crate: https://crates.io/crates/seahash/4.1.0
+Source archive: https://crates.io/api/v1/crates/seahash/4.1.0/download
+Repository: https://gitlab.redox-os.org/redox-os/seahash
+Published VCS commit: 94b632aeac099031c373599313d5b5f0acbbaec0
+Package authors: "ticki <ticki@users.noreply.github.com>", "Tom Almeida <tom@tommoa.me>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.
+The published crate declares MIT but omits its license file. LICENSE-MIT.txt preserves the original SeaHash/TFS author MIT license from the official historical upstream repository:
+https://raw.githubusercontent.com/redox-os/tfs/2699646dbff238825aed517a017a8bc2d4c903aa/LICENSE
+The crate lists ticki and Tom Almeida as authors. Its exact published source and VCS revision are identified above; no upstream source files were modified.

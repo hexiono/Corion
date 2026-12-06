@@ -1,0 +1,9 @@
+Package: base64 0.22.1
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/base64/0.22.1
+Source archive: https://crates.io/api/v1/crates/base64/0.22.1/download
+Repository: https://github.com/marshallpierce/rust-base64
+Published VCS commit: e14400697453bcc85997119b874bc03d9601d0af
+Package authors: "Marshall Pierce <marshall@mpierce.org>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

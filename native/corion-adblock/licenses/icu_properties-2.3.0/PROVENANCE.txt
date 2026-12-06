@@ -1,0 +1,9 @@
+Package: icu_properties 2.3.0
+Declared license expression: Unicode-3.0
+Source crate: https://crates.io/crates/icu_properties/2.3.0
+Source archive: https://crates.io/api/v1/crates/icu_properties/2.3.0/download
+Repository: https://github.com/unicode-org/icu4x
+Published VCS commit: a14f2dad852be26bad277ae704abf27a15cbfed1
+Package authors: "The ICU4X Project Developers"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

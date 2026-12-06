@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Corion.Shell/WebsiteSuggestions.cs" Link="WebsiteSuggestions.cs" />
+    <Compile Include="../../src/Corion.Shell/AddressSuggestion.cs" Link="AddressSuggestion.cs" />
+    <Compile Include="../../src/Corion.Shell/AddressCalculator.cs" Link="AddressCalculator.cs" />
+    <Compile Include="../../src/Corion.Shell/NavigationRouter.cs" Link="NavigationRouter.cs" />
+    <Compile Include="../../src/Corion.Shell/SearchNotes.cs" Link="SearchNotes.cs" />
+    <Compile Include="../../src/Corion.Shell/MainWindow.AddressBar.cs" Link="MainWindow.AddressBar.cs" />
+    <Compile Include="../../src/Corion.Shell/MainWindow.HomeSuggestions.cs" Link="MainWindow.HomeSuggestions.cs" />
+    <Compile Include="../../src/Corion.Shell/MainWindow.Burn.cs" Link="MainWindow.Burn.cs" />
+    <Compile Include="../../src/Corion.Shell/BurnTabEffect.cs" Link="BurnTabEffect.cs" />
+    <Compile Include="../../src/Corion.Shell/ShellMotion.cs" Link="ShellMotion.cs" />
+    <Compile Include="../../src/Corion.Shell/BrowserTabStripPanel.cs" Link="BrowserTabStripPanel.cs" />
+    <Compile Include="../../src/Corion.Shell/TabGroup.cs" Link="TabGroup.cs" />
+    <Compile Include="../../src/Corion.Shell/MainWindow.TabSearch.cs" Link="MainWindow.TabSearch.cs" />
+    <Compile Include="../../src/Corion.Shell/MainWindow.TabPresentation.cs" Link="MainWindow.TabPresentation.cs" />
+    <Compile Include="../../src/Corion.Shell/TabSearch.cs" Link="TabSearch.cs" />
+    <Compile Include="../../src/Corion.Shell/ShellShortcutResolver.cs" Link="ShellShortcutResolver.cs" />
+    <Compile Include="../../src/Corion.Shell/SuggestionIcons.cs" Link="SuggestionIcons.cs" />
+    <Resource Include="../../assets/site-icons/*.ico;../../assets/site-icons/*.png" Link="assets/site-icons/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

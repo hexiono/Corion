@@ -1,0 +1,9 @@
+Package: cssparser 0.35.0
+Declared license expression: MPL-2.0
+Source crate: https://crates.io/crates/cssparser/0.35.0
+Source archive: https://crates.io/api/v1/crates/cssparser/0.35.0/download
+Repository: https://github.com/servo/rust-cssparser
+Published VCS commit: 3dd4f63639925438d9932dafc0d81395847f9be4
+Package authors: "Simon Sapin <simon.sapin@exyr.org>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

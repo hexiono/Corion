@@ -1,0 +1,106 @@
+/* mods-ui-options.js "plain" (30 Nov 2026): replaces the warm glass look, which read as generic.
+   Plain instead: solid surfaces, thin real borders, round corners, no blur, no glow, no soft shadows,
+   no pills. Corners: round everywhere since late 30 Nov: controls 10, panels 14, tiles 18. Pictures (wallpaper, cave art, CORION letters) stay; only the controls around them change.
+   Loaded last by start, settings, private and error pages; does nothing without data-ui-plain. */
+:root[data-ui-plain] {
+  --plain-bg: #121212;
+  --plain-surface: #1a1a1a;
+  --plain-raised: #222222;
+  --plain-edge: #2f2f2f;
+  --plain-edge-strong: #454545;
+  --plain-text: #ececec;
+  --plain-muted: #a0a0a0;
+  --plain-hover: #1f1f1f;
+  --plain-selected: #262626;
+  --plain-button-hover: #2c2c2c;
+  --plain-mark: #ececec;
+}
+/* Light theme and high contrast keep their own colours (the start page's controls sit on the cave picture, so it stays dark). */
+:root[data-ui-plain][data-theme="light"]:not(:has(#home-logo)) {
+  --plain-bg: #ffffff; --plain-surface: #ffffff; --plain-raised: #f1f3f4; --plain-edge: #dadce0; --plain-edge-strong: #9aa0a6;
+  --plain-text: #1f1f1f; --plain-muted: #474747; --plain-hover: #eceef0; --plain-selected: #e0e3e7; --plain-button-hover: #e6e8eb; --plain-mark: #1f1f1f;
+}
+:root[data-ui-plain][data-contrast="high"] {
+  --plain-bg: #000000; --plain-surface: #000000; --plain-raised: #000000; --plain-edge: #eeeeee; --plain-edge-strong: #eeeeee;
+  --plain-text: #ffffff; --plain-muted: #eeeeee; --plain-hover: #292929; --plain-selected: #333333; --plain-button-hover: #292929; --plain-mark: #ffffff;
+}
+:root[data-ui-plain][data-theme="light"][data-contrast="high"]:not(:has(#home-logo)) {
+  --plain-bg: #ffffff; --plain-surface: #ffffff; --plain-raised: #ffffff; --plain-edge: #000000; --plain-edge-strong: #000000;
+  --plain-text: #000000; --plain-muted: #111111; --plain-hover: #e6e8eb; --plain-selected: #dadce0; --plain-button-hover: #e6e8eb; --plain-mark: #000000;
+}
+
+/* No frosted glass, no glow, no floating shadows anywhere. Focus rings stay (they use outline). */
+:root[data-ui-plain] *, :root[data-ui-plain] *::before, :root[data-ui-plain] *::after {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; text-shadow: none !important;
+}
+
+/* Controls: round corners, solid, one thin border. */
+:root[data-ui-plain] button, :root[data-ui-plain] select, :root[data-ui-plain] input:not([type=checkbox]):not([type=radio]):not([type=range]),
+:root[data-ui-plain] textarea, :root[data-ui-plain] kbd, :root[data-ui-plain] .code,
+:root[data-ui-plain] .home-action, :root[data-ui-plain] .study-link, :root[data-ui-plain] .shield-stats,
+:root[data-ui-plain] .deck-switcher select, :root[data-ui-plain] .panel-actions button {
+  border-radius: 10px !important;
+}
+:root[data-ui-plain] button:not(.primary):not(#retry):not(#unlock):not(.category):not(.shortcut-tile):not(.folded-back):not(.seg-btn):not(.build-notice-dismiss):not(.shield-stats):not(.history-open):not(.settings-result):not(:where(.quickbar-dot)) {
+  background: var(--plain-raised) !important; border: 1px solid var(--plain-edge-strong) !important; color: var(--plain-text) !important;
+}
+:root[data-ui-plain] button:not(.primary):not(#retry):not(#unlock):not(.category):not(.shortcut-tile):not(.folded-back):not(.seg-btn):not(.build-notice-dismiss):not(.shield-stats):not(.history-open):not(.settings-result):not(:where(.quickbar-dot)):hover:enabled {
+  background: var(--plain-button-hover) !important; border-color: var(--plain-edge-strong) !important;
+}
+:root[data-ui-plain] select, :root[data-ui-plain] input:not([type=checkbox]):not([type=radio]):not([type=range]) {
+  background: var(--plain-bg) !important; border: 1px solid var(--plain-edge-strong) !important; color: var(--plain-text) !important;
+}
+
+/* Panels and cards: solid, round corners. */
+:root[data-ui-plain] .glass, :root[data-ui-plain] main, :root[data-ui-plain] .group, :root[data-ui-plain] .flyout,
+:root[data-ui-plain] .home-suggestions, :root[data-ui-plain] .shortcut-menu, :root[data-ui-plain] .shortcut-native-warning,
+:root[data-ui-plain] .settings-search-field, :root[data-ui-plain] .search, :root[data-ui-plain] .quickbar,
+:root[data-ui-plain] .fact, :root[data-ui-plain] .search-advanced {
+  border-radius: 14px !important;
+}
+:root[data-ui-plain] .glass, :root[data-ui-plain] .group, :root[data-ui-plain] .flyout, :root[data-ui-plain] .home-suggestions,
+:root[data-ui-plain] .shortcut-menu, :root[data-ui-plain] .settings-search-field, :root[data-ui-plain] .search,
+:root[data-ui-plain] .fact, :root[data-ui-plain] .search-advanced {
+  background: var(--plain-surface) !important; border: 1px solid var(--plain-edge) !important;
+}
+:root[data-ui-plain] .home-suggestion { border-radius: 9px !important; }
+:root[data-ui-plain] .sidebar { border-radius: 14px !important; }
+:root[data-ui-plain] .setting + .setting { border-top-color: var(--plain-edge) !important; }
+
+/* Shortcut tiles: flat rounded squares with a hairline, no lift. */
+:root[data-ui-plain] .shortcut-tile { border-radius: 18px !important; transform: none !important; }
+:root[data-ui-plain] .shortcut:hover .shortcut-tile, :root[data-ui-plain] .shortcut-tile:hover { transform: none !important; filter: none !important; }
+
+/* Settings sidebar: plain list, selected row = solid grey with a white bar, no warm tint. */
+:root[data-ui-plain] .categories .category { border-radius: 10px !important; border: 0 !important; background: transparent !important; }
+:root[data-ui-plain] .categories .category:hover { background: var(--plain-hover) !important; }
+:root[data-ui-plain] .categories .category[aria-selected="true"] { background: var(--plain-selected) !important; font-weight: 600; position: relative; }
+:root[data-ui-plain] .categories .category[aria-selected="true"]::before { content: ""; position: absolute; left: 4px; top: 50%; width: 3px; height: 16px; margin-top: -8px; border-radius: 2px; background: var(--plain-mark); }
+:root[data-ui-plain] .categories .category.host-lit { position: relative; }
+:root[data-ui-plain] .categories .category.host-lit::before { content: ""; position: absolute; left: 4px; top: 50%; width: 3px; height: 16px; margin-top: -8px; border-radius: 2px; background: #8a8a8a; }
+
+/* Built-in page backgrounds: one flat dark layer over the picture instead of coloured radial glows. */
+:root[data-ui-plain]:not(:has(#home-logo)) body::after { background: rgba(10, 10, 10, .86) !important; }
+:root[data-ui-plain]:has(#home-logo) body::before, :root[data-ui-plain]:has(#home-logo) body::after { background: rgba(0, 0, 0, .22) !important; }
+:root[data-ui-plain] .torch { display: none !important; }
+
+/* Primary button: plain white, round corners. */
+:root[data-ui-plain] button.primary, :root[data-ui-plain] #retry, :root[data-ui-plain] #unlock { border-radius: 10px !important; }
+
+@media (forced-colors: active) { :root[data-ui-plain] * { background-image: none; } }
+
+/* Text fields that sit inside a search bar take the bar's surface (no box inside a box). */
+:root[data-ui-plain] .search input:not([type=checkbox]):not([type=radio]):not([type=range]),
+:root[data-ui-plain] .settings-search-field input:not([type=checkbox]):not([type=radio]):not([type=range]),
+:root[data-ui-plain] .search-box input:not([type=checkbox]):not([type=radio]):not([type=range]) {
+  background: transparent !important; border: 0 !important;
+}
+
+/* The folded part at the bottom of a card shares the card's edge and corners (no second outline). */
+:root[data-ui-plain] .group > .search-advanced { border: 0 !important; border-top: 1px solid var(--plain-edge) !important; border-radius: 0 0 13px 13px !important; background: transparent !important; }
+
+/* Settings search results are rows of one list (a line between them), not separate raised buttons inside the box. */
+:root[data-ui-plain] .settings-results .settings-result { border-radius: 0 !important; }
+:root[data-ui-plain] .settings-results { background: var(--plain-surface) !important; border-color: var(--plain-edge) !important; overflow: hidden; }
+:root[data-ui-plain] .settings-results .settings-result + .settings-result { border-top: 0; }
+:root[data-ui-plain] .settings-results .settings-result:hover, :root[data-ui-plain] .settings-results .settings-result:focus-visible { background: var(--plain-raised) !important; }

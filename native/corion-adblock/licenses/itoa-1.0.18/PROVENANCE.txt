@@ -1,0 +1,9 @@
+Package: itoa 1.0.18
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/itoa/1.0.18
+Source archive: https://crates.io/api/v1/crates/itoa/1.0.18/download
+Repository: https://github.com/dtolnay/itoa
+Published VCS commit: af77385d0daf4d0e949e81f2588be2e44f69f086
+Package authors: "David Tolnay <dtolnay@gmail.com>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

@@ -1,0 +1,10 @@
+Package: memchr 2.8.3
+Declared license expression: Unlicense OR MIT
+Source crate: https://crates.io/crates/memchr/2.8.3
+Source archive: https://crates.io/api/v1/crates/memchr/2.8.3/download
+Repository: https://github.com/BurntSushi/memchr
+Published VCS commit: 5fdb40c054e1fff359a2f7bdf7f87a13b34b465d
+Package authors: "Andrew Gallant <jamslam@gmail.com>",
+    "bluss",
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

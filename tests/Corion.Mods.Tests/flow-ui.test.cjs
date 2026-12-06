@@ -1,0 +1,68 @@
+const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');const http=require('node:http');
+const {chromium}=require(path.resolve('.tools/mods-ui-check/node_modules/playwright-core'));
+const root=process.cwd(),preferences=JSON.parse(fs.readFileSync('obj/mods-check/preferences.json','utf8'));
+const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://localhost'),target=path.resolve(root,url.pathname.startsWith('/Pages/')?'src/Corion.Shell'+url.pathname:'.'+url.pathname);if(!target.startsWith(root+path.sep)){res.writeHead(403);return res.end();}fs.readFile(target,(error,data)=>{if(error){res.writeHead(404);return res.end();}res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg'})[path.extname(target)]||'application/octet-stream');res.end(data);});});
+(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',args:['--no-first-run']});
+ try{
+  const page=await browser.newPage({viewport:{width:1400,height:950}}),errors=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.addInitScript(()=>{window.testMessages=[];window.CefSharp={PostMessage:message=>window.testMessages.push(message)};});
+  await page.goto('http://127.0.0.1:'+server.address().port+'/Pages/start.html');
+  const documentId=await page.evaluate(()=>window.corionPresentation.documentId);
+  const shortcuts={schemaVersion:2,revision:1,decks:[{id:'default',name:'Quick links'}],selectedDeck:'default',folders:[{id:'folder',name:'Research',deckId:'default',appearance:{kind:'icon'},showInSidebar:false}],links:[{id:'first',name:'First',url:'https://example.com/',deckId:'default',appearance:{kind:'icon'}},{id:'second',name:'Second',url:'https://example.org/',deckId:'default',appearance:{kind:'icon'}}]};
+  const baseline=structuredClone(preferences);baseline.customization={schemaVersion:1,positions:[{id:'first',x:.1,y:.2},{id:'second',x:.25,y:.2},{id:'folder',x:.4,y:.2},{id:'hero',x:.4,y:.58},{id:'clock',x:.05,y:.8}],sizes:[],shortcuts:[],toolbarIcons:[],defaultShape:'soft',gridSnap:true,musicWidgetHidden:false,musicWidgetLayout:{x:.1,y:.4,width:.2,height:.25},tabSkin:{image:'',video:'',dim:.65}};
+  await page.evaluate(({documentId,shortcuts})=>{window.testShortcuts=shortcuts;window.corionDashboard.receiveShortcutMedia({documentId,requestId:'test',status:'snapshot',document:shortcuts,assets:[],readOnly:false});window.corionDashboard.setActive(true);},{documentId,shortcuts});
+  assert.ok(await page.evaluate(()=>!!window.corionHomeFolders),'actual homepage loads its folder module');
+  const reload=async()=>{await page.evaluate(({documentId,shortcuts,preferences})=>window.corionModsEditor.receive({documentId,token:'resize-check',sidebarOpen:true,sidebarWidth:220,musicWidgetViewport:{x:0,y:.12,width:1,height:.88},musicWidgetMinimum:{width:260/1400,height:260/950},preferences,shortcuts,assets:[],icons:[],busy:false,saving:false,replaceDraft:true,clientRevision:0,dirty:false}),{documentId,shortcuts,preferences:baseline});await page.waitForSelector('.mods-inspector');};
+  const snapshot=()=>page.evaluate(()=>JSON.parse(window.corionModsEditor.snapshot()));
+  const select=async selector=>{const box=await page.locator(selector).boundingBox();await page.mouse.click(box.x+box.width/2,box.y+Math.min(20,box.height/2));};
+  const dragCorner=async(corner,dx,dy,alt=true,end=true)=>{const box=await page.locator('.mods-resize-handle[data-resize-corner="'+corner+'"]').boundingBox();if(alt)await page.keyboard.down('Alt');await page.mouse.move(box.x+6,box.y+6);await page.mouse.down();await page.mouse.move(box.x+6+dx,box.y+6+dy,{steps:5});if(end){await page.mouse.up();if(alt)await page.keyboard.up('Alt');}};
+
+  await reload();
+  assert.equal(await page.getByLabel('Show music widget',{exact:true}).count(),1);
+  await page.getByLabel('Show music widget',{exact:true}).uncheck();
+  assert.equal((await snapshot()).musicWidgetEnabled,false);
+  assert.equal(await page.getByLabel('Hide floating music widget',{exact:true}).count(),0);
+  assert.equal(await page.getByLabel('Surface palette',{exact:true}).count(),1);
+  assert.equal(await page.getByLabel('Download progress color',{exact:true}).count(),1);
+  assert.equal(await page.getByRole('button',{name:'Save named appearance preset',exact:true}).count(),1);
+  assert.equal(await page.getByLabel('Time format',{exact:true}).count(),1,'clock format belongs in live Mods');
+  await page.getByLabel('Time format',{exact:true}).selectOption('12');
+  assert.equal((await snapshot()).appearance.clockFormat,'12');
+  await page.getByLabel('Frameless shortcuts',{exact:true}).check();
+  await page.getByLabel('Solid homepage search bar',{exact:true}).check();
+  await page.getByLabel('Show version beside the tab dropdown',{exact:true}).check();
+  let options=(await snapshot()).customization;
+  assert.equal(options.framelessShortcuts,true);assert.equal(options.solidSearchBar,true);assert.equal(options.showVersionInToolbar,true);
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('[data-shortcut-id="first"] .shortcut-tile')).backgroundColor==='rgba(0, 0, 0, 0)');
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('.search')).backgroundColor==='rgb(24, 24, 24)');
+  const surfaces=await page.evaluate(()=>{const tile=getComputedStyle(document.querySelector('[data-shortcut-id="first"] .shortcut-tile')),search=getComputedStyle(document.querySelector('.search'));return {tile:tile.backgroundColor,border:tile.borderTopWidth,search:search.backgroundColor,blur:search.backdropFilter};});
+  assert.equal(surfaces.tile,'rgba(0, 0, 0, 0)');assert.equal(surfaces.border,'0px');assert.equal(surfaces.blur,'none');assert.equal(surfaces.search,'rgb(24, 24, 24)');
+  assert.equal(await page.locator('#build-version').count(),0);assert.ok(await page.locator('.build-notice').isVisible(),'Early Build notice retained');
+  assert.ok(await page.locator('[data-mods-id="music-widget"]').isVisible(),'music widget can be edited while audio is stopped');
+  await select('[data-mods-id="music-widget"]');const before=await page.locator('[data-mods-id="music-widget"]').boundingBox();
+  await dragCorner('se',45,30);const after=await page.locator('[data-mods-id="music-widget"]').boundingBox();assert.ok(after.width>before.width+25);
+  assert.ok((await snapshot()).customization.musicWidgetLayout.width>0,'widget dimensions persist in native model');
+  await page.getByLabel('Aspect ratio lock',{exact:true}).uncheck();
+  assert.ok(!(await snapshot()).customization.sizes.some(item=>item.id==='music-widget'),'widget aspect control never pollutes shortcut sizes');
+  await dragCorner('se',-1000,-1000);const minimum=await page.locator('[data-mods-id="music-widget"]').boundingBox();
+  assert.ok(minimum.width>=259&&minimum.height>=259,'proxy respects the native 260-DIP minimum');
+  await page.getByRole('button',{name:'Save',exact:true}).click();const save=await page.evaluate(()=>window.testMessages.filter(message=>message.action==='save').at(-1));
+  assert.equal(JSON.parse(save.json).customization.musicWidgetLayout.width,(await snapshot()).customization.musicWidgetLayout.width,'Save submits the complete current snapshot');
+  const place={id:'folder',token:'resize-check',documentId,x:.30,y:.35};
+  await page.evaluate(v=>window.corionModsEditor.returnFolder(v),place);
+  options=(await snapshot()).customization;assert.ok(options.homepageFolderIds.includes('folder'));assert.ok(!options.sidebarFolderIds.includes('folder'));
+  fs.mkdirSync('obj/flow-310',{recursive:true});await page.screenshot({path:'obj/flow-310/mods-editor.png'});
+  const unchanged=await snapshot();await page.evaluate(v=>window.corionModsEditor.returnFolder({...v,token:'wrong'}),place);assert.deepEqual(await snapshot(),unchanged,'stale drag rejected');
+  await page.evaluate(()=>window.corionModsEditor.close());
+  assert.equal(await page.locator('[data-mods-id="music-widget"]').count(),0,'proxy removed on cancel');
+  assert.equal(await page.evaluate(()=>document.documentElement.dataset.shortcutContainers),'framed','cancel restores surface state');
+  // Simulate the committed native placement before opening the ordinary folder menu.
+  await page.evaluate(()=>window.corionModsEditor.close());
+  await page.evaluate(configuration=>window.corionModsEditor.applySaved({configuration,assets:[],tileSize:'regular'}),options);
+  await page.locator('[data-folder-id="folder"] .shortcut-options').click();await page.getByRole('menuitem',{name:'Show in sidebar',exact:true}).click();
+  const pin=await page.evaluate(()=>window.testMessages.findLast(message=>message.type==='corion.shortcuts.folder.pin'));
+  assert.ok(pin,'ordinary sidebar pin updates the authoritative placement model');assert.equal(JSON.parse(pin.json).pinned,true);
+  assert.deepEqual(errors,[]);console.log('PASS: live Mods clock/surfaces/version/widget/folder return and Cancel');
+ } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
+})().catch(error=>{console.error(error);process.exitCode=1;});

@@ -1,0 +1,9 @@
+Package: servo_arc 0.4.3
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/servo_arc/0.4.3
+Source archive: https://crates.io/api/v1/crates/servo_arc/0.4.3/download
+Repository: https://github.com/servo/stylo
+Published VCS commit: f319793c6989dba83994fbd10d560b21ad4a0c85
+Package authors: "The Servo Project Developers"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

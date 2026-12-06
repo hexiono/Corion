@@ -1,0 +1,9 @@
+Package: zerofrom 0.1.8
+Declared license expression: Unicode-3.0
+Source crate: https://crates.io/crates/zerofrom/0.1.8
+Source archive: https://crates.io/api/v1/crates/zerofrom/0.1.8/download
+Repository: https://github.com/unicode-org/icu4x
+Published VCS commit: e9575f7e4b5aeddfeeb87ada5d3e715950e8233e
+Package authors: "The ICU4X Project Developers"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

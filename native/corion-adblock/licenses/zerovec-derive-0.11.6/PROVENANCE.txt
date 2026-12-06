@@ -1,0 +1,9 @@
+Package: zerovec-derive 0.11.6
+Declared license expression: Unicode-3.0
+Source crate: https://crates.io/crates/zerovec-derive/0.11.6
+Source archive: https://crates.io/api/v1/crates/zerovec-derive/0.11.6/download
+Repository: https://github.com/unicode-org/icu4x
+Published VCS commit: 898d79c69f37da7b45a15a5714663c9b59b3d928
+Package authors: "Manish Goregaokar <manishsmail@gmail.com>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

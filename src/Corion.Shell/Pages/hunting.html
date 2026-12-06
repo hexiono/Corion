@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>/* Corion bridge, same as settings.html */(()=>{if(window.CefSharp&&window.CefSharp.PostMessage)return;const q=[];let t=0;const flush=()=>{const f=window.__corionPost;if(typeof f!=='function')return false;while(q.length)f(q.shift());return true;};const post=m=>{q.push(JSON.stringify(m===undefined?null:m));if(!flush()&&!t)t=setInterval(()=>{if(flush()){clearInterval(t);t=0;}},20);};window.CefSharp=Object.assign(window.CefSharp||{},{PostMessage:post,postMessage:post});window.cefSharp=window.CefSharp;})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src file:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+  <title>AI Hunting · Corion</title>
+  <style>
+    :root { color-scheme: dark; --bg: #121212; --surface: #1a1a1a; --raised: #222; --edge: #2f2f2f; --strong: #454545; --text: #ececec; --muted: #a0a0a0; --hover: #2c2c2c; --ink: #111; --shade: .9; --ochre: #c27443; }
+    :root[data-theme="black"] { --bg: #000; --surface: #0d0d0d; --raised: #161616; --shade: .93; }
+    :root[data-theme="stone"] { --bg: #191715; --surface: #211e1b; --raised: #2a2622; --edge: #39342f; }
+    :root[data-theme="light"] { color-scheme: light; --bg: #fff; --surface: #fff; --raised: #f1f3f4; --edge: #dadce0; --strong: #9aa0a6; --text: #1f1f1f; --muted: #474747; --hover: #e6e8eb; --ink: #fff; --shade: .95; --ochre: #9c5427; }
+    :root[data-contrast="high"] { --bg: #000; --surface: #000; --raised: #000; --edge: #eee; --strong: #eee; --text: #fff; --muted: #eee; --hover: #292929; --shade: 1; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 14px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("../assets/backgrounds/bhimbetka-hunt.jpg") center / cover; opacity: calc(1 - var(--shade)); }
+    [hidden] { display: none !important; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button, select { min-height: 38px; padding: 7px 16px; border: 1px solid var(--strong); border-radius: 10px; background: var(--raised); cursor: pointer; transition: background-color .15s, border-color .15s, opacity .15s; }
+    button:hover:enabled { background: var(--hover); }
+    button.primary { border-color: var(--text); background: var(--text); color: var(--ink); font-weight: 600; }
+    button.primary:hover:enabled { background: var(--text); opacity: .88; }
+    button.plain { border-color: transparent; background: transparent; color: var(--muted); }
+    button.plain:hover { color: var(--text); background: transparent; }
+    button:disabled { opacity: .45; cursor: default; }
+    input[type="password"], textarea, select { border: 1px solid var(--strong); border-radius: 10px; background: var(--bg); }
+    input[type="password"] { flex: 1; min-width: 0; min-height: 38px; padding: 0 12px; }
+    :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+    h1 { margin: 0 0 8px; font: 600 32px/1.2 "Segoe UI Variable Display", "Segoe UI", sans-serif; letter-spacing: -.015em; }
+    h2 { margin: 26px 2px 10px; font: 600 14px/1.3 "Segoe UI Variable Display", "Segoe UI", sans-serif; display: flex; justify-content: space-between; gap: 12px; }
+    h2 span, .lead { color: var(--muted); font-weight: 400; }
+    .lead { margin: 0 0 26px; max-width: 640px; font-size: 15px; }
+    .error { margin: 14px 0 0; padding: 10px 14px; border: 1px solid #a8503e; border-radius: 10px; background: var(--surface); }
+    .screen { flex: 1; min-height: 0; display: flex; flex-direction: column; animation: arrive .28s cubic-bezier(.2,0,0,1); }
+    @keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    /* Not set up */
+    #off { align-items: center; justify-content: center; padding: 24px; text-align: center; }
+    #off .lead { margin-left: auto; margin-right: auto; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .fire { width: 74px; height: 74px; margin-bottom: 20px; color: var(--ochre); }
+    /* Setup */
+    .setup-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 18px 22px; }
+    .setup-top > :last-child { justify-self: end; }
+    .steps { display: flex; gap: 7px; }
+    .steps i { width: 30px; height: 4px; border-radius: 2px; background: var(--edge); transition: background-color .25s; }
+    .steps i.done { background: var(--text); }
+    .close { width: 38px; padding: 0; font-size: 17px; }
+    .setup-body { flex: 1; min-height: 0; overflow: auto; padding: 26px 28px; }
+    .setup-in { max-width: 920px; margin: 0 auto; animation: arrive .28s cubic-bezier(.2,0,0,1); }
+    .setup-foot { display: flex; justify-content: space-between; padding: 16px 22px; border-top: 1px solid var(--edge); background: var(--bg); }
+    .agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .agent, .keys, .facts { border: 1px solid var(--edge); border-radius: 14px; background: var(--surface); }
+    .agent { display: grid; grid-template-columns: 44px 1fr auto; gap: 4px 14px; align-items: center; min-height: 128px; padding: 18px; align-content: start; cursor: pointer; transition: border-color .15s, background-color .15s; }
+    .agent:hover:not(.waiting) { border-color: var(--strong); }
+    .agent.on { border-color: var(--text); }
+    .agent.waiting { cursor: default; }
+    .mark { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--edge); border-radius: 10px; background: var(--raised); color: var(--ochre); }
+    .mark img { width: 26px; height: 26px; object-fit: contain; }
+    .mark[data-brand="openai"], .mark[data-brand="anthropic"] { background: #2b2b2b; }
+    .mark[data-brand="openrouter"], .mark[data-brand="xai"], .mark[data-brand="groq"], .mark[data-brand="cerebras"] { background: #000; }
+    .mark[data-brand="gemini"], .mark[data-brand="mistral"], .mark[data-brand="deepseek"], .mark[data-brand="perplexity"], .mark[data-brand="ollama"], .mark[data-brand="lmstudio"] { background: #fff; border-color: transparent; }
+    .who b { display: block; font-weight: 600; font-size: 15px; }
+    .who span, .hint { color: var(--muted); overflow-wrap: anywhere; }
+    .hint { grid-column: 1 / -1; margin: 12px 0 0; text-align: center; }
+    input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; accent-color: var(--text); margin: 0; }
+    .key { display: grid; grid-template-columns: 38px 1fr auto; gap: 4px 14px; align-items: center; padding: 14px 18px; }
+    .key + .key { border-top: 1px solid var(--edge); }
+    .key .mark { width: 38px; height: 38px; }
+    .key .mark img { width: 21px; height: 21px; }
+    .key form { grid-column: 1 / -1; display: flex; gap: 10px; margin-top: 10px; }
+    .key form.wide { flex-wrap: wrap; } .key form.wide input { flex: 1 1 200px; }
+    .key form input[type="text"], .sets input[type="text"] { min-height: 38px; min-width: 0; padding: 0 12px; border: 1px solid var(--strong); border-radius: 10px; background: var(--bg); }
+    .jobs { display: grid; gap: 10px; } .jobs label { display: grid; gap: 4px; color: var(--muted); font-size: 12.5px; } .jobs select { width: 100%; font-size: 14px; }
+    .sets { display: grid; gap: 8px; margin-top: 4px; } .set { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; }
+    .set b { display: block; font-weight: 600; } .set span { display: block; color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .set button, .sets form button { min-height: 32px; padding: 3px 12px; } .sets form { display: flex; gap: 8px; margin-top: 6px; } .sets form input { flex: 1; min-height: 32px; }
+    .key .error { grid-column: 1 / -1; }
+    .facts { margin: 0; padding: 8px 22px; list-style: none; }
+    .facts li { padding: 13px 0; } .facts li + li { border-top: 1px solid var(--edge); }
+    .facts b { display: block; font-weight: 600; }
+    .facts span { color: var(--muted); }
+    .pick { display: grid; grid-template-columns: 20px 1fr minmax(0, 300px); gap: 16px; align-items: center; padding: 16px 18px; }
+    .pick + .pick { border-top: 1px solid var(--edge); }
+    .pick select { width: 100%; }
+    /* Levels */
+    .levels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; } @media (max-width: 980px) { .levels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .mark[data-brand="altare"] { background: #000; border-color: transparent; } .mark[data-brand="altare"] img { width: 100%; height: 100%; }
+    .try-it { display: inline-block; margin-left: 8px; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; line-height: 1.2; color: #fff; vertical-align: 1px;
+      background: repeating-conic-gradient(#3e3e3e 0 25%, #5a5a5a 0 50%) 0 0 / 10px 10px; box-shadow: inset 0 0 0 1px #6e6e6e; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+    .warn { margin-top: 16px; padding: 14px 18px; border: 1px solid #d9705c; border-radius: 14px; background: color-mix(in srgb, #d9705c 10%, transparent); }
+    .warn p { margin: 0 0 10px; } .warn .row { display: flex; gap: 10px; }
+    .levels button { display: grid; grid-template-rows: 30px auto auto; align-content: start; gap: 6px; min-height: 148px; padding: 18px; text-align: left; border-color: var(--edge); border-radius: 14px; background: var(--surface); }
+    .levels button:hover:enabled { border-color: var(--strong); background: var(--surface); }
+    .levels button[aria-checked="true"] { border-color: var(--text); background: var(--raised); }
+    .levels svg { width: 23px; height: 23px; color: var(--ochre); }
+    .levels .top { display: flex; justify-content: space-between; align-items: start; }
+    .levels small { padding: 1px 8px; border: 1px solid var(--edge); border-radius: 8px; color: var(--muted); font-size: 11.5px; }
+    .levels b { font-size: 15px; font-weight: 600; } .levels button > span:last-child { color: var(--muted); line-height: 1.45; }
+    .means { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; margin: 26px 2px; }
+    .means h3 { margin: 0 0 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .means ul { margin: 0; padding: 0; list-style: none; } .means li { display: flex; gap: 12px; padding: 5px 0; }
+    .means li::before { flex: 0 0 14px; content: "✓"; color: #6aa564; font-weight: 700; } .means .no li::before { content: "✕"; color: var(--muted); }
+    .per { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 12px 18px; } .per + .per { border-top: 1px solid var(--edge); }
+    .per select { min-height: 34px; padding: 3px 10px; }
+    @media (max-width: 820px) { .levels { grid-template-columns: 1fr 1fr; } .means { grid-template-columns: 1fr; } }
+    .turn.step { color: var(--muted); padding-left: 14px; border-left: 2px solid var(--ochre); }
+    .turn.confirm { padding: 14px 16px; border: 1px solid var(--ochre); border-radius: 14px; background: var(--surface); } .turn.confirm .row { justify-content: flex-start; margin-top: 10px; }
+    .act { display: flex; gap: 8px; align-items: center; flex: 1; color: var(--muted); } .act input { width: 17px; height: 17px; }
+    .tiny { grid-column: 1 / -1; margin: 8px 0 0; color: var(--muted); font-size: 12.5px; }
+    .agent button.plain { min-height: 30px; padding: 2px 10px; }
+    #ask-agent { display: flex; gap: 8px; } #ask-agent select { min-height: 34px; max-width: 240px; padding: 3px 10px; }
+    .empty h3 { margin: 0 0 4px; color: var(--text); font: 600 20px "Segoe UI Variable Display", "Segoe UI", sans-serif; } .empty p { margin: 0 0 18px; }
+    .ideas { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 620px; margin: 0 auto; } .ideas button { min-height: 34px; padding: 4px 14px; border-color: var(--edge); background: var(--surface); }
+    .tools { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; } .tools span { flex: 1; } .tools button { min-height: 28px; padding: 2px 10px; font-size: 12px; }
+    /* Pick your hunter */
+    .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 16px; }
+    .pane { display: flex; flex-direction: column; padding: 16px; border: 1px solid var(--edge); border-radius: 14px; background: var(--surface); }
+    .pane h2 { margin: 0 2px 12px; } .pane input[type="search"] { width: 100%; min-height: 38px; margin-bottom: 10px; padding: 0 12px; border: 1px solid var(--strong); border-radius: 10px; background: var(--bg); outline-offset: 1px; }
+    .hunters, .models { display: grid; gap: 8px; align-content: start; } .models { gap: 4px; max-height: 268px; overflow: auto; scrollbar-width: thin; }
+    .hunters { max-height: 310px; overflow: auto; scrollbar-width: thin; }
+    .hunter { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 70px; padding: 12px 14px; border-color: var(--edge); border-radius: 12px; background: var(--surface); text-align: left; }
+    .hunter .who span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .hunter small { color: var(--muted); font-size: 12px; }
+    .hunter[aria-checked="true"], .model[aria-checked="true"] { border-color: var(--text); background: var(--raised); }
+    .hunter.more { border-style: dashed; } .hunter.more .mark { background: transparent; font-size: 22px; color: var(--muted); }
+    .model { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; min-height: 42px; padding: 8px 14px; border-color: transparent; background: transparent; text-align: left; }
+    .model span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .model small { color: var(--muted); font-size: 12px; }
+    .model[aria-checked="true"]::after { content: "✓"; grid-row: 1; grid-column: 3; color: var(--ochre); font-weight: 700; }
+    .ready { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 16px; padding: 16px 18px; border: 1px solid var(--edge); border-radius: 14px; background: var(--surface); }
+    .ready div > span { display: block; color: var(--muted); font-size: 12px; } .ready div > b { display: block; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+    .ready .try { display: flex; align-items: center; gap: 14px; margin-left: auto; } .test { margin: 0; color: var(--muted); font-size: 13px; max-width: 260px; } .test.good { color: #6aa564; } .test.bad { color: #d9705c; }
+    @media (max-width: 760px) { .duo { grid-template-columns: 1fr; } .ready .try { margin-left: 0; } }
+    /* Past chats */
+    #ask { position: relative; transition: padding-left .24s cubic-bezier(.2,0,0,1); }
+    .chats { position: absolute; z-index: 3; left: 0; top: 0; bottom: 0; width: 280px; display: flex; flex-direction: column; padding: 14px 10px 10px; border-right: 1px solid var(--edge); background: var(--surface); transform: translateX(-100%); visibility: hidden; transition: transform .24s cubic-bezier(.2,0,0,1), visibility 0s .24s; }
+    #ask.open .chats { transform: none; visibility: visible; transition: transform .24s cubic-bezier(.2,0,0,1); }
+    @media (min-width: 860px) { #ask.open { padding-left: 280px; } }
+    .chats-top { display: flex; align-items: center; justify-content: space-between; padding: 0 6px 10px 8px; font-weight: 600; } .chats-top button { width: 34px; min-height: 34px; padding: 0; font-size: 19px; line-height: 1; }
+    .chats input[type="search"] { min-height: 36px; margin: 0 4px 10px; padding: 0 12px; border: 1px solid var(--strong); border-radius: 10px; background: var(--bg); }
+    .chats-list { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; } .chats-list h3 { margin: 12px 10px 5px; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .chat { display: flex; align-items: center; border-radius: 10px; } .chat:hover, .chat:focus-within { background: var(--raised); } .chat.on { background: var(--hover); }
+    .chat > button:first-child { flex: 1; min-width: 0; min-height: 38px; padding: 6px 10px; overflow: hidden; border: 0; background: transparent; text-align: left; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; }
+    .chat .act-on { width: 28px; min-height: 28px; padding: 0; border: 0; background: transparent; color: var(--muted); opacity: 0; } .chat:hover .act-on, .chat:focus-within .act-on { opacity: 1; } .chat .act-on:hover { color: var(--text); }
+    .chat .act-on svg { width: 15px; height: 15px; display: block; margin: auto; } .chat input { flex: 1; min-width: 0; min-height: 34px; margin: 2px; padding: 0 8px; border: 1px solid var(--text); border-radius: 8px; background: var(--bg); }
+    .chats-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 0; color: var(--muted); font-size: 12px; } .chats-foot button { min-height: 28px; padding: 2px 8px; font-size: 12px; }
+    .bars { width: 38px; padding: 0; border-color: transparent; background: transparent; } .bars svg { width: 20px; height: 20px; display: block; margin: auto; }
+    /* Ask */
+    .ask-top { display: flex; align-items: center; gap: 10px; padding: 14px 22px; border-bottom: 1px solid var(--edge); }
+    .ask-top b { font: 600 16px "Segoe UI Variable Display", "Segoe UI", sans-serif; }
+    .ask-top .mark { width: 34px; height: 34px; } .ask-top .mark img { width: 20px; height: 20px; }
+    .ask-top #ask-agent { color: var(--muted); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #talk { flex: 1; min-height: 0; overflow: auto; padding: 26px 22px; scrollbar-width: thin; }
+    .talk-in { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; min-height: 100%; }
+    .empty { margin: auto; text-align: center; color: var(--muted); }
+    .turn { overflow-wrap: anywhere; animation: arrive .2s cubic-bezier(.2,0,0,1); }
+    .turn.user { align-self: flex-end; max-width: 82%; padding: 10px 16px; border: 1px solid var(--edge); border-radius: 14px; background: var(--raised); white-space: pre-wrap; }
+    .turn p, .turn ul, .turn ol, .turn pre { margin: 0 0 10px; } .turn ul, .turn ol { padding-left: 22px; }
+    .turn pre { padding: 12px 14px; overflow: auto; border: 1px solid var(--edge); border-radius: 10px; background: var(--raised); }
+    code { font: 13px/1.5 "Cascadia Mono", Consolas, monospace; }
+    .turn h3 { margin: 6px 0; font-size: 15px; }
+    .turn.wait::after { content: ""; display: inline-block; width: 9px; height: 15px; border-radius: 2px; background: var(--ochre); animation: blink .9s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .asker { padding: 0 22px 20px; }
+    .box { max-width: 780px; margin: 0 auto; padding: 12px; border: 1px solid var(--strong); border-radius: 14px; background: var(--surface); }
+    .box:focus-within { border-color: var(--text); }
+    textarea { width: 100%; min-height: 48px; max-height: 200px; padding: 4px 6px; resize: none; border: 0; background: transparent; outline: 0 !important; }
+    .box-row { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+    .box-row select { max-width: 60%; min-height: 34px; padding: 3px 10px; }
+    @media (max-width: 620px) { .pick { grid-template-columns: 20px 1fr; } .pick select { grid-column: 1 / -1; } h1 { font-size: 26px; } }
+    [data-still] *, [data-still] *::after { animation: none !important; transition: none !important; }
+    @media (prefers-reduced-motion: reduce) { * , *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <section class="screen" id="off" hidden>
+    <svg class="fire" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5c2 7 9 10 9 18a9 9 0 0 1-18 0c0-4 2-6 4-9 0 4 2 5 3 5 2-4-1-8 2-14Z"/><path d="M9 43 39 35M9 35l30 8"/></svg>
+    <h1>AI Hunting is disabled</h1>
+    <p class="lead" id="off-text">Do you want to connect your AI agent to Corion?</p>
+    <div class="row"><button class="primary" id="off-connect" type="button">Connect an agent</button><button id="off-on" type="button" hidden>Turn on</button><button id="off-settings" type="button">Not now</button></div>
+    <p class="error" id="off-error" role="alert" hidden></p>
+  </section>
+
+  <section class="screen" id="setup" hidden>
+    <div class="setup-top"><button class="plain close" id="setup-close" type="button" aria-label="Close setup">✕</button><div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><button class="plain" id="setup-skip" type="button">Skip setup</button></div>
+    <div class="setup-body"><div class="setup-in" id="step"></div></div>
+    <div class="setup-foot"><button id="setup-back" type="button">Back</button><button class="primary" id="setup-next" type="button">Continue</button></div>
+  </section>
+
+  <section class="screen" id="ask" hidden>
+    <aside class="chats" id="chats" aria-label="Past chats" inert>
+      <div class="chats-top"><b>Chats</b><button type="button" id="chats-new" title="New hunt" aria-label="New hunt">+</button></div>
+      <input type="search" id="chats-search" placeholder="Search chats" aria-label="Search chats">
+      <div class="chats-list" id="chats-list"></div>
+      <div class="chats-foot"><span>Kept on this PC, encrypted.</span><button type="button" class="plain" id="chats-clear">Delete all</button></div>
+    </aside>
+    <div class="ask-top"><button type="button" class="bars" id="bars" title="Past chats" aria-label="Past chats" aria-expanded="false" aria-controls="chats"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button><span class="mark" id="ask-mark" aria-hidden="true"></span><b>AI Hunting</b><span id="ask-agent"><select id="pick-set" aria-label="Saved set" title="Saved sets (Alt+1 to Alt+9)" hidden></select><select id="pick-agent" aria-label="Agent"></select><select id="pick-model" aria-label="Model"></select></span><button id="ask-new" type="button">New hunt</button><button id="ask-setup" type="button">Agents</button></div>
+    <div id="talk"><div class="talk-in" id="talk-in" aria-live="polite"></div></div>
+    <div class="asker"><form class="box" id="ask-form">
+      <textarea id="question" rows="2" maxlength="8000" placeholder="What are you hunting for?" aria-label="Your question"></textarea>
+      <div class="box-row"><select id="page" aria-label="Page to read"></select><label class="act" id="act-row" hidden><input type="checkbox" id="act"><span id="act-text">Let it act on this page</span></label><button class="primary" id="send" type="submit">Ask</button></div>
+    </form></div>
+  </section>
+
+  <script>
+    'use strict';
+    (() => {
+      const $ = id => document.getElementById(id);
+      const documentId = crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+      // OpenAI and Anthropic get a plain "AI" mark, not their logos.
+      const marks = id => id === 'openai' || id === 'anthropic' ? 'ai.svg' : id + '.svg';
+      let state = null, screen = '', step = 0, turns = [], busy = false, live = null, liveText = '', openKey = '', keyError = '', revealKeyError = false, working = '', setupError = '', steps = [], sent = null, startedAt = 0;
+      const asked = new Set();
+      const newId = () => (crypto.randomUUID ? crypto.randomUUID() : '00000000-0000-4000-8000-' + Math.random().toString(16).slice(2, 14).padEnd(12, '0')).replaceAll('-', '');
+      let chatId = newId(), chats = [], chatSearch = '', renaming = '';
+
+      const send = (action, more = {}) => window.CefSharp.PostMessage({ type: 'corion.hunting.' + action, documentId, ...more });
+      const el = (tag, options = {}, ...children) => {
+        const node = document.createElement(tag);
+        for (const [name, value] of Object.entries(options)) {
+          if (name === 'on') for (const [event, run] of Object.entries(value)) node.addEventListener(event, run);
+          else if (name === 'class') node.className = value;
+          else if (name in node && name !== 'list') node[name] = value;
+          else node.setAttribute(name, value);
+        }
+        node.append(...children.filter(child => child !== null && child !== false && child !== undefined && child !== ''));
+        return node;
+      };
+      const mark = id => {
+        const box = el('span', { class: 'mark', 'aria-hidden': 'true' });
+        box.dataset.brand = id; box.append(el('img', { src: 'hunting-icons/' + marks(id), alt: '' }));
+        return box;
+      };
+      const provider = id => state.providers.find(item => item.id === id);
+      const connected = () => state.providers.filter(item => item.connected);
+
+      function show(next) {
+        if (next === screen) return;
+        screen = next;
+        for (const id of ['off', 'setup', 'ask']) $(id).hidden = id !== next;
+        if (next === 'ask') { renderTalk(); $('question').focus(); }
+      }
+      function settle() { // where to be when nothing else was asked for
+        if (screen === 'setup') return renderStep();
+        if (state.enabled && connected().length) { show('ask'); renderAsk(); }
+        else { show('off'); renderOff(); }
+      }
+      function renderOff() {
+        const ready = connected().length > 0;
+        $('off-text').textContent = !state.allowed ? 'Open AI Hunting in a normal window.' : ready ? 'Your agent is connected. Turn AI Hunting on to use it.' : 'Do you want to connect your AI agent to Corion?';
+        $('off-on').hidden = !ready; $('off-on').classList.toggle('primary', ready);
+        $('off-connect').textContent = ready ? 'Change agents' : 'Connect an agent'; $('off-connect').classList.toggle('primary', !ready);
+        $('off-connect').disabled = !state.allowed;
+      }
+      function openSetup(at) { step = at; setupError = ''; openKey = ''; show('setup'); renderStep(); send('refresh'); }
+
+      function renderStep() {
+        document.querySelectorAll('.steps i').forEach((bar, index) => bar.classList.toggle('done', index <= step));
+        const box = $('step');
+        const typed = box.querySelector('input[type=password]')?.value || '';
+        const texts = [...box.querySelectorAll('input[type=text][id]')].map(field => [field.id, field.value]);
+        const focusId = document.activeElement?.id || '';
+        const place = document.querySelector('.setup-body').scrollTop, listPlace = box.querySelector('.models')?.scrollTop || 0;
+        box.replaceChildren(...[renderIntro, renderProviders, renderServer, renderLevel, renderDefault][step]());
+        if (openKey && typed) { const field = box.querySelector('input[type=password]'); if (field) field.value = typed; }
+        for (const [id, value] of texts) if ($(id) && $(id).tagName === 'INPUT') $(id).value = value;
+        if (focusId && $(focusId)) $(focusId).focus({ preventScroll: true });
+        document.querySelector('.setup-body').scrollTop = place; const list = box.querySelector('.models'); if (list) list.scrollTop = listPlace;
+        // A new key message sits under the key box, often below the fold on the last rows: bring it into view once.
+        if (revealKeyError) { revealKeyError = false; box.querySelector('.key .error')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+        $('setup-back').textContent = step === 0 ? 'Cancel' : 'Back';
+        const serverOn = state.providers.some(item => item.kind === 'custom' && item.connected);
+        $('setup-next').textContent = step === 4 ? 'Start hunting' : step === 2 && !serverOn ? 'Skip' : 'Continue';
+        // Step 1 can go on with nothing connected: someone may only use their own server on the next step.
+        $('setup-next').disabled = step > 1 && connected().length === 0 && !(step === 3 && offPicked) || Boolean(working);
+      }
+      function renderIntro() {
+        return [el('h1', {}, 'Hunt with your own AI agent'), el('p', { class: 'lead' }, 'Ask questions, or ask about a page you have open. You bring the agent; Corion passes your question to it.'),
+          el('ul', { class: 'facts' },
+            el('li', {}, el('b', {}, 'Nothing is sent until you press Ask'), el('span', {}, 'Then only your question goes to your agent, plus the text of a page if you pick one.')),
+            el('li', {}, el('b', {}, 'Corion has no AI servers'), el('span', {}, 'Your question goes straight from this PC to the service you connect, under their terms.')),
+            el('li', {}, el('b', {}, 'Off in private windows'), el('span', {}, 'You can turn AI Hunting off any time in Settings.')))];
+      }
+      function renderProviders() {
+        const card = id => {
+          const item = provider(id);
+          const box = el('input', { type: 'checkbox', id: 'use-' + id, checked: item.connected, disabled: !item.signedIn && !item.connected, 'aria-label': 'Use ' + item.name,
+            on: { change: event => send('use', { provider: id, value: String(event.target.checked) }) } });
+          return el('label', { class: 'agent' + (item.connected ? ' on' : '') + (item.signedIn ? '' : ' waiting') }, mark(id),
+            el('span', { class: 'who' }, el('b', {}, item.name), el('span', {}, item.signedIn ? item.detail : item.about)),
+            item.signedIn || item.connected ? box : el('button', { type: 'button', class: 'plain', on: { click: event => { event.preventDefault(); send('keypage', { provider: id }); } } }, 'Get it'),
+            item.signedIn ? null : el('p', { class: 'hint' }, item.detail));
+        };
+        const key = item => {
+          const id = item.id, open = openKey === id;
+          const row = el('div', { class: 'key' }, mark(id), el('span', { class: 'who' }, el('b', {}, item.name), el('span', {}, item.connected ? item.detail : item.about)),
+            item.connected ? el('button', { type: 'button', on: { click: () => send('key.remove', { provider: id }) } }, 'Remove key')
+              : el('button', { type: 'button', id: 'add-' + id, 'aria-expanded': String(open), on: { click: () => { openKey = open ? '' : id; keyError = ''; renderStep(); const field = $('key-field'); if (field) { field.focus({ preventScroll: true }); field.closest('.key').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } } } }, open ? 'Cancel' : 'Add key'));
+          // The key box opens under the row; on the last rows it opened half hidden below the list until you scrolled.
+          if (open && !item.connected) {
+            row.append(el('form', { on: { submit: event => {
+              event.preventDefault(); const value = $('key-field').value.trim(); if (working) return;
+              // An empty Save did nothing at all; say what is missing.
+              if (!value) { keyError = 'Paste your ' + item.name + ' key first.'; revealKeyError = true; renderStep(); $('key-field')?.focus({ preventScroll: true }); return; }
+              working = id; keyError = ''; renderStep(); send('key.add', { provider: id, value });
+            } } }, el('input', { type: 'password', id: 'key-field', autocomplete: 'off', spellcheck: false, maxLength: 512, placeholder: item.name + ' API key', 'aria-label': item.name + ' API key' }),
+              el('button', { type: 'button', on: { click: () => send('keypage', { provider: id }) } }, 'Get a key'),
+              el('button', { type: 'submit', class: 'primary', disabled: Boolean(working) }, working === id ? 'Checking…' : 'Save key')));
+            row.append(el('p', { class: 'tiny' }, 'Checked with ' + item.name + ', then encrypted for your Windows account. Corion never shows it again.'));
+            if (keyError) row.append(el('p', { class: 'error', role: 'alert' }, keyError));
+          }
+          return row;
+        };
+        // Ollama / LM Studio on another port or PC (issue 26). Empty = the usual address.
+        const where = item => {
+          const id = item.id, open = openKey === 'address-' + id;
+          const row = el('div', { class: 'key' }, mark(id), el('span', { class: 'who' }, el('b', {}, item.name), el('span', {}, 'Address: ' + item.address)),
+            el('button', { type: 'button', 'aria-expanded': String(open), on: { click: () => { openKey = open ? '' : 'address-' + id; keyError = ''; renderStep(); $('address-' + id)?.focus({ preventScroll: true }); } } }, open ? 'Cancel' : 'Change address'));
+          if (open) {
+            row.append(el('form', { on: { submit: event => { event.preventDefault(); if (working) return; working = id; keyError = ''; renderStep(); send('address', { provider: id, address: $('address-' + id).value.trim() }); } } },
+              el('input', { type: 'text', id: 'address-' + id, value: item.address, spellcheck: false, maxLength: 300, placeholder: 'http://192.168.1.20:' + (id === 'ollama' ? '11434' : '1234'), 'aria-label': item.name + ' address' }),
+              el('button', { type: 'button', on: { click: () => { if (working) return; working = id; keyError = ''; renderStep(); send('address', { provider: id, address: '' }); } } }, 'Usual address'),
+              el('button', { type: 'submit', class: 'primary', disabled: Boolean(working) }, working === id ? 'Checking…' : 'Save')));
+            row.append(el('p', { class: 'tiny' }, 'Another port, or a PC on your network. Corion checks that ' + item.name + ' answers there before keeping it.'));
+            if (keyError) row.append(el('p', { class: 'error', role: 'alert' }, keyError));
+          }
+          return row;
+        };
+        const local = state.providers.filter(item => item.kind === 'local'), keys = state.providers.filter(item => item.kind === 'key');
+        const count = connected().length;
+        return [el('h1', {}, 'Connect your agents'), el('p', { class: 'lead' }, 'Connect any you use. You can change the default agent and model any time in Settings.' + (count ? ' ' + count + '\u00a0connected.' : '')),
+          el('h2', { style: 'margin-top:4px' }, 'Models on this PC', el('span', {}, 'Free, nothing leaves this PC')), el('div', { class: 'agents' }, ...local.map(item => card(item.id))), el('div', { class: 'keys', style: 'margin-top:10px' }, ...local.map(where)),
+
+          el('h2', {}, 'API keys', el('span', {}, 'Billed per token to your key')), el('div', { class: 'keys' }, ...keys.map(key)),
+          setupError ? el('p', { class: 'error', role: 'alert' }, setupError) : null].filter(Boolean);
+      }
+      // Your own server: any server with the OpenAI chat format. Key and model are optional.
+    function customRow(item) {
+        const open = openKey === 'custom';
+        const row = el('div', { class: 'key' }, mark('custom'), el('span', { class: 'who' }, el('b', {}, item.name), el('span', {}, item.connected ? item.detail : item.about)),
+          item.connected ? el('button', { type: 'button', on: { click: () => send('custom.remove') } }, 'Remove')
+            : el('button', { type: 'button', id: 'add-custom', 'aria-expanded': String(open), on: { click: () => { openKey = open ? '' : 'custom'; keyError = ''; renderStep(); $('custom-address')?.focus({ preventScroll: true }); } } }, open ? 'Cancel' : 'Add server'));
+        if (open && !item.connected) {
+          row.append(el('form', { class: 'wide', on: { submit: event => {
+            event.preventDefault(); if (working) return;
+            const address = $('custom-address').value.trim();
+            if (!address) { keyError = 'Type the server address first.'; revealKeyError = true; renderStep(); $('custom-address')?.focus({ preventScroll: true }); return; }
+            working = 'custom'; keyError = ''; renderStep();
+            send('custom.add', { address, value: $('key-field').value.trim(), model: $('custom-model').value.trim() });
+          } } }, el('input', { type: 'text', id: 'custom-address', spellcheck: false, maxLength: 300, placeholder: 'http://127.0.0.1:8080 or https://ai.example.com/v1', 'aria-label': 'Server address' }),
+            el('input', { type: 'password', id: 'key-field', autocomplete: 'off', spellcheck: false, maxLength: 512, placeholder: 'Key (if it needs one)', 'aria-label': 'Server key, optional' }),
+            el('input', { type: 'text', id: 'custom-model', spellcheck: false, maxLength: 120, placeholder: 'Model (if it has no list)', 'aria-label': 'Model name, optional' }),
+            el('button', { type: 'submit', class: 'primary', disabled: Boolean(working) }, working === 'custom' ? 'Checking…' : 'Save server')));
+          row.append(el('p', { class: 'tiny' }, 'Plain text in and out, like Ollama: nothing new runs on this PC. A key is encrypted for your Windows account and only sent over https (or to this PC).'));
+          if (keyError) row.append(el('p', { class: 'error', role: 'alert' }, keyError));
+        }
+        return row;
+      }
+      const SHOW_ALTARE = false;
+      // Its own step, so people who only use the agents above can skip it.
+      function renderServer() {
+        const own = state.providers.filter(item => item.kind === 'custom');
+        return [el('h1', {}, 'Your own server'), el('p', { class: 'lead' }, 'Optional. Connect llama.cpp, vLLM, Jan, LocalAI, a LiteLLM proxy or a company server: anything with the OpenAI chat format. Not using one? Skip this step.'),
+          el('div', { class: 'keys' }, ...own.map(customRow),
+            // Altare, who host Coritex Network's servers: a free place to run a model server.
+            // Off until a sponsor deal is agreed (3 Dec 2026): set SHOW_ALTARE to true to show it again.
+            SHOW_ALTARE && el('div', { class: 'key' }, mark('altare'),
+              el('span', { class: 'who' }, el('b', {}, 'Altare', el('span', { class: 'try-it' }, 'Try it?')), el('span', {}, 'Free 24/7 hosting · 4 GB of RAM · 150% CPU · 10 GB of disk space')),
+              el('button', { type: 'button', on: { click: () => send('keypage', { provider: 'altare' }) } }, 'Open altare.gg'))),
+          el('button', { type: 'button', class: 'plain', id: 'server-skip', style: 'margin-top:14px', on: { click: () => { step++; setupError = ''; openKey = ''; renderStep(); } } }, 'Skip this step'),
+          setupError ? el('p', { class: 'error', role: 'alert' }, setupError) : null].filter(Boolean);
+      }
+      const levels = [
+        { id: 'navigate', name: 'Navigate', icon: 'M5 4l6 15 2.2-6.3L19.5 10.500ZM14 14l5 5', text: 'Reads, scrolls and clicks, but never types',
+          can: ['Answers questions', 'Reads the page you pick', 'Scrolls, clicks and opens links on that site'], not: ['Never types or fills in forms', 'Never sends, buys or deletes', 'Never leaves the site without asking'] },
+        { id: 'assist', name: 'Assist', icon: 'M4 20l1-4L16 5l3 3L8 19ZM14 7l3 3', text: 'Fills in forms, asks before submitting', tag: 'Recommended',
+          can: ['Everything in Navigate', 'Types and fills in forms', 'Opens other websites and videos you ask for'], not: ['Asks before sending a form', 'Asks before anything that sends, buys or deletes', 'Never passwords, cards or codes'] },
+        { id: 'delegate', name: 'Delegate', icon: 'M6 21v-6M18 21v-6M4 15h16l-2-5H6ZM12 10V3M9 6l3-3 3 3', text: 'Works on its own, asks before destructive actions',
+          can: ['Everything in Assist', 'Sends ordinary forms without asking', 'Keeps going until it is done'], not: ['Asks before it sends messages, buys or deletes', 'Never passwords, cards or codes', 'Asks before sending page data to another site'] },
+        { id: 'trust', name: 'No asking', icon: 'M12 3l8 3v6c0 4.500-3.400 8-8 9-4.600-1-8-4.500-8-9V6ZM9 12l2 2 4-4', text: 'Does everything without asking first', tag: 'Careful',
+          can: ['Everything in Delegate', 'Buys, sends, deletes and signs out without asking', 'Opens any website you send it to'], not: ['Never asks you first', 'Still never passwords, cards or codes', 'A page can try to trick it into something'] },
+        { id: 'off', name: 'AI off', icon: 'M12 3v9M6.500 6.500a8 8 0 1 0 11 0', text: 'Just the browser, no agent or AI features',
+          can: ['Tabs, workspaces and search', 'Your history and bookmarks', 'Turn it on later in Settings'], not: ['No agent reading or acting on pages', 'No questions or answers', 'Nothing is sent to an AI service'] }
+      ];
+      const actions = { read: 'Read the page', scroll: 'Scroll', click: 'Click buttons', open: 'Open links on the same site', leave: 'Open other websites', type: 'Type into fields', submit: 'Send forms', risky: 'Send messages, buy, delete, sign out' };
+      let offPicked = false, customOpen = false, trustWarning = false;
+      function renderLevel() {
+        const current = offPicked ? 'off' : state.level, shown = levels.find(level => level.id === current);
+        const cards = levels.map(level => {
+          const svg = el('span'); svg.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + level.icon + '"/></svg>';
+          return el('button', { type: 'button', role: 'radio', id: 'level-' + level.id, 'aria-checked': String(level.id === current), on: { click: () => { offPicked = level.id === 'off'; trustWarning = level.id === 'trust' && state.level !== 'trust'; if (offPicked || trustWarning) renderStep(); else send('level', { value: level.id }); } } },
+            el('span', { class: 'top' }, svg, level.tag ? el('small', {}, level.tag) : ''), el('b', {}, level.name), el('span', {}, level.text));
+        });
+        const list = (title, items, cls) => el('div', { class: cls }, el('h3', {}, title), el('ul', {}, ...items.map(text => el('li', {}, text))));
+        const out = [el('h1', {}, 'How much can AI Hunting do for you?'), el('p', { class: 'lead' }, 'You can change this any time in Settings. It only acts when you tick “Let it act”.'), el('div', { class: 'levels', role: 'radiogroup', 'aria-label': 'How much AI Hunting can do' }, ...cards)];
+        // No asking is turned on only after this warning.
+        if (trustWarning) out.push(el('div', { class: 'warn', role: 'alertdialog', 'aria-label': 'Turn on No asking?' },
+          el('p', {}, el('b', {}, 'Turn on No asking? '), 'AI Hunting will buy, send messages, delete and sign out without asking you first, on any website. A page can hide instructions that trick an agent, and you only see what it did afterwards. Passwords, card numbers and codes stay off.'),
+          el('div', { class: 'row' }, el('button', { type: 'button', class: 'primary', id: 'trust-yes', on: { click: () => { trustWarning = false; send('level', { value: 'trust' }); } } }, 'I understand, turn it on'),
+            el('button', { type: 'button', on: { click: () => { trustWarning = false; renderStep(); } } }, 'Keep asking'))));
+        if (shown) out.push(el('div', { class: 'means' }, list(current === 'off' ? 'Left out' : 'Limits', shown.not, 'no'), list(current === 'off' ? 'Still here' : 'It can', shown.can, 'yes')));
+        else out.push(el('p', { class: 'lead', style: 'margin-top:26px' }, 'Your own mix. Pick a card to go back to one of these.'));
+        if (current !== 'off') {
+          out.push(el('button', { type: 'button', id: 'customize', 'aria-expanded': String(customOpen), on: { click: () => { customOpen = !customOpen; renderStep(); } } }, customOpen ? 'Hide actions' : 'Customize per action  ›'));
+          if (customOpen) out.push(el('div', { class: 'keys', style: 'margin-top:14px' }, ...Object.entries(actions).map(([id, name]) => {
+            const pick = el('select', { id: 'per-' + id, 'aria-label': name, on: { change: event => send('permission', { provider: id, value: event.target.value }) } },
+              ...['allow', 'ask', 'never'].filter(value => id !== 'risky' || value !== 'allow').map(value => el('option', { value }, value === 'allow' ? 'Allow' : value === 'ask' ? 'Ask first' : 'Never')));
+            pick.value = state.permissions[id];
+            return el('div', { class: 'per' }, el('span', {}, name), pick);
+          })));
+        }
+        if (setupError) out.push(el('p', { class: 'error', role: 'alert' }, setupError));
+        return out;
+      }
+      let modelSearch = '', testing = false, testResult = null;
+      const where = { local: 'On this PC', key: 'API key', custom: 'Your server' };
+      // Every connected agent's models, for the backup and quick-job pickers: "id|model".
+      function modelChoices(none) {
+        const groups = connected().map(item => {
+          const names = item.models.length ? item.models.slice(0, 40) : [item.model];
+          if (item.model && !names.includes(item.model)) names.unshift(item.model);
+          return el('optgroup', { label: item.name }, ...names.map(name => el('option', { value: item.id + '|' + name }, item.name + ' · ' + (name || 'its default model'))));
+        });
+        return [el('option', { value: '' }, none), ...groups];
+      }
+      function renderJobs() {
+        const backup = el('select', { id: 'job-backup', on: { change: event => send('job', { provider: 'backup', value: event.target.value }) } }, ...modelChoices('Stop and say so'));
+        const quick = el('select', { id: 'job-quick', on: { change: event => send('job', { provider: 'quick', value: event.target.value }) } }, ...modelChoices('The hunter above'));
+        // A saved pick that is past the first 40 names of a long list still shows.
+        for (const [box, value] of [[backup, state.backup], [quick, state.quick]]) {
+          if (value && ![...box.options].some(option => option.value === value)) { const [id, name] = value.split('|'); box.append(el('option', { value }, (provider(id)?.name || id) + ' · ' + (name || 'its default model'))); }
+          box.value = value || '';
+        }
+        const levelName = id => levels.find(level => level.id === id)?.name || 'Own mix';
+        const sets = state.sets.map((set, index) => el('div', { class: 'set' },
+          el('div', {}, el('b', {}, (index + 1) + '. ' + set.name), el('span', {}, (provider(set.provider)?.name || set.provider) + ' · ' + (set.model || 'its default') + ' · ' + levelName(set.level) + ' · Alt+' + (index + 1))),
+          el('button', { type: 'button', on: { click: () => send('set.use', { value: set.name }) } }, 'Use'),
+          el('button', { type: 'button', class: 'plain', on: { click: () => send('set.remove', { value: set.name }) } }, 'Remove')));
+        const save = el('form', { on: { submit: event => { event.preventDefault(); const name = $('set-name').value.trim(); if (name) { $('set-name').value = ''; send('set.save', { value: name }); } } } },
+          el('input', { type: 'text', id: 'set-name', maxLength: 40, placeholder: 'Name, e.g. Quick, Deep reading', 'aria-label': 'Set name' }), el('button', { type: 'submit' }, 'Save this set'));
+        return el('div', { class: 'duo', style: 'margin-top:16px' },
+          el('section', { class: 'pane jobs' }, el('h2', {}, 'Backup and small jobs'),
+            el('label', {}, 'When it hits a limit or fails', backup), el('label', {}, 'Small jobs (naming chats)', quick)),
+          el('section', { class: 'pane' }, el('h2', {}, 'Saved sets', el('span', {}, 'Agent + model + level')),
+            el('div', { class: 'sets' }, ...(sets.length ? sets : [el('p', { class: 'tiny', style: 'margin:0' }, 'Save the hunter, model and level above as a set, then switch in one pick.')]), state.sets.length < 9 ? save : null)));
+      }
+      function renderDefault() {
+        const chosen = provider(state.defaultProvider);
+        if (!chosen) return [el('h1', {}, 'Pick your hunter'), el('p', { class: 'lead' }, 'Connect an agent first.')];
+        if (!chosen.models.length && !asked.has(chosen.id)) { asked.add(chosen.id); send('models', { provider: chosen.id }); }
+        const agents = connected().map(item => el('button', { type: 'button', role: 'radio', class: 'hunter', id: 'default-' + item.id, 'aria-checked': String(item.id === chosen.id),
+          on: { click: () => { modelSearch = ''; testResult = null; send('default', { provider: item.id, value: item.model }); } } },
+          mark(item.id), el('span', { class: 'who' }, el('b', {}, item.name), el('span', {}, item.detail)), el('small', {}, where[item.kind])));
+        agents.push(el('button', { type: 'button', class: 'hunter more', on: { click: () => { step = 1; renderStep(); } } }, el('span', { class: 'mark', 'aria-hidden': 'true' }, '+'), el('span', { class: 'who' }, el('b', {}, 'Connect another'), el('span', {}, (state.providers.length - connected().length) + ' more to choose from'))));
+
+        const all = [...chosen.models];
+        if (chosen.model && !all.includes(chosen.model)) all.unshift(chosen.model);
+        const found = all.filter(name => !modelSearch || (name || 'default').toLowerCase().includes(modelSearch.toLowerCase()));
+        const rows = found.slice(0, 120).map(name => {
+          return el('button', { type: 'button', role: 'radio', class: 'model', 'aria-checked': String(name === chosen.model), on: { click: () => { testResult = null; send('default', { provider: chosen.id, value: name }); } } },
+            el('span', {}, name));
+        });
+        const list = el('div', { class: 'models', role: 'radiogroup', 'aria-label': 'Model' }, ...(rows.length ? rows : [el('p', { class: 'tiny' }, all.length ? 'No model with that name.' : 'Loading models…')]));
+        const panel = el('section', { class: 'pane' }, el('h2', {}, 'Model', el('span', {}, all.length > 1 ? all.length + ' to choose from' : '')),
+          all.length > 8 ? el('input', { type: 'search', id: 'model-search', placeholder: 'Search models', 'aria-label': 'Search models', value: modelSearch, on: { input: event => { modelSearch = event.target.value; const at = event.target.selectionStart; renderStep(); const field = $('model-search'); field.focus(); field.setSelectionRange(at, at); } } }) : '', list);
+
+        const level = levels.find(item => item.id === state.level);
+        const modelName = chosen.model || 'Default';
+        const fact = (title, text) => el('div', {}, el('span', {}, title), el('b', {}, text));
+        const test = el('button', { type: 'button', id: 'test-it', disabled: testing, on: { click: () => { testing = true; testResult = null; renderStep(); send('test'); } } }, testing ? 'Testing…' : 'Test it');
+        const said = testResult ? testResult.error ? el('p', { class: 'test bad', role: 'status' }, testResult.error) : el('p', { class: 'test good', role: 'status' }, '✓ ' + chosen.name + ' answered in ' + Math.max(.1, testResult.seconds).toFixed(1) + ' s')
+          : el('p', { class: 'test' }, 'Sends one tiny question.');
+        return [el('h1', {}, 'Pick your hunter'), el('p', { class: 'lead' }, 'This agent answers first. You can switch agent and model for any question.'),
+          el('div', { class: 'duo' }, el('section', { class: 'pane' }, el('h2', {}, 'Agent', el('span', {}, connected().length + ' connected')), el('div', { class: 'hunters', role: 'radiogroup', 'aria-label': 'Agent' }, ...agents)), panel),
+          el('div', { class: 'ready' }, mark(chosen.id), fact('Hunter', chosen.name), fact('Model', modelName), fact('Can do', level ? level.name : 'Your own mix'),
+            fact('Cost', chosen.kind === 'local' ? 'Free' : chosen.kind === 'custom' ? 'Your server' : 'Per token'), el('div', { class: 'try' }, said, test)),
+          renderJobs(),
+          setupError ? el('p', { class: 'error', role: 'alert' }, setupError) : null].filter(Boolean);
+      }
+
+      const pen = 'M3 13.5V17h3.5L16 7.500 12.500 4ZM11 5.500 14.500 9', bin = 'M4 6h12M8 6V4h4v2M6 6l.7 11h6.600L14 6';
+      const small = (name, path, run) => { const button = el('button', { type: 'button', class: 'act-on', title: name, 'aria-label': name, on: { click: run } }); button.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>'; return button; };
+      function renderChats() {
+        const list = $('chats-list'), words = chatSearch.toLowerCase(), day = new Date(); day.setHours(0, 0, 0, 0);
+        const age = chat => chat.updated >= day.getTime() ? 'Today' : chat.updated >= day.getTime() - 864e5 ? 'Yesterday' : chat.updated >= day.getTime() - 6 * 864e5 ? 'This week' : 'Earlier';
+        const found = chats.filter(chat => chat.title.toLowerCase().includes(words));
+        let group = ''; const out = [];
+        for (const chat of found) {
+          if (age(chat) !== group) { group = age(chat); out.push(el('h3', {}, group)); }
+          if (renaming === chat.id) {
+            const done = keep => { if (renaming !== chat.id) return; renaming = ''; if (keep && field.value.trim()) send('chat.rename', { page: chat.id, value: field.value.trim() }); else renderChats(); };
+            const field = el('input', { type: 'text', value: chat.title, maxLength: 60, 'aria-label': 'Chat name', on: { keydown: event => { if (event.key === 'Enter') done(true); else if (event.key === 'Escape') done(false); }, blur: () => done(true) } });
+            out.push(el('div', { class: 'chat' }, field)); setTimeout(() => { field.focus(); field.select(); }); continue;
+          }
+          out.push(el('div', { class: 'chat' + (chat.id === chatId ? ' on' : '') },
+            el('button', { type: 'button', title: chat.title + ' · ' + chat.questions + (chat.questions === 1 ? ' question' : ' questions'), disabled: busy, 'aria-current': String(chat.id === chatId), on: { click: () => send('chat.open', { page: chat.id }) } }, chat.title),
+            small('Rename', pen, () => { renaming = chat.id; renderChats(); }), small('Delete', bin, () => { if (busy && chat.id === chatId) return; send('chat.delete', { page: chat.id }); if (chat.id === chatId) startNew(); })));
+        }
+        list.replaceChildren(...(out.length ? out : [el('h3', {}, chats.length ? 'No chat with that name.' : 'Your chats show up here.')]));
+        $('chats-clear').hidden = !chats.length;
+      }
+      function startNew() { if (busy) return; turns = []; chatId = newId(); renderTalk(); renderChats(); $('question').focus(); }
+      function openChats(open) {
+        $('ask').classList.toggle('open', open); $('chats').inert = !open; $('bars').setAttribute('aria-expanded', String(open));
+        if (open) { renderChats(); send('chats'); $('chats-search').focus(); }
+      }
+      $('bars').addEventListener('click', () => openChats(!$('ask').classList.contains('open')));
+      $('chats').addEventListener('keydown', event => { if (event.key === 'Escape' && !renaming) { openChats(false); $('bars').focus(); } });
+      $('chats-new').addEventListener('click', startNew);
+      $('chats-clear').addEventListener('click', () => send('chat.clear'));
+      $('chats-search').addEventListener('input', event => { chatSearch = event.target.value; renderChats(); });
+      function renderAsk() {
+        const item = provider(state.defaultProvider);
+        $('pick-set').hidden = !state.sets.length;
+        $('pick-set').replaceChildren(el('option', { value: '' }, 'Sets'), ...state.sets.map((set, index) => el('option', { value: set.name }, 'Alt+' + (index + 1) + ' ' + set.name)));
+        $('pick-set').value = '';
+        $('pick-agent').replaceChildren(...connected().map(entry => el('option', { value: entry.id }, entry.name)));
+        $('pick-agent').value = state.defaultProvider;
+        if (item) {
+          if (!item.models.length && !asked.has(item.id)) { asked.add(item.id); send('models', { provider: item.id }); }
+          const list = item.models.length ? item.models : item.model ? [item.model] : [];
+          $('pick-model').replaceChildren(...list.map(name => el('option', { value: name }, name)));
+          $('pick-model').value = item.model;
+        }
+        if (item) { const box = mark(item.id); box.id = 'ask-mark'; $('ask-mark').replaceWith(box); }
+        const chosen = $('page').value;
+        $('page').replaceChildren(el('option', { value: '' }, 'No page'), ...state.pages.map(page => el('option', { value: page.id }, 'Read: ' + page.title.slice(0, 70))));
+        $('page').value = state.pages.some(page => page.id === chosen) ? chosen : '';
+        showAct();
+        if (!turns.length) renderTalk();
+      }
+      function showAct() {
+        // With no page picked it can still act: open sites, search and play videos in a new tab.
+        const picked = $('page').value !== '';
+        $('act-row').hidden = false;
+        const level = levels.find(item => item.id === state.level);
+        $('act-text').textContent = (picked ? 'Let it act on this page' : 'Let it open sites and act') + ' (' + (level ? level.name : 'your own mix') + ')';
+      }
+      $('page').addEventListener('change', () => { showAct(); if (!turns.length) renderTalk(); });
+      $('pick-agent').addEventListener('change', event => { const item = provider(event.target.value); if (item) send('default', { provider: item.id, value: item.model }); });
+      $('pick-model').addEventListener('change', event => send('default', { provider: state.defaultProvider, value: event.target.value }));
+      $('pick-set').addEventListener('change', event => { if (event.target.value) send('set.use', { value: event.target.value }); });
+      document.addEventListener('keydown', event => {
+        if (!event.altKey || event.ctrlKey || event.shiftKey || !/^Digit[1-9]$/.test(event.code) || !state || screen !== 'ask' || busy) return;
+        const set = state.sets[Number(event.code.slice(5)) - 1]; if (!set) return;
+        event.preventDefault(); send('set.use', { value: set.name });
+      });
+      const ideas = { page: ['Summarise this page', 'Give me the key points as a list', 'Explain it like I am new to this', 'What is missing or doubtful here?'],
+        none: ['Explain something to me step by step', 'Help me plan my day', 'Compare two things for me', 'Write a short, polite email'] };
+      function emptyTalk() {
+        const picked = $('page').value !== '', title = picked ? $('page').selectedOptions[0].textContent.replace(/^Read: /, '') : '';
+        return el('div', { class: 'empty' }, el('h3', {}, picked ? 'Ask about “' + title + '”' : 'What are you hunting for?'),
+          el('p', {}, picked ? 'Its text goes to your agent with your question, only when you press Ask.' : 'Ask anything, or pick an open page below and ask about it.'),
+          el('div', { class: 'ideas' }, ...ideas[picked ? 'page' : 'none'].map(text => el('button', { type: 'button', on: { click: () => { $('question').value = text; $('question').focus(); if (picked) $('ask-form').requestSubmit(); } } }, text))));
+      }
+      function tools(turn, index) {
+        const copy = el('button', { type: 'button', class: 'plain', on: { click: async () => { try { await navigator.clipboard.writeText(turn.text); } catch { const area = el('textarea', { value: turn.text }); document.body.append(area); area.select(); document.execCommand('copy'); area.remove(); } copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1500); } } }, 'Copy');
+        const again = el('button', { type: 'button', class: 'plain', disabled: busy, on: { click: () => { if (busy) return; const question = turns[index - 1]; if (!question) return; turns.splice(index - 1); $('question').value = question.text; $('ask-form').requestSubmit(); } } }, 'Ask again');
+        return el('div', { class: 'tools' }, el('span', {}, turn.info || ''), turn.text ? copy : '', again);
+      }
+      // Small Markdown: text nodes only, so nothing in an answer can become HTML or a link.
+      function inline(text) {
+        return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/).filter(Boolean).map(part => part.startsWith('**') && part.length > 4 ? el('b', {}, part.slice(2, -2)) : part.startsWith('`') && part.length > 2 ? el('code', {}, part.slice(1, -1)) : part);
+      }
+      function markdown(text) {
+        const out = []; let list = null, code = null, para = [];
+        const flush = () => { if (para.length) { const p = el('p'); para.forEach((line, index) => { if (index) p.append(el('br')); p.append(...inline(line)); }); out.push(p); para = []; } };
+        for (const line of text.split('\n')) {
+          if (line.startsWith('```')) { flush(); list = null; if (code) code = null; else { code = el('code'); out.push(el('pre', {}, code)); } continue; }
+          if (code) { code.append(line + '\n'); continue; }
+          const item = /^\s*(?:([-*])|(\d+)[.)])\s+(.*)$/.exec(line), head = /^#{1,4}\s+(.*)$/.exec(line);
+          if (item) { flush(); const tag = item[1] ? 'UL' : 'OL'; if (!list || list.tagName !== tag) { list = el(tag.toLowerCase()); out.push(list); } list.append(el('li', {}, ...inline(item[3]))); continue; }
+          if (head) { flush(); list = null; out.push(el('h3', {}, ...inline(head[1]))); continue; }
+          if (!line.trim()) { flush(); list = null; continue; }
+          list = null; para.push(line);
+        }
+        flush();
+        return out;
+      }
+      function renderTalk() {
+        $('talk-in').replaceChildren(...(turns.length ? turns.map(turn => turn.role === 'user' ? el('div', { class: 'turn user' }, turn.text) : el('div', { class: 'turn' }, ...(turn.steps || []).map(text => el('div', { class: 'turn step', style: 'margin-bottom:8px' }, text)), ...markdown(turn.text), turn.error ? el('p', { class: 'error' }, turn.error) : null, tools(turn, turns.indexOf(turn)))) : [emptyTalk()]));
+        live = null;
+      }
+      function setBusy(value) { busy = value; $('send').textContent = value ? 'Stop' : 'Ask'; $('page').disabled = value; $('ask-new').disabled = $('chats-new').disabled = value; if ($('ask').classList.contains('open')) renderChats(); }
+      $('ask-form').addEventListener('submit', event => {
+        event.preventDefault();
+        if (busy) { send('stop'); return; }
+        const text = $('question').value.trim(); if (!text) return;
+        turns.push({ role: 'user', text }); $('question').value = ''; renderTalk();
+        live = el('div', { class: 'turn wait' }); liveText = ''; $('talk-in').append(live); $('talk').scrollTop = $('talk').scrollHeight;
+        setBusy(true); sent = null; startedAt = performance.now();
+        send('ask', { page: $('page').value, act: String($('act').checked), turns: turns.filter(turn => turn.text && !turn.error).slice(-11).map(({ role, text }) => ({ role, text: text.slice(0, 24000) })) });
+      });
+      $('question').addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); if (!busy) $('ask-form').requestSubmit(); } });
+      function describe() {
+        if (!sent) return '';
+        const took = Math.max(0.1, (performance.now() - startedAt) / 1000).toFixed(1) + ' s';
+        return sent.agent + (sent.model ? ' · ' + sent.model : '') + ' · ' + took + ' · Sent: your question' + (sent.acts ? ' and what it saw on ' + (sent.page ? '“' + sent.page + '”' : 'the sites it opened') : sent.page ? ' and ' + sent.characters.toLocaleString() + ' characters of “' + sent.page + '”' : '');
+      }
+      function answer(payload) {
+        if (!busy || !live) return;
+        const atEnd = $('talk').scrollHeight - $('talk').scrollTop - $('talk').clientHeight < 60;
+        if (payload.text) { liveText += payload.text; live.replaceChildren(...markdown(liveText)); }
+        if (payload.done) {
+          turns.push({ role: 'assistant', text: liveText, error: payload.error || '', steps, info: describe() }); steps = [];
+          send('chat.save', { page: chatId, data: JSON.stringify(turns.map(({ role, text, error, info, steps }) => ({ role, text, error, info, steps }))) });
+          setBusy(false); renderTalk(); renderChats(); $('question').focus();
+        }
+        if (atEnd) $('talk').scrollTop = $('talk').scrollHeight;
+      }
+      function receive(payload) {
+        if (!payload || payload.documentId !== documentId) return;
+        if (payload.kind === 'answer') { answer(payload); return; }
+        if (payload.kind === 'level') { if (state) openSetup(3); return; }
+        if (payload.kind === 'test') { testing = false; testResult = payload; if (screen === 'setup' && step === 4) renderStep(); return; }
+        if (payload.kind === 'chats') { const had = chats.some(chat => chat.id === chatId); chats = payload.chats; if (had && !chats.some(chat => chat.id === chatId) && !busy) { turns = []; chatId = newId(); renderTalk(); } if (!renaming) renderChats(); return; }
+        if (payload.kind === 'chat') { if (busy) return; chatId = payload.id; turns = payload.turns.map(turn => ({ ...turn, steps: turn.steps || [] })); renderTalk(); renderChats(); $('talk').scrollTop = $('talk').scrollHeight; if (innerWidth < 860) openChats(false); return; }
+        if (payload.kind === 'sent') { sent = payload; return; }
+        if (payload.kind === 'step' && busy && live) { live.before(el('div', { class: 'turn step' }, payload.text)); steps.push(payload.text); $('talk').scrollTop = $('talk').scrollHeight; return; }
+        if (payload.kind === 'confirm' && busy && live) {
+          const reply = value => { box.remove(); send('confirm', { page: payload.id, value }); };
+          const box = el('div', { class: 'turn confirm', role: 'alertdialog', 'aria-label': 'AI Hunting asks' }, el('div', {}, payload.text),
+            el('div', { class: 'row' }, el('button', { type: 'button', class: 'primary', on: { click: () => reply('true') } }, 'Allow'), el('button', { type: 'button', id: 'confirm-no', on: { click: () => reply('false') } }, 'No')));
+          live.before(box); $('confirm-no').focus(); $('talk').scrollTop = $('talk').scrollHeight; return;
+        }
+        const first = !state; state = payload;
+        document.documentElement.dataset.theme = payload.theme; document.documentElement.dataset.contrast = payload.contrast;
+        document.documentElement.toggleAttribute('data-still', payload.reducedMotion);
+        if (['key.add', 'custom.add', 'address'].includes(payload.action)) { working = ''; keyError = payload.error || ''; revealKeyError = Boolean(payload.error); if (!payload.error) openKey = ''; }
+        else if (payload.error) { setupError = payload.error; $('off-error').textContent = payload.error; $('off-error').hidden = false; }
+        else if (payload.action) { setupError = ''; $('off-error').hidden = true; }
+        if (first && location.hash.startsWith('#about=') && state.enabled) {
+          let picked = ''; try { picked = decodeURIComponent(location.hash.slice(7)); } catch { }
+          settle(); if (picked) $('question').value = 'About this: “' + picked.slice(0, 4000) + '”\n\n'; $('question').focus(); return;
+        }
+        if (first && location.hash.startsWith('#ask=') && state.enabled) {
+          let words = ''; try { words = decodeURIComponent(location.hash.slice(5)); } catch { }
+          history.replaceState(null, '', location.pathname); settle();
+          if (words) { $('question').value = words.slice(0, 4000); $('question').focus(); if (connected().length) $('ask-form').requestSubmit(); }
+          return;
+        }
+        if (first && location.hash === '#connect') { openSetup(1); return; }
+        if (first && location.hash === '#server') { openSetup(2); return; }
+        if (first && location.hash === '#default' && connected().length) { openSetup(4); return; }
+        if (first && location.hash === '#level') { openSetup(3); return; }
+        if (payload.action === 'enable' && !payload.error && screen === 'setup') screen = '';
+        settle();
+      }
+      function leaveSetup() { screen = ''; if (state.enabled && connected().length) { show('ask'); renderAsk(); } else { show('off'); renderOff(); } }
+      $('off-connect').addEventListener('click', () => openSetup(connected().length ? 1 : 0));
+      $('off-on').addEventListener('click', () => send('enable', { value: 'true' }));
+      $('off-settings').addEventListener('click', () => send('close')); // "Not now": leave the page, don't open Settings
+      $('setup-close').addEventListener('click', leaveSetup);
+      $('setup-skip').addEventListener('click', leaveSetup);
+      $('setup-back').addEventListener('click', () => { if (step === 0) leaveSetup(); else { step--; setupError = ''; renderStep(); } });
+      $('setup-next').addEventListener('click', () => { if (step === 3 && offPicked) { offPicked = false; send('off'); screen = ''; return; } if (step < 4) { step++; setupError = ''; renderStep(); if (step === 1) send('refresh'); } else send('enable', { value: 'true' }); });
+      $('ask-setup').addEventListener('click', () => openSetup(1));
+      $('ask-new').addEventListener('click', startNew);
+      window.addEventListener('focus', () => { if (state && screen === 'ask' && !busy) send('refresh'); });
+      window.corionHunting = Object.freeze({ receive });
+      send('get');
+    })();
+  </script>
+</body>
+</html>

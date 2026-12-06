@@ -1,0 +1,9 @@
+Package: thiserror-impl 1.0.69
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/thiserror-impl/1.0.69
+Source archive: https://crates.io/api/v1/crates/thiserror-impl/1.0.69/download
+Repository: https://github.com/dtolnay/thiserror
+Published VCS commit: 41938bd3a03a70d34ed8e53d99c89c770c7c9c41
+Package authors: "David Tolnay <dtolnay@gmail.com>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

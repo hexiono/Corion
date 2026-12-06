@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Corion.Shell/ReleaseSummary.cs" Link="ReleaseSummary.cs" Condition="Exists('../../src/Corion.Shell/ReleaseSummary.cs')" />
+    <Compile Include="../../src/Corion.Shell/ReleaseAnnouncementState.cs" Link="ReleaseAnnouncementState.cs" Condition="Exists('../../src/Corion.Shell/ReleaseAnnouncementState.cs')" />
+    <Compile Include="../../src/Corion.Shell/ReleaseAnnouncementWindow.cs" Link="ReleaseAnnouncementWindow.cs" Condition="Exists('../../src/Corion.Shell/ReleaseAnnouncementWindow.cs')" />
+    <Compile Include="../../src/Corion.Shell/App.ReleaseAnnouncements.cs" Link="App.ReleaseAnnouncements.cs" />
+  </ItemGroup>
+</Project>

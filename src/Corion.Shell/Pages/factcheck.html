@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+  <title>Fact check · Corion</title>
+  <style>
+    :root { color-scheme:dark; }
+    html,body { margin:0; background:#101010; color:#f5f5f5; font:15px/1.5 Segoe UI,system-ui,sans-serif; }
+    * { box-sizing:border-box; }
+    main { max-width:820px; margin:40px auto; padding:0 24px 48px; }
+    h1 { font-size:28px; margin:0 0 6px; font-weight:650; }
+    h2 { font-size:16px; margin:32px 0 10px; font-weight:600; }
+    p, li { color:#aaa; }
+    blockquote { margin:20px 0 0; padding:16px 20px; background:#181818; border:1px solid #333; border-left:2px solid #f5f5f5; border-radius:4px;
+      color:#f5f5f5; font:18px/1.6 Georgia,Cambria,serif; white-space:pre-wrap; overflow-wrap:anywhere; max-height:40vh; overflow:auto; }
+    .sources { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:8px; }
+    a.source { display:block; padding:12px 14px; background:#181818; border:1px solid #333; border-radius:4px; color:#f5f5f5; text-decoration:none; }
+    a.source:hover { background:#282828; }
+    a.source strong { display:block; font-weight:600; }
+    a.source span { display:block; color:#aaa; font-size:13px; margin-top:2px; }
+    :focus-visible { outline:1px solid #aaa; outline-offset:3px; }
+    ol { padding-left:20px; margin:0; } ol li { margin:4px 0; }
+    .note { font-size:13px; border-top:1px solid #333; padding-top:16px; margin-top:32px; }
+    #empty[hidden], #found[hidden] { display:none; }
+    @media(max-width:640px) { main { margin-top:24px; padding:0 16px 32px; } }
+  
+/* ===== UI preview round 7: installer style for Corion's built-in pages. Same tokens as Settings and Corion Setup. ===== */
+:root{color-scheme:dark}
+html{background:#0d0c0b}
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;min-height:100vh;
+  background:#121212 !important}
+html{background:#121212 !important}
+h1{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-weight:600 !important;letter-spacing:-.02em}
+h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif}
+button,select,input:not([type=checkbox]):not([type=radio]){border-radius:12px !important;border:1px solid rgba(255,255,255,.16) !important;background:rgba(255,255,255,.045) !important;color:#f5f5f5 !important;transition:background-color .15s,border-color .15s}
+button{min-height:38px;padding:8px 16px !important;cursor:pointer}
+button:hover:enabled{background:rgba(255,255,255,.1) !important;border-color:rgba(255,255,255,.32) !important}
+button.primary,#retry,#unlock{background:#f5f5f5 !important;color:#111 !important;border-color:#f5f5f5 !important;font-weight:600}
+button.primary:hover:enabled,#retry:hover,#unlock:hover:enabled{background:#fff !important}
+input:not([type=checkbox]):not([type=radio]),select{min-height:40px;padding:8px 14px !important;background:rgba(0,0,0,.35) !important}
+input:focus,select:focus{outline:none;border-color:rgba(255,255,255,.5) !important}
+:focus-visible{outline:2px solid rgba(255,255,255,.75) !important;outline-offset:3px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:8px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-track{background:transparent}
+.glass{background:#1a1a1a;border:1px solid rgba(255,255,255,.09);border-radius:16px}
+
+main{max-width:880px !important;margin-top:56px !important}
+h1{font-size:clamp(30px,3.4vw,42px) !important}
+blockquote{background:#1a1a1a !important;border:1px solid rgba(255,255,255,.1) !important;border-left:3px solid #e0a774 !important;border-radius:16px !important}
+.sources{gap:10px !important}
+a.source{background:#1a1a1a !important;border:1px solid rgba(255,255,255,.09) !important;border-radius:14px !important;padding:14px 16px !important;transition:background-color .15s,border-color .15s,transform .15s}
+a.source:hover{background:rgba(255,255,255,.08) !important;border-color:rgba(255,255,255,.24) !important;transform:translateY(-1px)}
+.note{border-top-color:rgba(255,255,255,.1) !important}
+</style>
+</head>
+<body>
+  <main>
+    <h1>Fact check this</h1>
+    <p>Check the selected text against fact-checkers and reference sources. Open a few and compare what they say.</p>
+    <section id="found" hidden>
+      <blockquote id="claim" aria-label="Selected text"></blockquote>
+      <h2>Fact-checkers</h2>
+      <div class="sources" id="checkers"></div>
+      <h2>Reference and news</h2>
+      <div class="sources" id="references"></div>
+      <h2>How to judge it</h2>
+      <ol>
+        <li>Look for the same claim on at least two independent sources.</li>
+        <li>Check the date: an old fact check may be about an older version of the claim.</li>
+        <li>Prefer sources that link to the original evidence (studies, records, full quotes).</li>
+        <li>No match anywhere is not proof either way. It may be new, local or worded differently; try a shorter phrase.</li>
+      </ol>
+    </section>
+    <p id="empty" hidden>No text was selected. Select some text on a page, right-click it and choose <strong>Fact check this</strong>.</p>
+    <p class="note">Corion does not decide whether something is true. Nothing is sent anywhere until you open a source; that site then receives the selected text as its search.</p>
+  </main>
+  <script>
+    'use strict';
+    (() => {
+      let claim = '';
+      try { claim = decodeURIComponent(location.hash.slice(1)).replace(/\s+/g, ' ').trim().slice(0, 4000); } catch { claim = ''; }
+      if (!claim) { document.getElementById('empty').hidden = false; return; }
+      document.getElementById('found').hidden = false;
+      document.getElementById('claim').textContent = claim;
+      // Search engines and sites work best with a short query.
+      const query = claim.length > 300 ? claim.slice(0, 300).replace(/\s+\S*$/, '') : claim;
+      const q = encodeURIComponent(query);
+      const checkers = [
+        ['Google Fact Check Explorer', 'Fact checks from many publishers', 'https://toolbox.google.com/factcheck/explorer/search/' + q + ';hl=en'],
+        ['Snopes', 'Rumours, viral claims, images', 'https://www.snopes.com/search/?q=' + q],
+        ['PolitiFact', 'Politics and public figures', 'https://www.politifact.com/search/?q=' + q],
+        ['Full Fact', 'UK and European claims', 'https://fullfact.org/search/?q=' + q],
+        ['AP Fact Check', 'Associated Press', 'https://apnews.com/search?q=' + encodeURIComponent('fact check ' + query)],
+        ['Reuters Fact Check', 'Reuters', 'https://www.reuters.com/site-search/?query=' + encodeURIComponent('fact check ' + query)]
+      ];
+      const references = [
+        ['Wikipedia', 'Background and sources', 'https://en.wikipedia.org/w/index.php?search=' + q],
+        ['Brave Search', 'The web, with "fact check"', 'https://search.brave.com/search?q=' + encodeURIComponent('"' + query + '" fact check')],
+        ['Brave News', 'Recent reporting', 'https://search.brave.com/news?q=' + q],
+        ['Google Scholar', 'Studies and papers', 'https://scholar.google.com/scholar?q=' + q]
+      ];
+      function fill(id, items) {
+        const host = document.getElementById(id);
+        for (const [name, detail, href] of items) {
+          const link = document.createElement('a');
+          link.className = 'source'; link.href = href; link.rel = 'noreferrer';
+          const title = document.createElement('strong'); title.textContent = name;
+          const about = document.createElement('span'); about.textContent = detail;
+          link.append(title, about); host.append(link);
+        }
+      }
+      fill('checkers', checkers); fill('references', references);
+    })();
+  </script>
+</body>
+</html>

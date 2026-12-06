@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><NoWarn>$(NoWarn);CS0649</NoWarn><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+<ItemGroup><Compile Include="../../src/Corion.Shell/ProfileBackupArchive.cs" Link="ProfileBackupArchive.cs" /><Compile Include="../../src/Corion.Shell/TranslationRequest.cs" Link="TranslationRequest.cs" /><Compile Include="../../src/Corion.Shell/BrowserSetupState.cs" Link="BrowserSetupState.cs" /><Compile Include="../../src/Corion.Shell/ReadingLibraryStore.cs" Link="ReadingLibraryStore.cs" /><Compile Include="../../src/Corion.Shell/ReaderArticle.cs" Link="ReaderArticle.cs" /><Compile Include="../../src/Corion.Shell/WorkspaceStore.cs" Link="WorkspaceStore.cs" /><Compile Include="../../src/Corion.Shell/StudySessionStore.cs" Link="StudySessionStore.cs" /><Compile Include="../../src/Corion.Shell/StudyModels.cs" Link="StudyModels.cs" /><Compile Include="../../src/Corion.Shell/PageAnnotationStore.cs" Link="PageAnnotationStore.cs" /><Compile Include="../../src/Corion.Shell/ResearchTrailStore.cs" Link="ResearchTrailStore.cs" /><Compile Include="../../src/Corion.Shell/ResearchTrailModels.cs" Link="ResearchTrailModels.cs" /><Compile Include="../../src/Corion.Shell/ProfilePaths.cs" Link="ProfilePaths.cs" /><Compile Include="../../src/Corion.Shell/AppEdition.cs" Link="AppEdition.cs" /></ItemGroup>
+</Project>
+
+
+

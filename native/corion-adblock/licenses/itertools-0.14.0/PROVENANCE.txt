@@ -1,0 +1,9 @@
+Package: itertools 0.14.0
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/itertools/0.14.0
+Source archive: https://crates.io/api/v1/crates/itertools/0.14.0/download
+Repository: https://github.com/rust-itertools/itertools
+Published VCS commit: a015a6831525ee1637df747d3f530a627d9741bf
+Package authors: "bluss"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

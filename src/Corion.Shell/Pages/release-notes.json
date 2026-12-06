@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "version": "5.0",
+  "name": "The new age",
+  "channel": "release",
+  "highlights": [
+    "The new age: a History timeline, grouped address suggestions with open tabs and bookmarks, new tabs, a plain find bar and new permission windows.",
+    "AI Hunting: ask your own AI agent, let it read or act on a page, with 14 providers and past chats.",
+    "Payment cards: keep your cards encrypted, opened only by the lock you choose, and fill them in with one click.",
+    "A caveman friend who lives at the bottom of the window: pick him up by his furs, throw him, give him tasks.",
+    "Lighter and faster: idle tabs give memory back, pages start sooner, and Shield no longer holds pages up.",
+    "A whole new look: new menus, Settings, start page, dialogs and tool windows, all with round corners.",
+    "Appearance: live preview, Light / Dark / System, tints, side peek, floating address bar and a day / night cycle.",
+    "Profiles as a list, with PINs, limits and blocked sites; Shield, Mods, Tools, Taskbar and About redone.",
+    "Shield works on every search engine; extensions install straight from the Chrome Web Store.",
+    "A new setup that brings your bookmarks and logins, and Corion Updater for updates."
+  ],
+  "limits": [
+    "Windows release: the installer is not signed yet. Corion Updater checks corion.space; live signed automatic delivery and final legal clearance remain deployment gates. Native Chromium logs are separate from the bounded managed log.",
+    "This build uses CefSharp156.0.300 / Chromium156. Repeated native, private-context and rapid-close fixtures pass; production installer/signing and broader Windows hardware/extension acceptance remain separate.",
+    "Protected video (Netflix, Spotify, Disney+ and others) and MP4 video need a licensed Chromium; Corion offers to open those sites in Brave or Edge.",
+    "Translation opens Google Translate in a new tab after confirmation; it is online and provider/region dependent. Offline reading saves extracted text, not a complete interactive website. Workspaces omit private, local and authentication pages; notes remain in the profile. Performance modes, including Ultra Optimisation, sleep tabs but do not impose hard CPU limits.",
+    "Shield preparation has a bounded timeout and continues navigation if the renderer is unavailable. Changing third-party ads, including YouTube variants, can still require upstream filter changes; this build does not promise all ads are blocked.",
+    "Reminder alerts run while Corion is open and catch up after restart; this build does not install a background service.",
+    "Music recognition uses an unofficial online endpoint and has not been checked with a live microphone. Streaming controls depend on the original site exposing media or Media Session controls; unavailable actions remain disabled.",
+    "Physical mixed-DPI multi-monitor interaction requires hardware acceptance; layout fixtures cover narrow viewports and 100/150/200 percent scale.",
+    "Page memory on the tab card is the page's JavaScript memory (Chromium performance.memory), not the whole process, so real use is higher than the number shown. Private, pinned, playing and Keep Awake tabs never sleep.",
+    "Languages: Corion's own menus, buttons, tooltips and pages are translated; Chromium's built-in right-click items (Copy, Paste, Back) and some longer help text stay in English.",
+    "Logins saved in Chrome, Edge and Brave are locked to that browser; the setup brings them through the browser's own password export (CSV).",
+    "Payment cards have no recovery on purpose: lose every way in and the cards are gone. The security code is never kept. Windows Hello, the computer password and card forms inside payment frames are not tested yet."
+  ],
+  "summary": {
+    "displayVersion": "5.0",
+    "newFeatures": [
+      "The new age: History as a timeline, address suggestions in groups (open tabs, bookmarks, !notes), new tabs, a plain find bar, new permission windows, small notices and a darker private window.",
+      "AI Hunting: ask your own AI agent, let it read or act on a page, with 14 providers and past chats.",
+      "Payment cards: an encrypted vault with password, letter password, computer password or Windows Hello, plus an authenticator code.",
+      "A caveman friend with real throwing physics, and a menu of his own.",
+      "Lighter and faster: idle tabs give memory back, pages start sooner, Shield no longer holds pages up.",
+      "A whole new look with round corners: menus, Settings, start page, dialogs and tool windows.",
+      "Appearance: live preview, Light / Dark / System, tints, side peek, floating address bar, day / night cycle.",
+      "Profiles as a list with PINs and limits; Shield, Mods, Tools, Taskbar and About redone.",
+      "Shield on every search engine, Chrome Web Store installs, Open in Brave for protected video.",
+      "A new setup with bookmark and login import, and Corion Updater."
+    ],
+    "fixes": [
+      "Fast pages can go to sleep without a reload first.",
+      "YouTube no longer ends with 'Aw, Snap'.",
+      "Corion no longer uses a core and refuses to close while the 'closed unexpectedly' window is open.",
+      "Right-click menus on the start page and on pages have their background again.",
+      "Pressing Pay on a shop no longer closes the whole browser.",
+      "A page ended with 'Aw, Snap' comes back by itself.",
+      "Full screen video fills the right screen and comes back properly.",
+      "No more blank page after another window covered Corion, or after minimizing it.",
+      "No more grey flash on new tabs, and the side panel no longer tears the page.",
+      "Burning the data of the last tab closes the window properly.",
+      "Corion's own error page with Retry shows again.",
+      "The ≡ menu and the Calculator fit the screen; tool dialogs are no longer taller than it.",
+      "One row keeps its address bar in a narrow window.",
+      "Settings text stays readable in split view; Ctrl+F goes to the Settings search.",
+      "corion://engines and corion://factcheck show their own name.",
+      "The Search History passcode box keeps the cursor after a wrong code; no stuck ring on toolbar buttons."
+    ],
+    "removed": [],
+    "nextPlans": [
+      "Lighter still: less memory for every tab and a faster first page.",
+      "5.0-Rust in 2027."
+    ],
+    "chapters": [
+      {
+        "title": "The new age",
+        "scene": "paint",
+        "text": "Corion 5.0 is here. The last corners got their turn.",
+        "points": [
+          "History: your searches as a timeline, one day at a time, with a caveman when it's empty.",
+          "Address bar: suggestions in groups. Open tabs switch instead of loading twice, and bookmarks show up too.",
+          "Tabs: the current tab is lifted with a short accent line, titles fade out, thin lines between the rest.",
+          "Find and ask: a plain find bar under the toolbar, and camera, microphone and location questions in Corion's own window.",
+          "Small things: one quiet notice for Copied and Downloaded, and private windows are a darker night you can't miss."
+        ]
+      },
+      {
+        "title": "AI Hunting",
+        "scene": "hunt",
+        "text": "Bring your own AI agent and let it hunt for you. Off until you connect one.",
+        "points": [
+          "Your agent: Ollama or LM Studio on this PC, your own server, or a key from OpenRouter, OpenAI, Anthropic, Google Gemini, Mistral, xAI, DeepSeek, Groq, Perplexity and Cerebras.",
+          "You set the limits: Navigate, Assist, Delegate or your own mix, action by action. Corion checks every step itself.",
+          "Let it act: it opens sites, searches and plays videos for you, or works on a page you pick. It asks before it sends, buys or deletes.",
+          "Never: passwords, card numbers, or anything from private windows."
+        ]
+      },
+      {
+        "title": "Cards in a locked cave",
+        "scene": "cards",
+        "text": "Keep your payment cards in Corion, encrypted, and pay with one click.",
+        "points": [
+          "Your lock: a password, a letter password, your computer password, or fingerprint, face or Windows PIN. Add an authenticator app on top.",
+          "No wall around it: the lock makes the key. Without it nobody can read the cards, not even us.",
+          "After you pay: Corion asks once if you want to keep the card. The security code is never kept.",
+          "Settings → Payments, or the key icon → Pay with a saved card."
+        ]
+      },
+      {
+        "title": "A friend by the fire",
+        "scene": "wave",
+        "text": "Turn him on in Appearance and he lives at the bottom of your window.",
+        "points": [
+          "Pick him up: he hangs by the back of his furs and swings as you move.",
+          "Throw him: he flies as fast as your hand moved, bonks off the sides and gets up dazed.",
+          "Right-click: give him a task for your AI agent. He sharpens his axe while it works.",
+          "Left alone: he sits down by the fire, then falls asleep."
+        ]
+      },
+      {
+        "title": "Lighter and faster",
+        "scene": "hunt",
+        "text": "The same Corion, carrying much less.",
+        "points": [
+          "Memory: tabs you aren't using give their memory back, and background tabs rest after a while.",
+          "Pages start sooner: Shield no longer holds a page while it gets ready, and the window shows at once.",
+          "Quiet: no calls to Google when Corion starts, and nothing from Corion's own pages runs .NET.",
+          "Nothing cut: every feature and the whole look stay."
+        ]
+      },
+      {
+        "title": "A whole new look",
+        "scene": "paint",
+        "text": "Every corner of Corion was redrawn, plain and round.",
+        "points": [
+          "Menus: a new ≡ menu with icons and groups, and Corion's own right-click menus on pages and tabs.",
+          "Settings: fewer sections, a search box and the picture-letter CORION.",
+          "Start page: CORION with the cave horse inside the letters, quick links that wrap, a calmer search.",
+          "Windows: dialogs, tool windows, find bar, downloads and the tab bar all in the same style."
+        ]
+      },
+      {
+        "title": "Make it yours",
+        "scene": "paint",
+        "text": "A whole Appearance page with a live preview that changes as you click.",
+        "points": [
+          "Themes: Light, Dark or System, with three dark shades.",
+          "Tints: Rock, River, Moss, Ochre, Clay and Dusk.",
+          "The sweep: a new theme spreads over the whole window from your pointer.",
+          "Tabs and bars: tab size, scrolling tabs, a floating address bar and Window shape layouts, including Tabs right."
+        ]
+      },
+      {
+        "title": "Side peek",
+        "scene": "peek",
+        "text": "Push the pointer to the edge of the window and your tabs slide over the page.",
+        "points": [
+          "Full screen: it works over a video, and the page never moves.",
+          "Your choice: off, only in full screen, or always. Settings → Appearance."
+        ]
+      },
+      {
+        "title": "Chats that remember",
+        "scene": "chat",
+        "text": "Ask about anything, or about the page you are on.",
+        "points": [
+          "Past chats: the three bars open them. Your agent names each one by itself.",
+          "Right-click: select text and choose Hunt this with AI.",
+          "What was sent: a line under each answer says what went to whom.",
+          "Kept safe: chats stay on this PC, encrypted, and you can delete them any time."
+        ]
+      },
+      {
+        "title": "Caves for everyone",
+        "scene": "night",
+        "text": "Profiles, Settings and the start page got their own rooms.",
+        "points": [
+          "Profiles: a list with pictures, rename and delete. PINs, limits and blocked sites in Manage profiles.",
+          "Start-up: open a set profile, or ask every time.",
+          "Rooms: Shield, Mods, Tools, Taskbar and About are redone.",
+          "Day and night: the start page follows the clock, or stays day or night."
+        ]
+      },
+      {
+        "title": "Living caves",
+        "scene": "night",
+        "text": "The places you pass through have someone in them now.",
+        "points": [
+          "Start page: the painting follows the time of day. Painted weather too, if you turn it on.",
+          "Private: when the last window closes the fire goes out and you see what was wiped.",
+          "Error pages: five cave scenes, with Retry.",
+          "History: Research trails is a path with footprints. The music player has its own drummer."
+        ]
+      },
+      {
+        "title": "Shield, everywhere",
+        "scene": "smash",
+        "text": "A new club, a new Shield bar, and Shield on every search engine.",
+        "points": [
+          "Search engines: ads on Google, Bing and the others are blocked too.",
+          "One click: the bar on the start page opens the Shield dropdown right there.",
+          "Totals: every blocked host is a smashed stone, for today, the week and all time.",
+          "Protected video: Netflix, Spotify and others offer to open in Brave or Edge."
+        ]
+      },
+      {
+        "title": "Downloads are a hunt",
+        "scene": "carry",
+        "text": "He drags each file home while it loads.",
+        "points": [
+          "At a glance: the file's own icon, speed, time left and painted progress.",
+          "Dropped one: a failed download waits on the ground. Pick it up again with one click."
+        ]
+      },
+      {
+        "title": "Move your tools",
+        "scene": "tools",
+        "text": "Drag toolbar icons exactly where you want them.",
+        "points": [
+          "Into the menu: the ≡ menu opens by itself while you drag, and the icon lands where you drop it.",
+          "Inside the menu: move the tools around; the others make room.",
+          "Extensions: install from the Chrome Web Store; pin, move up and move down."
+        ]
+      },
+      {
+        "title": "Find, pin, sleep",
+        "scene": "find",
+        "text": "Smaller things that make a day easier.",
+        "points": [
+          "Ctrl+K: one search for tabs, bookmarks, history, settings and actions. A question goes to AI Hunting.",
+          "!notes: type !yt cats and the address bar shows where it goes.",
+          "Tabs: hover to see a picture and page memory; the speaker mutes; right-click puts a tab to sleep and says why if it can't.",
+          "Taskbar: favourite sites in Corion's taskbar right-click menu."
+        ]
+      },
+      {
+        "title": "New setup, easy updates",
+        "scene": "wave",
+        "text": "Corion installs, moves in and keeps itself up to date.",
+        "points": [
+          "Setup: a new cave intro, and it brings bookmarks from Chrome, Edge, Brave, Firefox, Opera, Vivaldi and Corion 4.",
+          "Logins: brought in through each browser's own password export; Corion never breaks their lock.",
+          "Corion Updater: checks a signed feed, downloads, installs and reopens Corion."
+        ]
+      },
+      {
+        "title": "Everything fixed",
+        "scene": "fix",
+        "text": "Thanks to Venu for finding most of these.",
+        "points": [
+          "Fast pages can go to sleep without being reloaded first.",
+          "YouTube no longer ends with 'Aw, Snap'.",
+          "Corion no longer uses a core and refuses to close while the 'closed unexpectedly' window is open.",
+          "Right-click menus on the start page and on pages have their background again.",
+          "Pressing Pay on a shop no longer closes the whole browser.",
+          "Full screen video fills the right screen and comes back properly.",
+          "No more blank page after another window covered Corion, or after minimizing it.",
+          "No more grey flash on new tabs, and the side panel no longer tears the page.",
+          "Burning the data of the last tab closes the window properly; Corion's own error page with Retry shows again.",
+          "The ≡ menu and the Calculator fit the screen; tool dialogs are no longer taller than it.",
+          "Settings text stays readable in split view; Ctrl+F goes to the Settings search."
+        ]
+      }
+    ]
+  }
+}

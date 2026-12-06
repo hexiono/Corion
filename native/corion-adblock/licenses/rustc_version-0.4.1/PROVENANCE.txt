@@ -1,0 +1,9 @@
+Package: rustc_version 0.4.1
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/rustc_version/0.4.1
+Source archive: https://crates.io/api/v1/crates/rustc_version/0.4.1/download
+Repository: https://github.com/djc/rustc-version-rs
+Published VCS commit: eeca449cca83e24150e46739e797aa82e9142809
+Package authors: 
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

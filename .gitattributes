@@ -1,0 +1,27 @@
+* text=auto
+.gitignore text eol=lf
+.gitattributes text eol=lf
+*.md text eol=lf
+*.cs text eol=lf
+*.csproj text eol=lf
+*.manifest text eol=lf
+*.xaml text eol=lf
+*.html text eol=lf
+*.ps1 text eol=lf
+*.py text eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.ico binary
+
+# Filter/source/license snapshots must retain bytes for recorded SHA-256 hashes.
+# Preserve upstream whitespace instead of rewriting their preferred source form.
+assets/adblock/** -text -whitespace
+native/corion-adblock/licenses/** -text -whitespace
+native/corion-adblock/LICENSE -text -whitespace
+native/corion-music/licenses/** -text -whitespace
+native/corion-music/LICENSE -text -whitespace
+src/Corion.Shell/Vendor/Readability/** -text -whitespace
+src/Corion.Shell/Vendor/WindowsSDK/SDK-LICENSE.rtf -text -diff
+src/Corion.Shell/Vendor/WindowsSDK/CSWINRT-LICENSE.txt -text -whitespace
+src/Corion.Shell/Vendor/WindowsNotifications/LICENSE.md -text -whitespace

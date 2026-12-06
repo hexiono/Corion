@@ -1,0 +1,115 @@
+name: Build Corion
+
+# Builds Corion and its Windows installer from this repository's source on GitHub's own runners, so every
+# installer can be traced back to a commit (code signing through SignPath requires that).
+#
+# - Every push and pull request to main: build and run the quick checks.
+# - Run by hand (Actions > Build Corion > Run workflow) or on a tag v*: also builds the installer and keeps it
+#   as the artifact corion-installer. A tag makes a draft release with it; nothing is published by itself.
+#
+# MP4 (H.264/AAC): with the repository secret CORION_CEF_TOKEN (a token that can read hexiono/corion-cef's
+# Actions artifacts), the installer gets the codec CEF built there; without it, the official CEF (no MP4).
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      installer:
+        description: Build the installer too
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: windows-2025
+    timeout-minutes: 90
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+      INSTALLER: ${{ github.event_name == 'workflow_dispatch' && inputs.installer || startsWith(github.ref, 'refs/tags/v') }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+
+      # Shield's filter engine and music recognition are Rust; the runner image has rustup.
+      - name: Rust toolchain
+        shell: pwsh
+        run: |
+          rustup toolchain install stable --profile minimal --target x86_64-pc-windows-msvc
+          rustup default stable
+          cargo --version
+
+      - name: Build
+        shell: pwsh
+        run: dotnet build Corion.csproj -c Release -nologo -v minimal
+
+      - name: Quick checks
+        shell: pwsh
+        run: |
+          foreach ($test in 'Corion.Privacy.Tests', 'Corion.Search.Tests', 'Corion.ShieldSchedule.Tests', 'Corion.Updater.Tests') {
+            Write-Host "== $test"
+            dotnet run --project "tests\$test" -c Release
+            if ($LASTEXITCODE) { throw "$test failed." }
+          }
+
+      - name: MP4 engine
+        if: env.INSTALLER == 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.CORION_CEF_TOKEN }}
+        run: |
+          if (-not (Test-Path tools\get-mp4-cef.ps1)) { Write-Host 'No tools\get-mp4-cef.ps1: the installer keeps the official CEF (no MP4).'; exit 0 }
+          if (-not $env:GH_TOKEN) { Write-Host 'No CORION_CEF_TOKEN: the installer keeps the official CEF (no MP4).'; exit 0 }
+          .\tools\get-mp4-cef.ps1
+
+      - name: Installer
+        if: env.INSTALLER == 'true'
+        shell: pwsh
+        run: .\build-installer.bat
+
+      - name: Keep the installer
+        if: env.INSTALLER == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: corion-installer
+          path: dist/installers/
+          if-no-files-found: error
+          retention-days: 30
+
+  draft-release:
+    name: Draft release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: corion-installer
+          path: installer
+      - name: Make a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" installer/* --draft --title "Corion ${TAG#v}" \
+            --notes "Draft made by Build Corion from $TAG. Check it, sign it, then publish it by hand."

@@ -1,0 +1,23 @@
+<Project>
+  <!--
+    Self-update trust (QA COR-025): pins the SHA-256 of packaging/update-helper.ps1
+    into any project that compiles AutomaticUpdateBackend.cs, computed at build time
+    so the pin can never drift from the helper that ships next to Corion.exe.
+  -->
+  <Target Name="CorionUpdateHelperPin" BeforeTargets="CoreCompile"
+          Condition="'@(Compile->WithMetadataValue('Filename','AutomaticUpdateBackend'))' != ''">
+    <GetFileHash Files="$(MSBuildThisFileDirectory)packaging\update-helper.ps1" Algorithm="SHA256" HashEncoding="hex">
+      <Output TaskParameter="Items" ItemName="_CorionHelperHash" />
+    </GetFileHash>
+    <PropertyGroup>
+      <_CorionHelperSha>@(_CorionHelperHash->'%(FileHash)')</_CorionHelperSha>
+      <_CorionPinFile>$(IntermediateOutputPath)CorionUpdateHelperPin.g.cs</_CorionPinFile>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_CorionPinFile)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="namespace Corion.Shell%3B;internal static class AutomaticUpdateHelperPin { internal const string Sha256 = &quot;$(_CorionHelperSha)&quot;%3B }" />
+    <ItemGroup>
+      <Compile Include="$(_CorionPinFile)" />
+      <FileWrites Include="$(_CorionPinFile)" />
+    </ItemGroup>
+  </Target>
+</Project>

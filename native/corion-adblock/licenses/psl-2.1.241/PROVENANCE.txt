@@ -1,0 +1,9 @@
+Package: psl 2.1.241
+Declared license expression: MIT/Apache-2.0
+Source crate: https://crates.io/crates/psl/2.1.241
+Source archive: https://crates.io/api/v1/crates/psl/2.1.241/download
+Repository: https://github.com/addr-rs/psl
+Published VCS commit: 4e6661066b2c07729108aad5ad5d150c833df449
+Package authors: "rushmorem <rushmore@webenchanter.com>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

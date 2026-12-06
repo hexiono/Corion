@@ -1,0 +1,20 @@
+[package]
+name = "corion-music"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Bounded PCM fingerprint bridge for Corion's community song finder"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+chfft = "=0.3.4"
+byteorder = "=1.5.0"
+crc32fast = "=1.5.0"
+base64 = "=0.22.1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = "symbols"

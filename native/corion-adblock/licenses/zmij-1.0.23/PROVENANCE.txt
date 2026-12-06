@@ -1,0 +1,9 @@
+Package: zmij 1.0.23
+Declared license expression: MIT
+Source crate: https://crates.io/crates/zmij/1.0.23
+Source archive: https://crates.io/api/v1/crates/zmij/1.0.23/download
+Repository: https://github.com/dtolnay/zmij
+Published VCS commit: 7b7cc48b58028e8af7be87e94c0c1c8936f1a57c
+Package authors: "David Tolnay <dtolnay@gmail.com>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

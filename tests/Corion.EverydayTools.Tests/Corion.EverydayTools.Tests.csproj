@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0-windows10.0.19041.0</TargetFramework><UseWPF>true</UseWPF><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Corion.Shell/CalculatorEngine.cs" Link="CalculatorEngine.cs" />
+    <Compile Include="../../src/Corion.Shell/ReminderStore.cs" Link="ReminderStore.cs" />
+    <Compile Include="../../src/Corion.Shell/ReminderScheduler.cs" Link="ReminderScheduler.cs" />
+    <Compile Include="../../src/Corion.Shell/EverydayToolWindow.cs" Link="EverydayToolWindow.cs" /><Compile Include="../../src/Corion.Shell/CorionStyledWindow.cs" Link="CorionStyledWindow.cs" /><Compile Include="../../src/Corion.Shell/InstallerToolChrome.cs" Link="InstallerToolChrome.cs" /><Compile Include="../../src/Corion.Shell/CorionMessageBox.cs" Link="CorionMessageBox.cs" />
+    <Compile Include="../../src/Corion.Shell/NativeToolAccessibility.cs" Link="NativeToolAccessibility.cs" />
+    <Compile Include="../../src/Corion.Shell/BrowserToolsTheme.cs" Link="BrowserToolsTheme.cs" />
+    <Compile Include="../../src/Corion.Shell/CalculatorWindow.cs" Link="CalculatorWindow.cs" />
+    <Compile Include="../../src/Corion.Shell/RemindersWindow.cs" Link="RemindersWindow.cs" />
+    <Compile Include="../../src/Corion.Shell/ReminderAlertWindow.cs" Link="ReminderAlertWindow.cs" />
+  </ItemGroup>
+</Project>

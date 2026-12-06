@@ -1,0 +1,31 @@
+{
+  "title": "Corion 5.0: leaving F11 (full screen)",
+  "newName": "F11 fix",
+  "oldName": "5.0 Beta",
+  "note": "One on-screen recording each (60 fps, monitor 2, Benchmark temp profile), same Debug build apart from the fix. Not measured: entering F11, other window sizes, repeat runs.",
+  "metrics": [
+    {
+      "title": "Until the toolbar shows",
+      "unit": "ms",
+      "better": "lower",
+      "new": 267,
+      "old": 417,
+      "word": "faster"
+    },
+    {
+      "title": "Frames with Windows' own title bar",
+      "unit": "frames",
+      "better": "lower",
+      "new": 0,
+      "old": 4,
+      "head": "gone"
+    },
+    {
+      "title": "Frames with grey or stale toolbar area",
+      "unit": "frames",
+      "better": "lower",
+      "new": 16,
+      "old": 21
+    }
+  ]
+}

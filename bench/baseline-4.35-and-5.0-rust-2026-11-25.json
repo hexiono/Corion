@@ -1,0 +1,82 @@
+[
+ {
+  "Browser": "5.0-Rust",
+  "Page": "start",
+  "Run": 1,
+  "Processes": 1,
+  "InUseMB": 255.6,
+  "OwnedMB": 408.8,
+  "IdleCpu": 0.0,
+  "Title": "New tab · Corion - Corion"
+ },
+ {
+  "Browser": "4.35",
+  "Page": "start",
+  "Run": 1,
+  "Processes": 6,
+  "InUseMB": 783.9,
+  "OwnedMB": 672.2,
+  "IdleCpu": 0.04,
+  "Title": "New tab — Corion - Benchmark (temp)"
+ },
+ {
+  "Browser": "5.0-Rust",
+  "Page": "reddit",
+  "Run": 1,
+  "Processes": 1,
+  "InUseMB": 487.6,
+  "OwnedMB": 565.0,
+  "IdleCpu": 0.16,
+  "Title": "The Rust Programming Language - Corion"
+ },
+ {
+  "Browser": "4.35",
+  "Page": "reddit",
+  "Run": 1,
+  "Processes": 7,
+  "InUseMB": 970.2,
+  "OwnedMB": 805.3,
+  "IdleCpu": 0.92,
+  "Title": "The Rust Programming Language — Corion - Benchmark (temp)"
+ },
+ {
+  "Browser": "5.0-Rust",
+  "Page": "start",
+  "Run": 2,
+  "Processes": 1,
+  "InUseMB": 254.3,
+  "OwnedMB": 409.9,
+  "IdleCpu": 0.02,
+  "Title": "New tab · Corion - Corion"
+ },
+ {
+  "Browser": "4.35",
+  "Page": "start",
+  "Run": 2,
+  "Processes": 6,
+  "InUseMB": 790.2,
+  "OwnedMB": 678.9,
+  "IdleCpu": 0.02,
+  "Title": "New tab — Corion - Benchmark (temp)"
+ },
+ {
+  "Browser": "5.0-Rust",
+  "Page": "reddit",
+  "Run": 2,
+  "Processes": 1,
+  "InUseMB": 493.3,
+  "OwnedMB": 567.0,
+  "IdleCpu": 0.14,
+  "Title": "The Rust Programming Language - Corion"
+ },
+ {
+  "Browser": "4.35",
+  "Page": "reddit",
+  "Run": 2,
+  "Processes": 7,
+  "InUseMB": 984.5,
+  "OwnedMB": 815.8,
+  "IdleCpu": 0.92,
+  "Title": "The Rust Programming Language — Corion - Benchmark (temp)"
+ }
+]

@@ -1,0 +1,21 @@
+/* Corion 3.0 photo surfaces: contents keep full opacity. */
+:root .shortcut-tile { background:rgba(235,224,199,.10); border:1px solid rgba(245,234,211,.25); box-shadow:none; transition:background-color 100ms ease-out,border-color 100ms ease-out; }
+:root .shortcut-tile:hover { background:rgba(235,224,199,.17); border-color:rgba(245,234,211,.40); }
+:root .shortcut-label { color:#F1EBDD; text-shadow:0 1px 2px #101010; }
+:root .search { background:rgba(128,105,78,.24); border:1px solid rgba(245,234,211,.30); color:#F1EBDD; box-shadow:none; }
+:root .search input { color:#F1EBDD; background:transparent; }
+:root .search input::placeholder { color:#D6CBB7; opacity:1; }
+/* No cream ring around a focused search card, the cursor shows the focus. High contrast keeps its ring. */
+:root[data-contrast="high"] .search:focus-within { outline:1px solid #EFE5C8; outline-offset:2px; }
+@media (forced-colors: active) { :root .search:focus-within { outline:2px solid Highlight; outline-offset:2px; } }
+:root .wordmark { font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:clamp(36px,5vw,96px); letter-spacing:.015em; padding-left:.015em; color:#EFE5C8; text-shadow:0 1px 2px rgba(16,16,16,.55); }
+:root[data-custom-background] .search { background:rgba(16,16,16,.72); }
+:root[data-custom-background] .shortcut-tile { background:rgba(16,16,16,.64); }
+:root[data-custom-background] .shortcut-tile:hover { background:rgba(16,16,16,.74); }
+:root[data-custom-background] .wordmark { text-shadow:0 1px 3px rgba(16,16,16,.95); }
+:root[data-contrast="high"] .shortcut-tile,:root[data-contrast="high"] .search { background:#101010; border-color:#AAAAAA; color:#FFFFFF; }
+:root[data-contrast="high"] .wordmark,:root[data-contrast="high"] .search input { color:#FFFFFF; }
+@media (forced-colors:active) { :root .search,:root .shortcut-tile { background:Canvas; color:CanvasText; border-color:CanvasText; } :root .wordmark,:root .search input,:root .shortcut-label { color:CanvasText; text-shadow:none; } }
+@media (prefers-reduced-motion:reduce) { :root .shortcut-tile { transition:none; } }
+
+:root[data-custom-background] .credit { display:none; }

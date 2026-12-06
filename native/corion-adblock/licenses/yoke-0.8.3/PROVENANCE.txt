@@ -1,0 +1,9 @@
+Package: yoke 0.8.3
+Declared license expression: Unicode-3.0
+Source crate: https://crates.io/crates/yoke/0.8.3
+Source archive: https://crates.io/api/v1/crates/yoke/0.8.3/download
+Repository: https://github.com/unicode-org/icu4x
+Published VCS commit: a954ec29392c0225453404cb1f6a77f0ded27089
+Package authors: "Manish Goregaokar <manishsmail@gmail.com>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

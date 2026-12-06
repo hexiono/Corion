@@ -1,0 +1,6 @@
+# Licence gate for Corion's Rust parts (launch playbook 2.2): every crate compiled into
+# corion_adblock.dll and corion_music must allow closed-source distribution.
+# Run from each crate: cargo deny --manifest-path <crate>/Cargo.toml --config ../deny.toml check licenses
+[licenses]
+confidence-threshold = 0.8
+allow = ["MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Zlib", "Unicode-3.0", "Unicode-DFS-2016", "MPL-2.0", "CC0-1.0", "Unlicense", "BSL-1.0"]

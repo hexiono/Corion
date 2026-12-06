@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+  <title>Two engines · Corion</title>
+  <style>
+    :root { color-scheme:dark; }
+    html,body { margin:0; background:#101010; color:#f5f5f5; font:15px/1.55 Segoe UI,system-ui,sans-serif; }
+    * { box-sizing:border-box; }
+    main { max-width:980px; margin:40px auto; padding:0 24px 48px; }
+    .eyebrow { color:#aaa; font-size:13px; letter-spacing:.08em; text-transform:uppercase; margin:0 0 8px; }
+    h1 { font-size:clamp(28px,4vw,40px); line-height:1.15; margin:0 0 12px; font-weight:650; }
+    h2 { font-size:22px; margin:0 0 4px; font-weight:650; }
+    h3 { font-size:14px; margin:18px 0 6px; font-weight:600; color:#f5f5f5; }
+    p, li { color:#aaa; }
+    .lead { font-size:17px; color:#ccc; max-width:680px; }
+    .engines { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:32px; }
+    .engine { background:#181818; border:1px solid #333; border-radius:6px; padding:22px 24px; }
+    .engine h2 small { color:#a8a8a8; font-size:13px; font-weight:400; }
+    .engine .tag { color:#f5f5f5; font-size:13px; margin:0 0 14px; }
+    ul { padding-left:18px; margin:0; } li { margin:3px 0; }
+    .numbers { font-size:13px; }
+    .plain { margin-top:32px; border-top:1px solid #333; padding-top:20px; }
+    @media(max-width:720px) { main { margin-top:24px; padding:0 16px 32px; } .engines { grid-template-columns:1fr; } }
+  
+/* ===== UI preview round 7: installer style for Corion's built-in pages. Same tokens as Settings and Corion Setup. ===== */
+:root{color-scheme:dark}
+html{background:#0d0c0b}
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;min-height:100vh;
+  background:#121212 !important}
+html{background:#121212 !important}
+h1{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-weight:600 !important;letter-spacing:-.02em}
+h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif}
+button,select,input:not([type=checkbox]):not([type=radio]){border-radius:12px !important;border:1px solid rgba(255,255,255,.16) !important;background:rgba(255,255,255,.045) !important;color:#f5f5f5 !important;transition:background-color .15s,border-color .15s}
+button{min-height:38px;padding:8px 16px !important;cursor:pointer}
+button:hover:enabled{background:rgba(255,255,255,.1) !important;border-color:rgba(255,255,255,.32) !important}
+button.primary,#retry,#unlock{background:#f5f5f5 !important;color:#111 !important;border-color:#f5f5f5 !important;font-weight:600}
+button.primary:hover:enabled,#retry:hover,#unlock:hover:enabled{background:#fff !important}
+input:not([type=checkbox]):not([type=radio]),select{min-height:40px;padding:8px 14px !important;background:rgba(0,0,0,.35) !important}
+input:focus,select:focus{outline:none;border-color:rgba(255,255,255,.5) !important}
+:focus-visible{outline:2px solid rgba(255,255,255,.75) !important;outline-offset:3px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:8px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-track{background:transparent}
+.glass{background:#1a1a1a;border:1px solid rgba(255,255,255,.09);border-radius:16px}
+
+main{max-width:1020px !important;margin-top:56px !important}
+.eyebrow{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);letter-spacing:.06em !important;font-size:12px !important}
+h1{font-size:clamp(32px,4vw,48px) !important}
+.engines{gap:14px !important}
+.engine{background:#1a1a1a !important;border:1px solid rgba(255,255,255,.09) !important;border-radius:18px !important}
+.engine .tag{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.07)}
+.plain{border-top-color:rgba(255,255,255,.1) !important}
+</style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Corion 5.0 · The new age</p>
+    <h1>Corion's two engines</h1>
+    <p class="lead">You're using 5.0-Chromium. 5.0-Rust is a separate, lighter Corion that comes later, for a different kind of person. Neither one replaces the other.</p>
+
+    <section class="engines">
+      <article class="engine" aria-labelledby="rust">
+        <h2 id="rust">5.0-Rust</h2>
+        <p class="tag">Faster and lighter, with fewer features and more bugs.</p>
+        <p>The whole browser rebuilt in Rust, with Servo drawing the pages.</p>
+        <h3>Good for you if</h3>
+        <ul>
+          <li>you want the lowest RAM and CPU use;</li>
+          <li>you mostly read, search and browse normal sites;</li>
+          <li>you don't mind rough edges and reporting bugs.</li>
+        </ul>
+        <h3>Know before you pick it</h3>
+        <ul>
+          <li>Some sites won't work yet. YouTube video doesn't play yet; DRM sites like Netflix and Spotify may never work.</li>
+          <li>Many 4.x features come later, or not at all.</li>
+        </ul>
+        <h3>Measured against 4.10, one tab</h3>
+        <ul class="numbers">
+          <li>Reddit: 448 MB vs 1,224 MB RAM in use</li>
+          <li>1 process vs 7</li>
+          <li>Idle CPU: 0.14% vs 0.98%</li>
+        </ul>
+      </article>
+
+      <article class="engine" aria-labelledby="chromium">
+        <h2 id="chromium">5.0-Chromium <small>(this one)</small></h2>
+        <p class="tag">Nearly everything works, the way you're used to.</p>
+        <p>A new, separate Corion engine, still built on Chromium.</p>
+        <h3>Good for you if</h3>
+        <ul>
+          <li>you need nearly every site to work: logins, web apps, YouTube;</li>
+          <li>you use Chrome extensions;</li>
+          <li>you want the full Corion feature set.</li>
+        </ul>
+        <h3>Know before you pick it</h3>
+        <ul>
+          <li>Uses more RAM and CPU than 5.0-Rust, like any Chromium browser.</li>
+          <li>MP4 (H.264) and protected video (DRM, such as Netflix and Spotify) open in another browser you pick in Settings.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="plain">
+      <h3>What happens now</h3>
+      <ul>
+        <li>5.0-Chromium is out now. News and downloads are on corion.space.</li>
+        <li>5.0-Rust is coming in 2027. It ships when it passes its own tests.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Corion Setup: the animated installer window (4.35). It is a thin front end:
+    the tested NSIS engine (Corion.nsi + install-transaction.ps1) does every file,
+    registry, rollback and uninstall step, run silently with progress/cancel/reason files.
+    .NET Framework 4.8 ships with every supported Windows 10 (19041+) and 11 PC,
+    so setup needs no runtime download before its first window appears.
+    tools/build-installer.ps1 passes the properties below.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>CorionSetup</AssemblyName>
+    <RootNamespace>CorionSetup</RootNamespace>
+    <ApplicationIcon>$(CorionBrandIcon)</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Version>$(CorionVersion)</Version>
+    <Product>$(CorionAppName)</Product>
+    <Company>Coritex Network</Company>
+    <Description>$(CorionAppName) Windows x64 Setup</Description>
+    <!-- File description shown by Windows (Task Manager, Properties, SmartScreen). -->
+    <AssemblyTitle>$(CorionAppName) Setup</AssemblyTitle>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Copyright>Coritex Network; third-party notices included</Copyright>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="CorionReleaseName" Value="$(CorionReleaseName)" />
+    <AssemblyMetadata Include="CorionAppId" Value="$(CorionAppId)" />
+    <AssemblyMetadata Include="CorionAppName" Value="$(CorionAppName)" />
+    <AssemblyMetadata Include="CorionDisplayVersion" Value="$(CorionDisplayVersion)" />
+    <Resource Include="$(CorionLogoPng)" Link="corion-logo.png" />
+    <Page Include="..\shared\CorionTheme.xaml" Link="CorionTheme.xaml" />
+    <EmbeddedResource Include="$(CorionEnginePath)" LogicalName="CorionSetup.engine.exe" />
+    <EmbeddedResource Include="$(CorionPayloadManifest)" LogicalName="CorionSetup.payload-files.json" />
+    <EmbeddedResource Include="$(CorionChecksScript)" LogicalName="CorionSetup.install-checks.ps1" />
+    <EmbeddedResource Include="$(CorionTransactionScript)" LogicalName="CorionSetup.install-transaction.ps1" />
+  </ItemGroup>
+</Project>

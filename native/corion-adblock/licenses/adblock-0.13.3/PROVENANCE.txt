@@ -1,0 +1,10 @@
+Package: adblock 0.13.3
+Declared license expression: MPL-2.0
+Source crate: https://crates.io/crates/adblock/0.13.3
+Source archive: https://crates.io/api/v1/crates/adblock/0.13.3/download
+Repository: https://github.com/brave/adblock-rust/
+Published VCS commit: 886d45dcf5283ce8eddc6d961e7dd27966ab23f2
+Package authors: "Anton Lazarev <alazarev@brave.com>",
+    "Andrius Aucinas",
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

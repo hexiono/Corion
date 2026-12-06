@@ -1,0 +1,9 @@
+Package: yoke-derive 0.8.4
+Declared license expression: Unicode-3.0
+Source crate: https://crates.io/crates/yoke-derive/0.8.4
+Source archive: https://crates.io/api/v1/crates/yoke-derive/0.8.4/download
+Repository: https://github.com/unicode-org/icu4x
+Published VCS commit: a59ab860d4bda548e94dfbf992d87fe1f761bc55
+Package authors: "Manish Goregaokar <manishsmail@gmail.com>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

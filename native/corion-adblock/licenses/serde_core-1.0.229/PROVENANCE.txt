@@ -1,0 +1,10 @@
+Package: serde_core 1.0.229
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/serde_core/1.0.229
+Source archive: https://crates.io/api/v1/crates/serde_core/1.0.229/download
+Repository: https://github.com/serde-rs/serde
+Published VCS commit: 7fc3b4c30c94f73a96ebd1553f2b090d928fc3a8
+Package authors: "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+    "David Tolnay <dtolnay@gmail.com>",
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

@@ -1,0 +1,9 @@
+Package: precomputed-hash 0.1.1
+Declared license expression: MIT
+Source crate: https://crates.io/crates/precomputed-hash/0.1.1
+Source archive: https://crates.io/api/v1/crates/precomputed-hash/0.1.1/download
+Repository: https://github.com/emilio/precomputed-hash
+Published VCS commit: 
+Package authors: "Emilio Cobos Ãlvarez <emilio@crisal.io>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

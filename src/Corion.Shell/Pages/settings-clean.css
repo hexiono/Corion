@@ -1,0 +1,67 @@
+/* Clean Settings try-out (2 Dec 2026). Quieter and tighter, in Corion's own colours:
+   a smaller page title, small section labels, compact rows with soft dividers, and controls only as wide as their text.
+   Every colour comes from the theme variables, so Charcoal, Black, Stone, Light, high contrast and the plain look all follow.
+   Loaded after the mods-*.css layers. To go back: delete this file and its <link> in settings.html. */
+
+/* Page title, intro and search. */
+.content { width: auto; max-width: 880px; padding-top: 40px; }
+/* Centred on the whole window like Chrome's settings, not on the space beside the sidebar.
+   The sidebar column is 268px, so the column's middle lands on the window's middle at 50vw - 268 - 440. Narrow windows: 0, beside the sidebar. */
+.shell > .content { margin-left: max(0px, calc(50vw - 708px)); margin-right: 0; }
+h1 { font-size: 28px; margin-bottom: 4px; }
+.intro { margin-bottom: 20px; font-size: 13px; }
+.settings-search-field { height: 42px; border-radius: 12px !important; }
+.settings-search-field input[type="search"] { height: 40px; font-size: 13.5px; }
+
+/* Section title ("General") and the small labels above each card ("Search", "Notices"). */
+h2 { margin: 30px 0 14px; font-size: 18px; }
+[role="tabpanel"] > h3, [role="tabpanel"] > section > h3, .settings-region > h3 {
+  margin: 26px 0 8px 2px; font-size: 13px; font-weight: 600; color: var(--plain-muted, var(--muted));
+}
+.settings-region { margin-top: 0; }
+
+/* Rows: compact, title over a short grey line, the control on the right sized to its content. */
+.group { margin-bottom: 16px; }
+.setting:not(.tile):not(.stacked) { grid-template-columns: minmax(0, 1fr) auto; gap: 24px; padding: 13px 18px; }
+.setting.stacked { padding: 14px 18px; }
+.setting-title { margin-bottom: 2px; font-size: 13.5px; }
+.description { font-size: 12px; line-height: 1.5; }
+.setting + .setting { border-top-color: color-mix(in srgb, var(--plain-edge, var(--edge)) 60%, transparent) !important; }
+.note { margin: -6px 2px 0; font-size: 12px; }
+/* Inside a stacked row the pull-up would run a note into the line or button above it. */
+.setting.stacked .note { margin: 4px 0 0; }
+.setting.stacked .actions + .note { margin-top: 8px; }
+.setting.stacked .note + .description { margin-top: 4px; }
+
+/* Controls on the right: dropdowns as small chips, no wider than they need. */
+.setting:not(.tile) > .control { display: flex; flex-direction: column; align-items: flex-end; justify-self: end; max-width: 280px; }
+.setting:not(.tile) > .control > select { width: 200px; }
+.setting:not(.tile) > .control > input[type="text"] { width: 240px; }
+.setting:not(.tile) > .control > .range-control { width: 230px; }
+.setting:not(.tile) > .control > .field-message { text-align: right; }
+.group select { min-height: 32px; padding: 0 30px 0 12px; font-size: 13px; border-radius: 8px !important;
+  border-color: var(--plain-edge, var(--control-edge)) !important; background-color: var(--plain-raised, var(--button)) !important; }
+.group select:hover:enabled { border-color: var(--plain-edge-strong, var(--muted)) !important; }
+
+/* Buttons and two-button switches a size smaller. */
+.group .button { min-height: 32px; padding: 5px 14px; font-size: 12.5px; }
+.seg .seg-btn { min-height: 28px; padding: 3px 13px; font-size: 12.5px; }
+
+/* Sidebar rows a little tighter. */
+.category { min-height: 36px; font-size: 13px; }
+
+/* Narrow windows and split view: one column again, control under its text. */
+@media (max-width: 790px) {
+  .setting:not(.tile):not(.stacked) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .setting:not(.tile) > .control { align-items: flex-start; justify-self: start; }
+  .setting:not(.tile) > .control > .field-message { text-align: left; }
+}
+
+/* Tool cards (Tools, Corion Mods, Shield, About): one compact line each, icon, text, then the buttons on the right,
+   instead of the buttons on a row of their own under an empty band. */
+.tiles { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.tiles .setting.tile { grid-template-columns: 38px minmax(0, 1fr) auto; align-items: center; gap: 0 14px; padding: 12px 14px; }
+.tile .description { min-height: 0; }
+.tile > .button, .tile > .actions { grid-column: 3; grid-row: 1; justify-self: end; margin-top: 0; }
+.tile > .actions { gap: 6px; flex-wrap: nowrap; }
+.tile .button { min-height: 30px; padding: 3px 14px; font-size: 12.5px; }

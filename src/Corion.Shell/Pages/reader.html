@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>/* Corion bridge: CefSharp.PostMessage when page processes run without .NET (PageScriptBridge.cs) */(()=>{if(window.CefSharp&&window.CefSharp.PostMessage)return;const q=[];let t=0;const flush=()=>{const f=window.__corionPost;if(typeof f!=='function')return false;while(q.length)f(q.shift());return true;};const post=m=>{q.push(JSON.stringify(m===undefined?null:m));if(!flush()&&!t)t=setInterval(()=>{if(flush()){clearInterval(t);t=0;}},20);};window.CefSharp=Object.assign(window.CefSharp||{},{PostMessage:post,postMessage:post});window.cefSharp=window.CefSharp;})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'; object-src 'none'">
+  <title>Corion Reader</title>
+  <style>
+    html,body { margin:0; background:#101010; color:#f5f5f5; font-family:Segoe UI,system-ui,sans-serif; }
+    * { box-sizing:border-box; }
+    header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:12px 20px; border-bottom:1px solid #333; background:#181818; }
+    .controls { display:flex; align-items:center; gap:4px; }
+    button,a { color:#f5f5f5; }
+    button { background:transparent; border:1px solid #333; border-radius:4px; min-height:32px; padding:4px 10px; font:inherit; cursor:pointer; }
+    button:hover { background:#282828; }
+    button:disabled { opacity:.4; cursor:default; }
+    :focus-visible { outline:1px solid #aaa; outline-offset:3px; }
+    main { max-width:var(--reader-width,740px); margin:40px auto; padding:0 24px 48px; overflow-wrap:anywhere; }
+    h1 { font-size:clamp(28px,4vw,40px); line-height:1.18; margin:0 0 16px; font-weight:650; }
+    #meta,#status { color:#aaa; font-size:14px; line-height:1.5; }
+    #meta { margin-bottom:32px; }
+    article { font:var(--reader-size,20px)/1.75 Georgia,Cambria,serif; }
+    article p { margin:0 0 1.2em; }
+    article h2 { font:600 1.3em/1.4 Segoe UI,system-ui,sans-serif; margin:1.7em 0 .7em; }
+    article .list { padding-left:20px; border-left:1px solid #555; }
+    blockquote { border-left:2px solid #777; margin:24px 0; padding-left:20px; color:#ccc; }
+    pre { font:14px/1.6 Consolas,monospace; white-space:pre-wrap; background:#181818; border:1px solid #333; padding:16px; }
+    .count { font-size:12px; color:#aaa; min-width:38px; text-align:center; }
+    header > div:first-child { display:flex; align-items:center; gap:12px; }
+    #original { max-width:45vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    @media(max-width:640px) { main { margin-top:24px; padding:0 16px 32px; } #original { max-width:80vw; } }
+  
+/* ===== UI preview round 7: installer style for Corion's built-in pages. Same tokens as Settings and Corion Setup. ===== */
+:root{color-scheme:dark}
+html{background:#0d0c0b}
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;min-height:100vh;
+  background:#121212 !important}
+html{background:#121212 !important}
+h1{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-weight:600 !important;letter-spacing:-.02em}
+h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif}
+button,select,input:not([type=checkbox]):not([type=radio]){border-radius:12px !important;border:1px solid rgba(255,255,255,.16) !important;background:rgba(255,255,255,.045) !important;color:#f5f5f5 !important;transition:background-color .15s,border-color .15s}
+button{min-height:38px;padding:8px 16px !important;cursor:pointer}
+button:hover:enabled{background:rgba(255,255,255,.1) !important;border-color:rgba(255,255,255,.32) !important}
+button.primary,#retry,#unlock{background:#f5f5f5 !important;color:#111 !important;border-color:#f5f5f5 !important;font-weight:600}
+button.primary:hover:enabled,#retry:hover,#unlock:hover:enabled{background:#fff !important}
+input:not([type=checkbox]):not([type=radio]),select{min-height:40px;padding:8px 14px !important;background:rgba(0,0,0,.35) !important}
+input:focus,select:focus{outline:none;border-color:rgba(255,255,255,.5) !important}
+:focus-visible{outline:2px solid rgba(255,255,255,.75) !important;outline-offset:3px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:8px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-track{background:transparent}
+.glass{background:#1a1a1a;border:1px solid rgba(255,255,255,.09);border-radius:16px}
+
+header{position:sticky;top:0;z-index:5;margin:12px auto 0;max-width:min(980px,calc(100% - 24px));border:1px solid rgba(255,255,255,.1) !important;border-radius:16px;background:#1a1a1a !important}
+.controls{gap:6px !important}
+.controls button{min-height:34px;padding:4px 12px !important}
+main{margin-top:48px !important}
+h1{font-size:clamp(30px,4vw,44px) !important;line-height:1.15}
+pre{border-radius:12px !important;background:rgba(0,0,0,.35) !important;border-color:rgba(255,255,255,.1) !important}
+blockquote{border-left-color:rgba(224,167,116,.7) !important}
+</style>
+</head>
+<body>
+  <header>
+    <div><strong>Corion Reader</strong> <button id="original" disabled>Open original article</button></div>
+    <div class="controls" aria-label="Reading preferences">
+      <button id="smaller" title="Smaller text" aria-label="Smaller text">A−</button>
+      <span id="size" class="count">20px</span>
+      <button id="larger" title="Larger text" aria-label="Larger text">A+</button>
+      <button id="width" title="Change reading width">Comfortable width</button>
+    </div>
+  </header>
+  <main><h1 id="title">Reader Mode</h1><p id="meta"></p><p id="status" role="status">Preparing readable article…</p><article id="article" aria-label="Readable article"></article></main>
+  <script>
+    'use strict';
+    const token = location.hash.slice(1);
+    const documentId = crypto.randomUUID();
+    const original = document.getElementById('original');
+    let sourceUrl = '', rendered = false, size = 20, wide = false;
+    try { const saved = JSON.parse(localStorage.getItem('corion-reader-preferences') || '{}');
+      if (Number.isInteger(saved.size) && saved.size >= 16 && saved.size <= 28) size=saved.size;
+      wide=saved.wide === true;
+    } catch {}
+    function preferences(save) {
+      document.documentElement.style.setProperty('--reader-size', size+'px');
+      document.documentElement.style.setProperty('--reader-width', wide?'920px':'740px');
+      document.getElementById('size').textContent=size+'px';
+      document.getElementById('width').textContent=wide?'Wide reading':'Comfortable width';
+      document.getElementById('smaller').disabled=size<=16;
+      document.getElementById('larger').disabled=size>=28;
+      if(save) try {localStorage.setItem('corion-reader-preferences', JSON.stringify({size,wide}));} catch {}
+    }
+    document.getElementById('smaller').onclick=()=>{size=Math.max(16,size-2);preferences(true);};
+    document.getElementById('larger').onclick=()=>{size=Math.min(28,size+2);preferences(true);};
+    document.getElementById('width').onclick=()=>{wide=!wide;preferences(true);};
+    preferences(false);
+    function post(type) { if(window.CefSharp) CefSharp.PostMessage({type,token,documentId}); }
+    original.onclick=()=>post('corion.reader.original');
+    window.corionReader = Object.freeze({documentId, render(data) {
+      if(rendered || !data || !Array.isArray(data.blocks) || data.blocks.length>800) return;
+      let url; try {url=new URL(data.sourceUrl);} catch {return;}
+      if(!['https:','http:'].includes(url.protocol)) return;
+      const fragment=document.createDocumentFragment(); let length=0;
+      for(const block of data.blocks) {
+        if(!block || typeof block.text!=='string' || !block.text || block.text.length>20000) return;
+        length+=block.text.length; if(length>300000) return;
+        const tag={heading:'h2',paragraph:'p',list:'p',quote:'blockquote',code:'pre'}[block.kind]; if(!tag) return;
+        const node=document.createElement(tag);node.textContent=block.text;
+        if(block.kind==='list') node.className='list'; fragment.append(node);
+      }
+      sourceUrl=url.href; rendered=true;
+      document.getElementById('title').textContent=String(data.title||'Article').slice(0,512);
+      document.title=String(data.title||'Article').slice(0,512)+' — Reader';
+      document.getElementById('meta').textContent=[data.byline,data.siteName||url.hostname].filter(Boolean).map(x=>String(x).slice(0,512)).join(' · ');
+      document.getElementById('article').replaceChildren(fragment);
+      original.disabled=false;original.title=sourceUrl;
+      document.getElementById('status').hidden=true;
+    }});
+    post('corion.reader.ready');
+    // A missing/expired in-memory payload remains a readable explanation.
+    setTimeout(()=>{if(!rendered)document.getElementById('status').textContent='This Reader snapshot is no longer available. Open the original article and request Reader Mode again.';},5000);
+  </script>
+</body>
+</html>

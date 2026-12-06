@@ -1,0 +1,10 @@
+Package: proc-macro2 1.0.107
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/proc-macro2/1.0.107
+Source archive: https://crates.io/api/v1/crates/proc-macro2/1.0.107/download
+Repository: https://github.com/dtolnay/proc-macro2
+Published VCS commit: ed8a5497669cd63db33bf24646f261b012bbbc4a
+Package authors: "David Tolnay <dtolnay@gmail.com>",
+    "Alex Crichton <alex@alexcrichton.com>",
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

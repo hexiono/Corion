@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Corion public release-information feed",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "channel",
+    "appVersion",
+    "displayName",
+    "publishedUtc",
+    "releaseNotes",
+    "artifacts"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "channel": {
+      "enum": [
+        "stable",
+        "development"
+      ]
+    },
+    "appVersion": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000,
+      "multipleOf": 0.01
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "publishedUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "releaseNotes": {
+      "type": "string",
+      "maxLength": 32000
+    },
+    "artifacts": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "os",
+          "architecture",
+          "kind",
+          "version",
+          "url",
+          "byteLength",
+          "sha256"
+        ],
+        "properties": {
+          "os": {
+            "const": "windows"
+          },
+          "architecture": {
+            "const": "x64"
+          },
+          "kind": {
+            "enum": [
+              "installer",
+              "portable"
+            ]
+          },
+          "version": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000,
+            "multipleOf": 0.01
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048,
+            "pattern": "^https://"
+          },
+          "byteLength": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4294967296
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

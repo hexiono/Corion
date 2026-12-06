@@ -1,0 +1,10 @@
+Package: serde_json 1.0.151
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/serde_json/1.0.151
+Source archive: https://crates.io/api/v1/crates/serde_json/1.0.151/download
+Repository: https://github.com/serde-rs/json
+Published VCS commit: de8500740cdcabffb9734f503e4889def823cf10
+Package authors: "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+    "David Tolnay <dtolnay@gmail.com>",
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

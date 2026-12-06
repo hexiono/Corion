@@ -1,0 +1,9 @@
+Package: idna 1.1.0
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/idna/1.1.0
+Source archive: https://crates.io/api/v1/crates/idna/1.1.0/download
+Repository: https://github.com/servo/rust-url/
+Published VCS commit: 91377f48bf35011d042aa5abef9e7f2a0a625aaa
+Package authors: "The rust-url developers"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

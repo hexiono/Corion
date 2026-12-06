@@ -1,0 +1,9 @@
+Package: dtoa 1.0.11
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/dtoa/1.0.11
+Source archive: https://crates.io/api/v1/crates/dtoa/1.0.11/download
+Repository: https://github.com/dtolnay/dtoa
+Published VCS commit: 4c30faa2d91f167d7c343d13ebc9d30730456d56
+Package authors: "David Tolnay <dtolnay@gmail.com>"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

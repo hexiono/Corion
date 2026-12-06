@@ -1,0 +1,9 @@
+Package: smallvec 1.16.2
+Declared license expression: MIT OR Apache-2.0
+Source crate: https://crates.io/crates/smallvec/1.16.2
+Source archive: https://crates.io/api/v1/crates/smallvec/1.16.2/download
+Repository: https://github.com/servo/rust-smallvec
+Published VCS commit: ccf5fc71044d491c46a3d79e7ed53948e6da1590
+Package authors: "The Servo Project Developers"
+
+All bundled upstream license, notice and copyright files are reproduced without changes; only their destination filenames receive a .txt suffix for distribution.

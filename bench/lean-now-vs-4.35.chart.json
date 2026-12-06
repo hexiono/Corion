@@ -1,0 +1,81 @@
+{
+ "title": "Corion 5.0-Chromium: lean 4.35 so far",
+ "subtitle": "Test PC, 25 Nov 2026, whole browser, one tab, default settings (not Ultra)",
+ "versions": [
+  "4.35",
+  "5.0-Rust",
+  "Lean phase 1",
+  "Lean now",
+  "Lean + SW WPF"
+ ],
+ "metrics": [
+  {
+   "title": "Reddit r/rust: RAM owned",
+   "unit": "MB",
+   "better": "lower",
+   "values": {
+    "4.35": 811,
+    "5.0-Rust": 566,
+    "Lean phase 1": 690,
+    "Lean now": 645,
+    "Lean + SW WPF": 534
+   }
+  },
+  {
+   "title": "Reddit r/rust: RAM in use",
+   "unit": "MB",
+   "better": "lower",
+   "values": {
+    "4.35": 977,
+    "5.0-Rust": 490,
+    "Lean phase 1": 857,
+    "Lean now": 834,
+    "Lean + SW WPF": 793
+   }
+  },
+  {
+   "title": "Start page: RAM owned",
+   "unit": "MB",
+   "better": "lower",
+   "values": {
+    "4.35": 676,
+    "5.0-Rust": 409,
+    "Lean phase 1": 537,
+    "Lean now": 576,
+    "Lean + SW WPF": 437
+   }
+  },
+  {
+   "title": "Start page: RAM in use",
+   "unit": "MB",
+   "better": "lower",
+   "values": {
+    "4.35": 787,
+    "5.0-Rust": 255,
+    "Lean phase 1": 668,
+    "Lean now": 668,
+    "Lean + SW WPF": 620
+   }
+  },
+  {
+   "title": "Reddit r/rust: processes",
+   "unit": "processes",
+   "better": "lower",
+   "values": {
+    "4.35": 7,
+    "5.0-Rust": 1,
+    "Lean phase 1": 5,
+    "Lean now": 5,
+    "Lean + SW WPF": 5
+   },
+   "suffix": "",
+   "word": "fewer"
+  }
+ ],
+ "note": [
+  "Average of 2 runs each. Lean now = phase 1 switches + GC settings + lazy Mods sound player + tab freezing.",
+  "Lean + SW WPF = same build with CORION_WPF_RENDER=software (test switch, not on by default).",
+  "RAM in use counts Chromium's shared code once per process; RAM owned does not.",
+  "Idle CPU left out: Reddit swings run to run. Back to back (2 runs each): 4.35 1.03%, lean 1.00%; Corion's own main process is 0.05-0.07%."
+ ]
+}
