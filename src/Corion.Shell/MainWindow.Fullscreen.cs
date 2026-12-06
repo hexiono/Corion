@@ -92,18 +92,6 @@ public partial class MainWindow
 
     private void RestoreShell(nint handle)
     {
-        isFullscreen = false;
-        // Rows, tab strip and toolbar come back in the chosen layout (classic, dynamic, compact, vertical, frameless).
-        // Leaving a video's full screen (6 Dec 2026): rows before the window's place. Placed first, the page had already
-        // moved down while WPF (drawing in software) still had to draw the rows: a grey, then black, band for ~0.5 s.
-        ApplyBrowserLayout(force: true);
-        ApplyVerticalSidebarVisibility();
-        RefreshWorkspaceViews();
-        RefreshBookmarksBar();
-        UpdateSidePeekWatch();
-        UpdateLayout();
-        // Again right before the move: without it, Windows' own blue title bar showed over the rows for ~0.2 s.
-        SuppressWindowAnimations(handle);
         // Position first, then the frame: restoring the style first made WPF size the window to its old
         // restored size for a frame before it maximized again (looked broken when leaving F11).
         NativeWindowBounds.RestorePlacement(handle, savedPlacement);
@@ -112,6 +100,13 @@ public partial class MainWindow
         WindowStyle = savedWindowStyle;
         ResizeMode = savedResizeMode;
         ShellFrame.BorderThickness = new Thickness(1);
+        isFullscreen = false;
+        // Rows, tab strip and toolbar come back in the chosen layout (classic, dynamic, compact, vertical, frameless).
+        ApplyBrowserLayout(force: true);
+        ApplyVerticalSidebarVisibility();
+        RefreshWorkspaceViews();
+        RefreshBookmarksBar();
+        UpdateSidePeekWatch();
         UpdateLayout(); // page sized to the restored window at once
         SetWindowsFrameEdge(handle, fullscreen: false);
     }
