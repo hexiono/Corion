@@ -17,9 +17,7 @@
 
 ---
 
-> **Corion 5.0 is coming.** This page is the home of Corion's source code. The code, the installer and the
-> release notes land here on release day, all of it under the GPL-3.0. Until then: watch the trailer, read
-> what's coming, and hit **Watch → Custom → Releases** to hear the moment it drops.
+> **Corion 5.0 is out.** [Download the installer](https://github.com/hexiono/Corion/releases/latest) (Windows 10 and 11, 64-bit). The source code is right here, under the GPL-3.0. The installer isn't code-signed yet, so Windows SmartScreen may warn you: choose **More info → Run anyway**.
 
 ## The trailer
 
