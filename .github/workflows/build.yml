@@ -7,8 +7,8 @@ name: Build Corion
 # - Run by hand (Actions > Build Corion > Run workflow) or on a tag v*: also builds the installer and keeps it
 #   as the artifact corion-installer. A tag makes a draft release with it; nothing is published by itself.
 #
-# MP4 (H.264/AAC): with the repository secret CORION_CEF_TOKEN (a token that can read hexiono/corion-cef's
-# Actions artifacts), the installer gets the codec CEF built there; without it, the official CEF (no MP4).
+# MP4 (H.264/AAC): the installer gets the codec CEF built by the public hexiono/corion-cef, downloaded with
+# the run's own token (or the CORION_CEF_TOKEN secret if set).
 
 on:
   push:
@@ -73,10 +73,10 @@ jobs:
         if: env.INSTALLER == 'true'
         shell: pwsh
         env:
-          GH_TOKEN: ${{ secrets.CORION_CEF_TOKEN }}
+          # hexiono/corion-cef is public: the run's own token can download its build (a CORION_CEF_TOKEN secret still wins).
+          GH_TOKEN: ${{ secrets.CORION_CEF_TOKEN || github.token }}
         run: |
           if (-not (Test-Path tools\get-mp4-cef.ps1)) { Write-Host 'No tools\get-mp4-cef.ps1: the installer keeps the official CEF (no MP4).'; exit 0 }
-          if (-not $env:GH_TOKEN) { Write-Host 'No CORION_CEF_TOKEN: the installer keeps the official CEF (no MP4).'; exit 0 }
           .\tools\get-mp4-cef.ps1
 
       - name: Installer
