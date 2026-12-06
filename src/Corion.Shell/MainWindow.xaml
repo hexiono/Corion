@@ -670,7 +670,7 @@
                     </StackPanel>
                 </Grid>
             </Border>
-            <Border x:Name="NavigationToolbar" Grid.Row="1" BorderBrush="{DynamicResource ChromeDivider}" BorderThickness="0,0,0,1" chrome:WindowChrome.IsHitTestVisibleInChrome="True">
+            <Border x:Name="NavigationToolbar" Grid.Row="1" Background="{DynamicResource ChromeSelectedTab}" BorderBrush="{DynamicResource ChromeDivider}" BorderThickness="0,0,0,1" chrome:WindowChrome.IsHitTestVisibleInChrome="True">
                 <Grid Margin="8,5,8,5">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="34" /><ColumnDefinition Width="34" /><ColumnDefinition Width="34" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                     <Button x:Name="BackButton" Click="NavigateBack" PreviewMouseRightButtonUp="ShowBackHistory" PreviewMouseLeftButtonDown="BeginHistoryHold" PreviewMouseLeftButtonUp="EndHistoryHold" Style="{StaticResource ToolbarButton}" ToolTip="Back" AutomationProperties.Name="Back"><Path Data="{StaticResource BackGlyph}" Style="{StaticResource Glyph}" /></Button>
@@ -695,8 +695,8 @@
                                   Style="{StaticResource Glyph}" Stroke="{DynamicResource ChromeText}"
                                   Fill="Transparent" Width="16" Height="16" />
                         </Button>
-                        <Border x:Name="AddressSurface" Grid.Column="3" Height="28"
-                                VerticalAlignment="Center" Background="{DynamicResource ChromeHover}"
+                        <Border x:Name="AddressSurface" Grid.Column="3" Height="32"
+                                VerticalAlignment="Center" Background="{DynamicResource ChromeInput}"
                                 BorderThickness="1" CornerRadius="{DynamicResource ChromeAddressCornerRadius}"
                                 chrome:WindowChrome.IsHitTestVisibleInChrome="True"
                                 PreviewMouseDown="FocusAddressOnClick" PreviewMouseUp="CompleteAddressClick">
@@ -722,7 +722,7 @@
                                     <ColumnDefinition Width="9" />
                                     <ColumnDefinition Width="34" />
                                 </Grid.ColumnDefinitions>
-                                <Button Click="OpenPermissionsFromAddress" Height="24" Margin="2,0,0,0" HorizontalAlignment="Left" Style="{StaticResource AddressEndButton}" ToolTip="Website permissions" AutomationProperties.Name="Website permissions" chrome:WindowChrome.IsHitTestVisibleInChrome="True">
+                                <Button Click="OpenPermissionsFromAddress" Height="28" Margin="2,0,0,0" HorizontalAlignment="Left" Style="{StaticResource AddressEndButton}" ToolTip="Website permissions" AutomationProperties.Name="Website permissions" chrome:WindowChrome.IsHitTestVisibleInChrome="True">
                                     <Image x:Name="AddressLogo" Source="/assets/brand/corion-mark.png" Width="16" Height="16" Opacity="0.85" ToolTip="Corion Internal" />
                                 </Button>
                                 <Grid Grid.Column="1" ClipToBounds="True">
@@ -736,7 +736,7 @@
                                     </Border>
                                     <TextBox x:Name="AddressBar" Background="Transparent"
                                              Foreground="{DynamicResource ChromeText}" CaretBrush="{DynamicResource ChromeText}"
-                                             BorderThickness="0" Padding="4,0" FontSize="13"
+                                             BorderThickness="0" Padding="4,0" FontSize="14"
                                              VerticalContentAlignment="Center" Focusable="True"
                                              IsReadOnly="False" IsHitTestVisible="True" MaxLength="2048"
                                              chrome:WindowChrome.IsHitTestVisibleInChrome="True"
@@ -749,7 +749,7 @@
                                         <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed" /><Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=AddressBar}" Value=""><Setter Property="Visibility" Value="Visible" /></DataTrigger></Style.Triggers></Style></TextBlock.Style>
                                     </TextBlock>
                                 </Grid>
-                                <Button x:Name="ZoomButton" Grid.Column="2" Height="24"
+                                <Button x:Name="ZoomButton" Grid.Column="2" Height="28"
                                         Click="OpenZoomPopover" Style="{StaticResource AddressEndButton}"
                                         ToolTip="Page zoom" AutomationProperties.Name="Page zoom"
                                         chrome:WindowChrome.IsHitTestVisibleInChrome="True">
@@ -757,7 +757,7 @@
                                 </Button>
                                 <Border Grid.Column="3" Width="1" Height="16" Background="{DynamicResource ChromeDivider}"
                                         VerticalAlignment="Center" IsHitTestVisible="False" />
-                                <Button x:Name="ProtectionButton" Grid.Column="4" Height="24" Margin="0,0,2,0" HorizontalAlignment="Right"
+                                <Button x:Name="ProtectionButton" Grid.Column="4" Height="28" Margin="0,0,2,0" HorizontalAlignment="Right"
                                         Style="{StaticResource AddressEndButton}" Click="OpenProtectionPopover"
                                         AutomationProperties.Name="Corion Shield"
                                         chrome:WindowChrome.IsHitTestVisibleInChrome="True">
