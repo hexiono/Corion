@@ -553,9 +553,12 @@
           <div class="setting"><div><span class="setting-title">Favourites bar</span><p class="description">The row of bookmarks below the address bar.</p></div><div class="seg-cell"><div class="seg" role="group" aria-label="Favourites bar" data-seg="bookmarksBarMode"><button class="seg-btn" type="button" data-value="always" disabled>Always</button><button class="seg-btn" type="button" data-value="new-tab" disabled>New tab</button><button class="seg-btn" type="button" data-value="hidden" disabled>Never</button></div><input type="hidden" id="bookmarksBarMode" data-key="bookmarksBarMode" value="always" disabled><p class="field-message" id="bookmarksBarMode-message" aria-live="polite"></p></div></div>
           <div class="setting" id="peek-row"><div><span class="setting-title" data-new="look">Side peek</span><p class="description">Move the pointer to the window's edge and your tabs slide over the page, even over a full screen video.</p><button class="button study-tool try-it" data-tool="peek" type="button" disabled>Show me</button></div><div class="seg-cell"><div class="seg" role="group" aria-label="Side peek" data-seg="sidePeek"><button class="seg-btn" type="button" data-value="off" disabled>Off</button><button class="seg-btn" type="button" data-value="fullscreen" disabled>Full screen</button><button class="seg-btn" type="button" data-value="always" disabled>Always</button></div><input type="hidden" id="sidePeek" data-key="sidePeek" value="fullscreen" disabled><p class="field-message" id="sidePeek-message" aria-live="polite"></p></div></div>
         </div>
-        <h3>Day / night cycle</h3>
+        <h3>Shortcuts</h3>
         <div class="group">
           <div class="setting"><div><label class="setting-title" for="autoHomeShortcuts-switch">Fill shortcuts with sites you visit</label><p class="description">Two pages of shortcuts on the start page, most visited first. Lock a site from its menu to keep it in place.</p></div><div class="switch-control"><input type="checkbox" id="autoHomeShortcuts-switch" data-mirror="autoHomeShortcuts" disabled><input type="hidden" id="autoHomeShortcuts" data-key="autoHomeShortcuts" value="true" disabled><p class="field-message" id="autoHomeShortcuts-message" aria-live="polite"></p></div></div>
+        </div>
+        <h3>Day / night cycle</h3>
+        <div class="group">
           <div class="setting"><div><label class="setting-title" for="homeSky-switch">Day / night cycle</label><p class="description">Light on the start page's cave painting, with a painted sun or moon.</p></div><div class="switch-control"><input type="checkbox" id="homeSky-switch" data-mirror="homeSky" disabled><input type="hidden" id="homeSky" data-key="homeSky" value="false" disabled><p class="field-message" id="homeSky-message" aria-live="polite"></p></div></div>
           <div class="setting" id="daynight-row"><div><span class="setting-title">Time of day</span><p class="description" id="daynight-says">Auto follows your clock.</p></div><div class="seg-cell"><div class="seg sky-seg" role="group" aria-label="Time of day" data-seg="dayNight">
             <button class="seg-btn" type="button" data-value="day" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100"/></svg>Day</button>
@@ -1511,7 +1514,9 @@
         if (loginsChanged || (isReply && request.type === 'corion.settings.get')) renderLogins();
         if (isReply && !error && (request.type === 'corion.settings.taskbar.add' || request.type === 'corion.settings.taskbar.edit')) resetFavouriteForm();
         if (favouritesChanged || (isReply && request.type === 'corion.settings.get')) renderFavourites();
-        if (notice) { $('clear-message').textContent = notice; lastStatus = notice; }
+        // Every host notice used to land under Shield > Clear browsing data ("Saved", "Calculator opened"...). Only a
+        // clear reply writes there now (below); other notices show in the page's status line.
+        if (notice) lastStatus = notice;
         if (isReply && request.type === 'corion.settings.set') {
           if (error) fieldErrors.set(request.key, error);
           else fieldErrors.delete(request.key);
