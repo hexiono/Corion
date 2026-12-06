@@ -112,6 +112,10 @@ public partial class MainWindow
             brush.Freeze();
             Resources[keys[index]] = brush;
         }
+        // The toolbar is the selected tab's colour; in the light theme that and ChromeInput are both white, so the
+        // address field disappeared. Light uses the window grey for it, as Chrome does; the dark themes keep ChromeInput.
+        var lightFields = preferences.ThemePreset == "light" && !IsPrivateWindow && !SystemParameters.HighContrast;
+        Resources["ChromeAddressField"] = Resources[lightFields ? "ChromeBackground" : "ChromeInput"];
 
         // Burn orange for menu text: the pale tone cannot be read on the light menu.
         var burnText = new SolidColorBrush((Color)ColorConverter.ConvertFromString(
