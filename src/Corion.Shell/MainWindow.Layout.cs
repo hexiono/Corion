@@ -103,6 +103,17 @@ public partial class MainWindow
         _ => (42, 42)
     };
 
+    private bool addressWidthWatched, centeredAddress;
+    private const double AddressBarMaxWidth = 900;
+    /// <summary>The address bar stops at a comfortable width, next to the buttons on its left (like Brave), instead of running to the right-hand icons.</summary>
+    private void FitAddressWidth()
+    {
+        if (centeredAddress || AddressSurface.Parent is not Grid row) { AddressSurface.HorizontalAlignment = HorizontalAlignment.Stretch; AddressSurface.Width = double.NaN; return; }
+        var available = row.ColumnDefinitions[Grid.GetColumn(AddressSurface)].ActualWidth;
+        AddressSurface.HorizontalAlignment = HorizontalAlignment.Left;
+        AddressSurface.Width = available > 0 ? Math.Min(available, AddressBarMaxWidth) : double.NaN;
+    }
+
     private void ApplyBrowserLayout(bool force = false)
     {
         if (!Dispatcher.CheckAccess()) { QueueUi(() => ApplyBrowserLayout(force)); return; }
@@ -116,8 +127,10 @@ public partial class MainWindow
         appliedBrowserLayout = layout;
         UpdateAddressText();
         UpdateAddressProgress();
-        AddressSurface.HorizontalAlignment = HorizontalAlignment.Stretch;
         AddressSurface.MaxWidth = preferences.CenteredAddressBar ? 720 : double.PositiveInfinity;
+        centeredAddress = preferences.CenteredAddressBar;
+        if (!addressWidthWatched && AddressSurface.Parent is Grid addressRow) { addressWidthWatched = true; addressRow.SizeChanged += (_, _) => FitAddressWidth(); }
+        FitAddressWidth();
         UpdateFramelessTimer();
         UpdateSidePeekWatch();
         RefreshWorkspaceViews();
