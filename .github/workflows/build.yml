@@ -1,7 +1,7 @@
 name: Build Corion
 
 # Builds Corion and its Windows installer from this repository's source on GitHub's own runners, so every
-# installer can be traced back to a commit (code signing through SignPath requires that).
+# installer can be traced back to a commit and checked against its SHA-256.
 #
 # - Every push and pull request to main: build and run the quick checks.
 # - Run by hand (Actions > Build Corion > Run workflow) or on a tag v*: also builds the installer and keeps it
