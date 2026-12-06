@@ -51,7 +51,8 @@ around three promises:
 | Feature | What it does |
 |---|---|
 | **AI Hunting** | Bring your own AI agent: Ollama or LM Studio on your PC, your own server, or a key from 14 providers. Ask about the page you're on, or let it search, open sites and play videos for you. It asks before it sends, buys or deletes anything. |
-| **Lighter and faster** | The window is on screen in 0.11 s. Idle tabs give memory back, background tabs rest, and Shield no longer holds a page up while it gets ready. |
+| **Lighter and faster** | The least memory of five browsers on our test PC: 112 MB in use where Chrome used 845. Idle tabs give memory back, background tabs rest, and Shield no longer holds a page up while it gets ready. |
+| **MP4 plays** | H.264, AAC and HEVC video works on Twitch, Instagram, X, Reddit, Dailymotion, YouTube and plain .mp4 links, with our own [CEF build](https://github.com/hexiono/corion-cef). |
 | **A whole new look** | New ≡ menu, Corion's own right-click menus, a searchable Settings page, redrawn dialogs and tab previews. Plain, calm, round corners. |
 | **Shield everywhere** | Ad and tracker blocking on Google, Bing, Brave Search, DuckDuckGo and the rest, with totals for today, this week and all time. A Rust engine with 25 filter lists, refreshed daily. |
 | **Payment cards** | An encrypted card vault (AES-256) that opens only with the lock you choose, Windows Hello included. The security code is never kept. |
@@ -65,27 +66,38 @@ The full list is in [docs/FEATURES.md](docs/FEATURES.md).
 ## Screenshots
 
 <p align="center">
-  <img src="media/screenshots/c5-start.webp" alt="Corion 5.0 start page with cave art, Shield bar and shortcuts" width="80%">
+  <img src="media/screenshots/c5-start-day.webp" alt="Corion 5.0 start page: CORION with the cave horse inside the letters, quick links, search and Shield" width="80%">
 </p>
 <p align="center">
-  <img src="media/screenshots/c5-settings.webp" alt="Corion 5.0 Settings with search" width="49%">
-  <img src="media/screenshots/c5-setup.webp" alt="Corion setup: pick your engine" width="49%">
+  <img src="media/screenshots/c5-split.webp" alt="Split view: two Wikipedia pages side by side" width="49%">
+  <img src="media/screenshots/c5-settings.webp" alt="Corion 5.0 Settings" width="49%">
+</p>
+<p align="center">
+  <img src="media/screenshots/c5-ai-connect.webp" alt="AI Hunting: connect Ollama, LM Studio or an API key" width="49%">
+  <img src="media/screenshots/c5-shield-set.webp" alt="Shield settings: the caveman hunting, blocked counts and filter lists" width="49%">
+</p>
+<p align="center">
+  <img src="media/screenshots/c5-private.webp" alt="A private window" width="49%">
+  <img src="media/screenshots/c5-appearance.webp" alt="Appearance: wallpapers and where your tabs live" width="49%">
 </p>
 
 ## The numbers
 
-Measured on our test PC on 26 November 2026 with a 5.0 development build, Reddit with one tab.
+Five browsers on the same fixed test page, same PC, one window each. Measured 27 November 2026 with a 5.0 build,
+median of 2 runs. Lower is better.
 
-| | Corion 4.35 | **Corion 5.0** | Chrome |
-|---|---:|---:|---:|
-| Window on screen after launch | 2.35 s | **0.11 s** | 0.85 s |
-| Reddit, memory in Task Manager | 794 MB | **500 MB** | 495 MB |
-| Wikipedia, server reply | 6,055 ms | **50 ms** | 39 ms |
-| A tab you're reading, sitting idle | ~180 MB | **75 MB** | – |
+| | **Corion 5.0** | Brave | Chrome | Helium | Firefox |
+|---|---:|---:|---:|---:|---:|
+| Memory in use (Task Manager) | **112 MB** | 718 MB | 845 MB | 871 MB | 1,211 MB |
+| Memory the browser owns | **374 MB** | 508 MB | 468 MB | 554 MB | 881 MB |
+| CPU while minimized | **0.18%** | 0.20% | 0.29% | 0.47% | 0.40% |
+| Window on screen | 381 ms | 405 ms | 550 ms | 565 ms | **348 ms** |
+| Page ready | 2,789 ms | **995 ms** | 1,276 ms | 1,297 ms | 2,619 ms |
 
-The 0.11 s is a picture of your last window; the live page takes over at about 1.7 s. Chrome still owns less
-memory than Corion (216 vs 386 MB), and that's the next thing we're going after. Every number
-comes from a benchmark; when we don't know yet, we say so. Details in [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+Corion used the least memory and the least CPU of all five. Page ready is the one we still lose: two days later
+it was down to 1,907 ms (Chrome 1,026), and closing that gap is next. At start-up the BBC now loads in 1,085 ms
+in Corion and 2,415 ms in Chrome. Every number comes from a benchmark; when we don't know yet, we say so.
+Details in [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
 ## Open source
 
@@ -95,7 +107,7 @@ Anything you ship from it has to stay open too. See [LICENSE](LICENSE).
 The name **Corion**, the caveman logo and the Coritex Network name are trademarks of Coritex Network and are not
 covered by the GPL: a fork is welcome, under its own name.
 
-When the code lands: [how to build Corion](docs/BUILDING.md) · [how to contribute](docs/CONTRIBUTING.md) ·
+Build it yourself: [how to build Corion](docs/BUILDING.md) · [how to contribute](docs/CONTRIBUTING.md) ·
 [reporting a security issue](docs/SECURITY.md)
 
 ## Two engines, one Corion

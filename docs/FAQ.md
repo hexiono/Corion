@@ -1,8 +1,8 @@
 # FAQ
 
-**When does Corion 5.0 come out?**
-Soon. Watch this repository (Watch → Custom → Releases) or join the [Discord](https://discord.gg/rkgWMrTamV)
-to hear first.
+**Where do I get Corion 5.0?**
+From this repository's [Releases](https://github.com/hexiono/Corion/releases/latest) or
+[corion.space](https://corion.space/download.html). Both have the same installer; check its SHA-256.
 
 **Is it free?**
 Yes. No price, no account, no usage stats. The code is open source under GPL-3.0.
@@ -23,8 +23,11 @@ send them, as in any browser.
 No. It works with a model running on your own PC (Ollama or LM Studio), your own server, or a key you bring
 from one of 14 providers. It's off until you connect something.
 
+**Do MP4 videos play?**
+Yes, from 5.0: H.264, AAC and HEVC work on Twitch, Instagram, X, Reddit, Dailymotion, YouTube and plain .mp4 links.
+
 **Will Netflix and Spotify play?**
-No. Protected video needs a Widevine licence that only Google gives out. Corion shows a bar that opens those
+No. Protected video (Netflix, Spotify, Disney+, Vimeo) needs a Widevine licence that only Google gives out. Corion shows a bar that opens those
 sites in Brave, Edge or another browser you choose.
 
 **Why a caveman?**

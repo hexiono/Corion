@@ -1,7 +1,5 @@
 # Building Corion
 
-> The source arrives with the 5.0 release. This is how it builds.
-
 ## What you need
 
 - Windows 10 or 11, x64.

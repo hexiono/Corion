@@ -5,6 +5,9 @@ Everything new in Corion 5.0, "The new age", since 4.35. Short version on the [f
 ## New in 5.0
 
 - The new age: History as a timeline, address suggestions in groups (open tabs, bookmarks, !notes), new tabs, a plain find bar, new permission windows, small notices and a darker private window.
+- Open source: the whole browser is in this repository, under the GPL-3.0.
+- MP4 plays: H.264, AAC and HEVC video on Twitch, Instagram, X, Reddit, Dailymotion, YouTube and plain .mp4 links.
+- Shield also removes YouTube ads from videos embedded on other sites (Reddit and the like).
 - AI Hunting: ask your own AI agent, let it read or act on a page, with 14 providers and past chats.
 - Payment cards: an encrypted vault with password, letter password, computer password or Windows Hello, plus an authenticator code.
 - A caveman friend with real throwing physics, and a menu of his own.
@@ -51,7 +54,7 @@ Everything new in Corion 5.0, "The new age", since 4.35. Short version on the [f
 We'd rather tell you now than have you find out.
 
 - Windows release: the installer is not signed yet. Corion Updater checks corion.space; live signed automatic delivery and final legal clearance remain deployment gates. Native Chromium logs are separate from the bounded managed log.
-- Protected video (Netflix, Spotify, Disney+ and others) and MP4 video need a licensed Chromium; Corion offers to open those sites in Brave or Edge.
+- Protected video (Netflix, Spotify, Disney+, Vimeo) needs DRM, which Corion doesn't have; Corion offers to open those sites in Brave or Edge.
 - Translation opens Google Translate in a new tab after confirmation; it is online and provider/region dependent. Offline reading saves extracted text, not a complete interactive website. Workspaces omit private, local and authentication pages; notes remain in the profile. Performance modes, including Ultra Optimisation, sleep tabs but do not impose hard CPU limits.
 - Shield preparation has a bounded timeout and continues navigation if the renderer is unavailable. Changing third-party ads, including YouTube variants, can still require upstream filter changes; this build does not promise all ads are blocked.
 - Reminder alerts run while Corion is open and catch up after restart; this build does not install a background service.
