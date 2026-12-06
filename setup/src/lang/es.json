@@ -96,5 +96,9 @@
   "repairfail.title": "La reparación no terminó",
   "repairfail.body": "El instalador no pudo reponer todos los archivos. No se ha quitado nada, así que Corion funciona como antes. Inténtalo de nuevo o reinstálalo desde corion.space.",
   "repairfail.retry": "Reintentar",
-  "repairfail.close": "Atrás"
+  "repairfail.close": "Atrás",
+  "options.updates": "Buscar actualizaciones automáticamente",
+  "options.updateshint": "Consulta corion.space cada pocas horas. Puedes cambiarlo luego en Corion.",
+  "options.privacy": "Sin cuenta y sin rastreo. AI Hunting sigue apagado hasta que conectes tu propia IA.",
+  "options.privacylink": "Política de privacidad"
 }

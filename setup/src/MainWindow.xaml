@@ -280,15 +280,26 @@
                                 <CheckBox x:Name="DefaultSwitch" Style="{StaticResource Switch}" Content="{DynamicResource s.options.default}"/>
                                 <TextBlock Text="{DynamicResource s.options.defaulthint}" Style="{StaticResource Small}" Margin="52,3,0,0"/>
                             </StackPanel>
+                            <StackPanel x:Name="UpdatesRow" Margin="0,14,0,0">
+                                <CheckBox x:Name="UpdatesSwitch" Style="{StaticResource Switch}" Content="{DynamicResource s.options.updates}" IsChecked="True"/>
+                                <TextBlock Text="{DynamicResource s.options.updateshint}" Style="{StaticResource Small}" Margin="52,3,0,0"/>
+                            </StackPanel>
                             <Rectangle x:Name="ImportLine" Height="1" Fill="{StaticResource Hairline}" Margin="0,18,0,14"/>
                             <TextBlock x:Name="ImportLabel" Text="{DynamicResource s.options.import}" Style="{StaticResource Label}"/>
                             <WrapPanel x:Name="ImportChips" Margin="0,10,0,0"/>
                             <TextBlock x:Name="ImportNone" Text="{DynamicResource s.options.importnone}" Style="{StaticResource Small}" Margin="0,10,0,0" Visibility="Collapsed"/>
                         </StackPanel>
-                        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
-                            <Button Style="{StaticResource Secondary}" Content="{DynamicResource s.back}" Click="OnBackToEngine" Margin="0,0,12,0"/>
-                            <Button x:Name="InstallButton" Style="{StaticResource Primary}" Content="{DynamicResource s.options.install}" Click="OnInstall"/>
-                        </StackPanel>
+                        <DockPanel Grid.Row="2" LastChildFill="True">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Style="{StaticResource Secondary}" Content="{DynamicResource s.back}" Click="OnBackToEngine" Margin="0,0,12,0"/>
+                                <Button x:Name="InstallButton" Style="{StaticResource Primary}" Content="{DynamicResource s.options.install}" Click="OnInstall"/>
+                            </StackPanel>
+                            <!-- What Corion sends, and the privacy policy, before anything is installed. -->
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,20,0">
+                                <TextBlock Text="{DynamicResource s.options.privacy}" Style="{StaticResource Small}" TextWrapping="Wrap"/>
+                                <Button Style="{StaticResource Link}" Content="{DynamicResource s.options.privacylink}" Click="OnPrivacy" HorizontalAlignment="Left" FontSize="12.5" Margin="-4,2,0,0"/>
+                            </StackPanel>
+                        </DockPanel>
                     </Grid>
 
                     <!-- ================= Progress ================= -->

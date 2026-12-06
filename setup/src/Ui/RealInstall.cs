@@ -89,7 +89,7 @@ public partial class MainWindow
         EngineResult result;
         try { result = await _engine.InstallAsync(folder, desktop, startMenu); }
         catch (Exception ex) { result = new EngineResult { ExitCode = 1, Reason = ex.Message }; }
-        if (result.Succeeded) { if (job == Job.Install) WriteImportRequest(folder); _engineDone = true; _target = 100; return; }
+        if (result.Succeeded) { if (job == Job.Install) { WriteImportRequest(folder); WriteUpdatePreference(UpdatesSwitch.IsChecked == true); } _engineDone = true; _target = 100; return; }
 
         StopRealJob();
         if (_closeAfterCancel) { Close(); return; }
@@ -237,5 +237,22 @@ public partial class MainWindow
         if (ids.Length == 0) return;
         try { File.WriteAllText(Path.Combine(folder, "import-request.json"), "{\"browsers\":[" + string.Join(",", ids) + "]}"); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { /* Corion still has Import in its own setup. */ }
+    }
+
+    // The automatic update check (corion.space, every 6 hours) is the only thing Corion sends by itself.
+    // Corion reads this file (AutomaticUpdateBackend: %LOCALAPPDATA%\<AppId>Updates\preferences.json);
+    // the channel already chosen is kept. Left alone when the switch is on and there is no file yet.
+    private void WriteUpdatePreference(bool automatic)
+    {
+        try
+        {
+            var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), _engine.AppId + "Updates");
+            var path = Path.Combine(dir, "preferences.json");
+            if (automatic && !File.Exists(path)) return;
+            var channel = File.Exists(path) && File.ReadAllText(path).Replace(" ", "").Contains("\"Channel\":\"preview\"") ? "preview" : "stable";
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(path, "{\"Channel\":\"" + channel + "\",\"Automatic\":" + (automatic ? "true" : "false") + "}");
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { /* Settings in Corion can still turn it off. */ }
     }
 }

@@ -96,5 +96,9 @@
   "repairfail.title": "Popravka nije završena",
   "repairfail.body": "Setup nije mogao vratiti sve datoteke. Ništa nije uklonjeno, Corion radi kao i prije. Pokušaj ponovo ili ga ponovo instaliraj sa corion.space.",
   "repairfail.retry": "Pokušaj ponovo",
-  "repairfail.close": "Nazad"
+  "repairfail.close": "Nazad",
+  "options.updates": "Automatski provjeravaj ažuriranja",
+  "options.updateshint": "Pita corion.space svakih nekoliko sati. Možeš to kasnije promijeniti u Corionu.",
+  "options.privacy": "Bez računa, bez praćenja. AI Hunting ostaje isključen dok ne povežeš svoj AI.",
+  "options.privacylink": "Politika privatnosti"
 }

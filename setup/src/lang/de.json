@@ -96,5 +96,9 @@
   "repairfail.title": "Reparatur nicht abgeschlossen",
   "repairfail.body": "Setup konnte nicht alle Dateien ersetzen. Es wurde nichts entfernt, Corion läuft wie vorher. Versuch es noch einmal oder installiere neu von corion.space.",
   "repairfail.retry": "Erneut versuchen",
-  "repairfail.close": "Zurück"
+  "repairfail.close": "Zurück",
+  "options.updates": "Automatisch nach Updates suchen",
+  "options.updateshint": "Fragt alle paar Stunden bei corion.space nach. Lässt sich später in Corion ändern.",
+  "options.privacy": "Kein Konto, kein Tracking. AI Hunting bleibt aus, bis du deine eigene KI verbindest.",
+  "options.privacylink": "Datenschutzerklärung"
 }

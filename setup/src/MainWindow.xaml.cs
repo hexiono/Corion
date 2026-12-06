@@ -612,6 +612,7 @@ public partial class MainWindow : Window
 
     private void OnTellWhy(object sender, RoutedEventArgs e) => OpenSite("https://corion.space/goodbye.html");
     private void OnDiscord(object sender, RoutedEventArgs e) => OpenSite("https://discord.gg/rkgWMrTamV");
+    private void OnPrivacy(object sender, RoutedEventArgs e) => OpenSite("https://corion.space/legal.html#privacy");
 
     private static void OpenSite(string url)
     {

@@ -96,5 +96,9 @@
   "repairfail.title": "Repair didn't finish",
   "repairfail.body": "Setup couldn't put every file back. Nothing was removed, so Corion works as it did before. Try again, or reinstall from corion.space.",
   "repairfail.retry": "Try again",
-  "repairfail.close": "Back"
+  "repairfail.close": "Back",
+  "options.updates": "Check for updates automatically",
+  "options.updateshint": "Asks corion.space every few hours. You can change this in Corion later.",
+  "options.privacy": "No account, no tracking. AI Hunting stays off until you connect your own AI.",
+  "options.privacylink": "Privacy policy"
 }
