@@ -2093,11 +2093,21 @@
       let autoSites = [];
       let autoMenu = null;
       const autoTileLimit = 12;
+      // Auto tiles had no way out (only Lock / Edit). Sites hidden here stay off the start page; one key per site.
+      const hiddenAutoKey = 'corion.home.hiddenAutoSites';
+      function hiddenAutoSites() { try { const list = JSON.parse(localStorage.getItem(hiddenAutoKey)); return new Set(Array.isArray(list) ? list.filter(k => typeof k === 'string') : []); } catch (_) { return new Set(); } }
+      function hideAutoSite(site) {
+        const key = siteKey(site.url); if (!key) return;
+        const list = [key, ...Array.from(hiddenAutoSites()).filter(k => k !== key)].slice(0, 200);
+        try { localStorage.setItem(hiddenAutoKey, JSON.stringify(list)); } catch (_) { }
+        renderQuickbar(true);
+        announceShortcut((site.title || key) + " won't show on the start page.");
+      }
       function siteKey(url) { try { const u = new URL(url); return u.hostname.replace(/^www\./, ''); } catch (_) { return ''; } }
       function renderAutoShortcuts(visibleLinks) {
         for (const node of Array.from(quickbar.querySelectorAll('.auto-shortcut'))) node.remove();
         if (!state.autoShortcuts || shortcutReadOnly || privateDeck || state.quickbarPosition !== 'pos-center') return;
-        const taken = new Set(visibleLinks.map(link => siteKey(link.url)));
+        const taken = new Set([...visibleLinks.map(link => siteKey(link.url)), ...hiddenAutoSites()]);
         const room = autoTileLimit - quickbarItems().length - 1; // one place stays for Add
         let index = 0;
         for (const site of autoSites) {
@@ -2143,7 +2153,9 @@
         const button = (text, action) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.textContent = text; b.addEventListener('click', () => { closeAutoMenu(); action(); }); return b; };
         menu.append(note,
           button('Lock it here', () => lockAutoSite(site, item)),
-          button('Edit appearance', () => { const id = lockAutoSite(site, item); if (id) requestAnimationFrame(() => openShortcutPanel(id, 'shortcut-artwork-kind')); }));
+          button('Edit appearance', () => { const id = lockAutoSite(site, item); if (id) requestAnimationFrame(() => openShortcutPanel(id, 'shortcut-artwork-kind')); }),
+          button("Don't show this site", () => hideAutoSite(site)));
+        menu.lastChild.classList.add('menu-divider');
         document.body.appendChild(menu); autoMenu = menu;
         const rect = anchor.getBoundingClientRect();
         menu.style.left = Math.max(12, Math.min(Number.isFinite(x) ? x : rect.left, innerWidth - menu.offsetWidth - 12)) + 'px';
