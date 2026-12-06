@@ -81,7 +81,8 @@ jobs:
 
       - name: Installer
         if: env.INSTALLER == 'true'
-        shell: pwsh
+        # cmd, not pwsh: Windows PowerShell started from pwsh inherits its module path and loses Get-FileHash.
+        shell: cmd
         run: .\build-installer.bat
 
       - name: Keep the installer
