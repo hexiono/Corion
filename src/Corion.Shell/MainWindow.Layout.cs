@@ -100,7 +100,7 @@ public partial class MainWindow
         "dynamic" => (40, 36),
         "compact" => (42, 0),
         "vertical" => (40, 0),
-        _ => (36, 40)
+        _ => (42, 42)
     };
 
     private void ApplyBrowserLayout(bool force = false)
