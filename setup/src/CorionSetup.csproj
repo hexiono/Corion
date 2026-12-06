@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Corion Setup: the setup window around Corion's NSIS engine. Built by setup\tools\build-setup.ps1
+    (configuration Early embeds the engine). Without an engine it runs as a clickable preview that installs
+    nothing: CorionSetupPreview.exe screen=engine (welcome, engine, options, error, progress, finish, manage,
+    remove, removed) lang=de (en, bs, de, es).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>CorionSetupPreview</AssemblyName>
+    <RootNamespace>CorionSetup</RootNamespace>
+    <ApplicationIcon>..\assets\corion.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Version>5.0.0</Version>
+    <Version Condition="'$(CorionVersion)' != ''">$(CorionVersion)</Version>
+    <Product>Corion</Product>
+    <Product Condition="'$(CorionAppName)' != ''">$(CorionAppName)</Product>
+    <Product Condition="'$(CorionSetupProduct)' != ''">$(CorionSetupProduct)</Product>
+    <Company>Coritex Network</Company>
+    <AssemblyTitle>Corion Setup (preview)</AssemblyTitle>
+    <AssemblyTitle Condition="'$(CorionEnginePath)' != ''">$(CorionAppName) Setup</AssemblyTitle>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="..\assets\corion-logo.png" Link="corion-logo.png" />
+    <Resource Include="..\assets\corion-mark.png" Link="corion-mark.png" />
+    <!-- Official browser icons beside the import choices (sources: assets/browsers/README.md). -->
+    <Resource Include="..\assets\browsers\*.png" Link="browsers\%(Filename)%(Extension)" />
+    <!-- Card photos, both public domain (Wikimedia Commons): "Rust on metal" by Georges Grondin;
+         "A steelworker works on an underwater cable" (U.S. Navy), cropped to the cable on the seabed. -->
+    <Resource Include="..\assets\card-rust-metal.jpg" Link="card-rust-metal.jpg" />
+    <Resource Include="..\assets\card-undersea-cable.jpg" Link="card-undersea-cable.jpg" />
+    <Resource Include="..\assets\cave-hunt.jpg" Link="cave-hunt.jpg" />
+    <Resource Include="..\assets\cave-boar.jpg" Link="cave-boar.jpg" />
+    <Resource Include="..\assets\cave-horse.jpg" Link="cave-horse.jpg" />
+    <EmbeddedResource Include="lang\*.json" LogicalName="CorionSetup.lang.%(Filename).json" />
+  </ItemGroup>
+  <!-- Real installer: tools/build-early.ps1 passes the NSIS engine the Corion build made
+       (Corion-5.0-Chromium-UI/obj/installer). Without these, this is the screens-only preview. -->
+  <ItemGroup Condition="'$(CorionEnginePath)' != ''">
+    <AssemblyMetadata Include="CorionReleaseName" Value="$(CorionReleaseName)" />
+    <AssemblyMetadata Include="CorionAppId" Value="$(CorionAppId)" />
+    <AssemblyMetadata Include="CorionAppName" Value="$(CorionAppName)" />
+    <AssemblyMetadata Include="CorionDisplayVersion" Value="$(CorionDisplayVersion)" />
+    <EmbeddedResource Include="$(CorionEnginePath)" LogicalName="CorionSetup.engine.exe" />
+    <EmbeddedResource Include="$(CorionPayloadManifest)" LogicalName="CorionSetup.payload-files.json" />
+    <EmbeddedResource Include="$(CorionChecksScript)" LogicalName="CorionSetup.install-checks.ps1" />
+    <EmbeddedResource Include="$(CorionTransactionScript)" LogicalName="CorionSetup.install-transaction.ps1" />
+  </ItemGroup>
+</Project>

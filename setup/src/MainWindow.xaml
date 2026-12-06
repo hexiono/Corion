@@ -1,0 +1,477 @@
+<Window x:Class="CorionSetup.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource s.title}" Width="880" Height="620"
+        WindowStyle="None" Background="{StaticResource Shell}"
+        ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Ideal" FontFamily="{StaticResource UiFont}" Foreground="{StaticResource Text}">
+    <!-- A normal (not layered) window: WPF draws it on the GPU. Windows 11 gives it rounded
+         corners and its own shadow (set in code), so no transparency or shadow effect is needed. -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <Grid>
+        <Grid x:Name="FrameGrid" ClipToBounds="True">
+            <!-- Cave paintings from Corion's start page, crossfading in turn and drifting very slowly. -->
+            <Grid x:Name="CaveLayer" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5">
+                <Grid.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform x:Name="CaveScale" ScaleX="1.04" ScaleY="1.04"/>
+                        <TranslateTransform x:Name="CaveShift"/>
+                    </TransformGroup>
+                </Grid.RenderTransform>
+                <Image x:Name="CaveImage" Source="pack://application:,,,/cave-hunt.jpg" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear"/>
+                <Image x:Name="CaveImageNext" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" Opacity="0"/>
+            </Grid>
+            <!-- Dark veil so text stays readable; lighter on the welcome screen. -->
+            <Rectangle x:Name="CaveVeil" IsHitTestVisible="False" Opacity="0.3">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#F2101010" Offset="0"/>
+                        <GradientStop Color="#D1101010" Offset="0.45"/>
+                        <GradientStop Color="#FA101010" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle IsHitTestVisible="False">
+                <Rectangle.Fill>
+                    <RadialGradientBrush RadiusX="0.75" RadiusY="0.8">
+                        <GradientStop Color="#00101010" Offset="0.4"/>
+                        <GradientStop Color="#CC101010" Offset="1"/>
+                    </RadialGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <!-- Soft dark pool behind the centred welcome text; the painting stays open at the edges.
+                 Fades out on the other screens. -->
+            <Rectangle x:Name="WelcomeWash" IsHitTestVisible="False">
+                <Rectangle.Fill>
+                    <RadialGradientBrush RadiusX="0.55" RadiusY="0.62" Center="0.5,0.52" GradientOrigin="0.5,0.52">
+                        <GradientStop Color="#E0101010" Offset="0"/>
+                        <GradientStop Color="#B3101010" Offset="0.5"/>
+                        <GradientStop Color="#40101010" Offset="1"/>
+                    </RadialGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Border BorderBrush="#26FFFFFF" BorderThickness="1" IsHitTestVisible="False"/>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="52"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Title bar -->
+                <Grid x:Name="TitleBar" Background="Transparent" MouseLeftButtonDown="OnTitleDrag">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0,0,0">
+                        <Image Source="pack://application:,,,/corion-logo.png" Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <TextBlock Text="{DynamicResource s.title}" Margin="10,0,0,0" FontSize="13" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
+                        <Border x:Name="PreviewBadge" Margin="10,0,0,0" CornerRadius="8" BorderBrush="{StaticResource Line}" BorderThickness="1" Padding="7,1,7,2" VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource s.preview}" FontSize="11" Foreground="{StaticResource Muted}"/>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0">
+                        <Button x:Name="LanguageButton" Style="{StaticResource Caption}" Width="Auto" Padding="10,0" Click="OnLanguage" ToolTip="{DynamicResource s.language}" Margin="0,0,6,0">
+                            <StackPanel Orientation="Horizontal" Margin="10,0">
+                                <Path Data="M7,0 A7,7 0 1 0 7,14 A7,7 0 1 0 7,0 M0,7 L14,7 M7,0 C3,3.5 3,10.5 7,14 M7,0 C11,3.5 11,10.5 7,14" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.1" Width="14" Height="14" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="LanguageName" Margin="8,0,6,0" FontSize="12.5" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                                <Path Data="M0,0 L4,4 L8,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.2" Width="8" Height="5" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource Caption}" Click="OnMinimize" ToolTip="{DynamicResource s.minimize}">
+                            <Path Data="M0,0 L10,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.2" Width="10" Height="1"/>
+                        </Button>
+                        <Button Style="{StaticResource Caption}" Click="OnClose" ToolTip="{DynamicResource s.close}">
+                            <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.2" Width="10" Height="10"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Grid.Row="1" x:Name="Screens">
+
+                    <!-- ================= Welcome ================= -->
+                    <!-- Centred: logo and CORION at headline size, then the line, the headline and the actions. -->
+                    <Grid x:Name="WelcomePanel">
+
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,44" MaxWidth="660">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Image x:Name="WelcomeLogo" Source="pack://application:,,,/corion-mark.png" Width="62" Height="71" Opacity="0" RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,0.5" VerticalAlignment="Center">
+                                    <Image.RenderTransform><ScaleTransform x:Name="LogoScale" ScaleX="0.7" ScaleY="0.7"/></Image.RenderTransform>
+                                </Image>
+                                <!-- Last letter's right margin is trimmed in code so the row stays optically centred. -->
+                                <StackPanel x:Name="Wordmark" Orientation="Horizontal" Margin="24,4,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel x:Name="WelcomeCopy" Opacity="0" Margin="0,40,0,0" HorizontalAlignment="Center">
+                                <StackPanel.RenderTransform><TranslateTransform x:Name="WelcomeCopyShift" Y="14"/></StackPanel.RenderTransform>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <Rectangle Width="18" Height="1" Fill="#99FFFFFF" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                    <TextBlock x:Name="EditionText" Text="{DynamicResource s.welcome.edition}" FontSize="13" Foreground="{StaticResource Muted}"/>
+                                    <Rectangle Width="18" Height="1" Fill="#99FFFFFF" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                </StackPanel>
+                                <TextBlock x:Name="TaglineText" Text="{DynamicResource s.welcome.tagline}" Margin="0,12,0,0" FontSize="42" FontWeight="SemiBold" FontFamily="{StaticResource DisplayFont}" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" LineHeight="48" LineStackingStrategy="BlockLineHeight"/>
+                                <TextBlock x:Name="WelcomeFoot" Text="{DynamicResource s.welcome.foot}" Style="{StaticResource Sub}" Margin="0,14,0,0" MaxWidth="440" TextAlignment="Center" HorizontalAlignment="Center" LineHeight="21"/>
+                            </StackPanel>
+                            <StackPanel x:Name="WelcomeActions" Margin="0,32,0,0" Opacity="0" HorizontalAlignment="Center">
+                                <StackPanel.RenderTransform><TranslateTransform x:Name="WelcomeActionsShift" Y="12"/></StackPanel.RenderTransform>
+                                <Button x:Name="StartButton" Style="{StaticResource Primary}" Content="{DynamicResource s.welcome.start}" Width="220" Height="46" HorizontalAlignment="Center" Click="OnStart"/>
+                                <Button x:Name="ManageLink" Style="{StaticResource Link}" Content="{DynamicResource s.welcome.manage}" HorizontalAlignment="Center" Margin="0,14,0,0" Click="OnManage"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- ================= Engine picker ================= -->
+                    <Grid x:Name="EnginePanel" Visibility="Collapsed" Margin="48,6,48,32">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource s.engine.title}" Style="{StaticResource H1}"/>
+                            <TextBlock Text="{DynamicResource s.engine.sub}" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
+                        </StackPanel>
+                        <Grid Grid.Row="1" Margin="0,0,0,8" VerticalAlignment="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- 5.0-Rust can't be picked yet: it is still in the works and comes in 2027.
+                                 Clicks and keys are swallowed in code (OnRustCardPreview*); only "Find out more" works. -->
+                            <ToggleButton x:Name="RustCard" Style="{StaticResource EngineCard}" Checked="OnEngineChanged" Unchecked="OnEngineChanged"
+                                          Tag="locked" Cursor="Arrow" Focusable="False" PreviewMouseLeftButtonDown="OnRustCardPreviewMouse" PreviewKeyDown="OnRustCardPreviewKey"
+                                          AutomationProperties.HelpText="{DynamicResource s.engine.rust.note}">
+                                <ToggleButton.Background>
+                                    <!-- Rusty metal (public domain photo, see the csproj). -->
+                                    <ImageBrush ImageSource="pack://application:,,,/card-rust-metal.jpg" Stretch="UniformToFill"/>
+                                </ToggleButton.Background>
+                                <Grid>
+                                <!-- Dark wash over the photo: deepest behind the text on the left. -->
+                                <Rectangle Margin="-22,-20" RadiusX="12" RadiusY="12" IsHitTestVisible="False">
+                                    <Rectangle.Fill>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.4">
+                                            <GradientStop Color="#F0140D09" Offset="0"/>
+                                            <GradientStop Color="#DB140D09" Offset="0.55"/>
+                                            <GradientStop Color="#8C140D09" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                                <Canvas x:Name="RustDeco" Margin="-22,-20" IsHitTestVisible="False" Opacity="0.45"/>
+                                <StackPanel>
+                                    <StackPanel Opacity="0.55">
+                                        <!-- Rust's gear-and-R mark, drawn in code (Ui/EngineLogos.cs). No tile behind it. -->
+                                        <Viewbox x:Name="RustLogo" Width="46" Height="46" HorizontalAlignment="Left"/>
+                                        <TextBlock Text="{DynamicResource s.engine.rust.name}" Margin="0,14,0,0" FontFamily="{StaticResource DisplayFont}" FontSize="20" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{DynamicResource s.engine.rust.line}" FontSize="14" Foreground="{StaticResource Muted}" Margin="0,3,0,0"/>
+                                        <TextBlock Text="{DynamicResource s.engine.rust.body}" FontSize="13" Foreground="#8C8C8C" TextWrapping="Wrap" LineHeight="19" Margin="0,12,0,0" MinHeight="57"/>
+                                    </StackPanel>
+                                    <!-- Why it can't be picked. -->
+                                    <TextBlock Text="{DynamicResource s.engine.rust.note}" FontSize="13" Foreground="#E0E0E0" TextWrapping="Wrap" LineHeight="19" Margin="0,10,0,0"/>
+                                    <!-- The stat chips are gone; "Find out more" sits in their place. -->
+                                    <Button Style="{StaticResource MoreLink}" Content="{DynamicResource s.engine.more}" HorizontalAlignment="Left" Margin="-4,10,0,0" Click="OnFindOutMore" Cursor="Hand"/>
+                                </StackPanel>
+                                <!-- "Coming 2027" pill sits over the card's pick ring (opaque, so the ring is hidden). -->
+                                <Border HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-3,-5,0" Height="24" MinWidth="24" CornerRadius="12"
+                                        Background="#161210" BorderBrush="#4DFFFFFF" BorderThickness="1" Padding="10,0" IsHitTestVisible="False">
+                                    <TextBlock Text="{DynamicResource s.engine.rust.soon}" FontSize="11.5" Foreground="#F5F5F5" VerticalAlignment="Center"/>
+                                </Border>
+                                </Grid>
+                            </ToggleButton>
+
+                            <ToggleButton x:Name="ChromiumCard" Grid.Column="2" Style="{StaticResource EngineCard}" IsChecked="True" Checked="OnEngineChanged" Unchecked="OnEngineChanged">
+                                <ToggleButton.Background>
+                                    <!-- An internet cable on the seabed (public domain photo, see the csproj). -->
+                                    <ImageBrush ImageSource="pack://application:,,,/card-undersea-cable.jpg" Stretch="UniformToFill" AlignmentY="Bottom"/>
+                                </ToggleButton.Background>
+                                <Grid>
+                                <!-- Dark wash over the photo: deepest behind the text on the left. -->
+                                <Rectangle Margin="-22,-20" RadiusX="12" RadiusY="12" IsHitTestVisible="False">
+                                    <Rectangle.Fill>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.4">
+                                            <GradientStop Color="#F0061218" Offset="0"/>
+                                            <GradientStop Color="#BF061218" Offset="0.55"/>
+                                            <GradientStop Color="#59061218" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                                <Canvas x:Name="ChromiumDeco" Margin="-22,-20" IsHitTestVisible="False"/>
+                                <StackPanel>
+                                    <!-- Chromium's three-part ring, drawn in code (Ui/EngineLogos.cs). No tile behind it. -->
+                                    <Viewbox x:Name="ChromiumLogo" Width="46" Height="46" HorizontalAlignment="Left"/>
+                                    <TextBlock Text="{DynamicResource s.engine.chromium.name}" Margin="0,14,0,0" FontFamily="{StaticResource DisplayFont}" FontSize="20" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{DynamicResource s.engine.chromium.line}" FontSize="14" Foreground="{StaticResource Muted}" Margin="0,3,0,0"/>
+                                    <TextBlock Text="{DynamicResource s.engine.chromium.body}" FontSize="13" Foreground="#8C8C8C" TextWrapping="Wrap" LineHeight="19" Margin="0,12,0,0" MinHeight="57"/>
+                                    <!-- The stat chips are gone; "Find out more" sits in their place. -->
+                                    <Button Style="{StaticResource MoreLink}" Content="{DynamicResource s.engine.more}" HorizontalAlignment="Left" Margin="-4,14,0,0" Click="OnFindOutMore"/>
+                                </StackPanel>
+                                </Grid>
+                            </ToggleButton>
+                        </Grid>
+                        <Grid Grid.Row="2">
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,280,0">
+                                <TextBlock x:Name="EngineHint" Text="{DynamicResource s.engine.hint}" Style="{StaticResource Small}"/>
+                                <TextBlock x:Name="EngineSize" Style="{StaticResource Small}" Foreground="{StaticResource Muted}" Margin="0,3,0,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Style="{StaticResource Secondary}" Content="{DynamicResource s.back}" Click="OnBackToWelcome" Margin="0,0,12,0"/>
+                                <Button x:Name="EngineContinue" Style="{StaticResource Primary}" Content="{DynamicResource s.continue}" Click="OnEngineContinue"/>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+
+                    <!-- ================= Options ================= -->
+                    <Grid x:Name="OptionsPanel" Visibility="Collapsed" Margin="48,6,48,32">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource s.options.title}" Style="{StaticResource H1}"/>
+                            <TextBlock Text="{DynamicResource s.options.sub}" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Margin="0,20,0,0">
+                            <TextBlock Text="{DynamicResource s.options.folder}" Style="{StaticResource Label}"/>
+                            <Grid Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="FolderBox" Style="{StaticResource Field}" TextChanged="OnFolderChanged"/>
+                                <Button Grid.Column="1" Style="{StaticResource Secondary}" Content="{DynamicResource s.options.browse}" Margin="10,0,0,0" MinWidth="110" Click="OnBrowse"/>
+                            </Grid>
+                            <TextBlock x:Name="SpaceText" Style="{StaticResource Small}" Margin="0,8,0,0"/>
+
+                            <!-- Inline error -->
+                            <Border x:Name="ErrorCard" Visibility="Collapsed" Margin="0,14,0,0" CornerRadius="14" Background="{StaticResource ErrorFill}" BorderBrush="{StaticResource ErrorLine}" BorderThickness="1" Padding="16,11">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid Width="18" Height="18" VerticalAlignment="Top" Margin="0,1,12,0">
+                                        <Ellipse Stroke="{StaticResource ErrorText}" StrokeThickness="1.4"/>
+                                        <Path Data="M0,0 L0,5 M0,7.6 L0,8.4" Stroke="{StaticResource ErrorText}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Grid>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{DynamicResource s.error.title}" FontWeight="SemiBold" FontSize="13.5" Foreground="{StaticResource ErrorText}"/>
+                                        <TextBlock x:Name="ErrorBody" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="19"/>
+                                        <DockPanel Margin="0,4,0,0" LastChildFill="True">
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,-3,-4,-3" VerticalAlignment="Center">
+                                                <Button x:Name="CopyButton" Style="{StaticResource Link}" Content="{DynamicResource s.error.copy}" Click="OnCopyError" FontSize="12.5"/>
+                                                <Button Style="{StaticResource Link}" Content="{DynamicResource s.error.log}" Margin="10,0,0,0" FontSize="12.5" Click="OnPreviewOnly"/>
+                                            </StackPanel>
+                                            <TextBlock Text="{DynamicResource s.error.hint}" Style="{StaticResource Small}" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
+                                        </DockPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <Grid Margin="0,22,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <CheckBox x:Name="DesktopSwitch" Style="{StaticResource Switch}" Content="{DynamicResource s.options.desktop}" IsChecked="True"/>
+                                <CheckBox x:Name="StartMenuSwitch" Grid.Column="1" Style="{StaticResource Switch}" Content="{DynamicResource s.options.startmenu}" IsChecked="True"/>
+                            </Grid>
+                            <StackPanel x:Name="DefaultRow" Margin="0,16,0,0">
+                                <CheckBox x:Name="DefaultSwitch" Style="{StaticResource Switch}" Content="{DynamicResource s.options.default}"/>
+                                <TextBlock Text="{DynamicResource s.options.defaulthint}" Style="{StaticResource Small}" Margin="52,3,0,0"/>
+                            </StackPanel>
+                            <Rectangle x:Name="ImportLine" Height="1" Fill="{StaticResource Hairline}" Margin="0,18,0,14"/>
+                            <TextBlock x:Name="ImportLabel" Text="{DynamicResource s.options.import}" Style="{StaticResource Label}"/>
+                            <WrapPanel x:Name="ImportChips" Margin="0,10,0,0"/>
+                            <TextBlock x:Name="ImportNone" Text="{DynamicResource s.options.importnone}" Style="{StaticResource Small}" Margin="0,10,0,0" Visibility="Collapsed"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Style="{StaticResource Secondary}" Content="{DynamicResource s.back}" Click="OnBackToEngine" Margin="0,0,12,0"/>
+                            <Button x:Name="InstallButton" Style="{StaticResource Primary}" Content="{DynamicResource s.options.install}" Click="OnInstall"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- ================= Progress ================= -->
+                    <Grid x:Name="ProgressPanel" Visibility="Collapsed" Margin="48,0,48,32">
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,0,44">
+                            <TextBlock x:Name="ProgressTitle" Text="{DynamicResource s.progress.title}" Style="{StaticResource H1}" FontSize="26" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="ProgressFiles" Style="{StaticResource Sub}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+
+                            <!-- The hunt: a cave-painting hunter chases a deer across the rock and paints
+                                 the progress trail behind him. Figures are drawn in Bhimbetka style. -->
+                            <Canvas x:Name="HuntStage" Height="128" Margin="0,18,0,0" ClipToBounds="False">
+                                <Path x:Name="TrailGhost" Stroke="#24FFFFFF" StrokeThickness="2" StrokeDashArray="1.5 4" StrokeDashCap="Round" Canvas.Top="0"/>
+                                <Path x:Name="TrailPaint" Fill="#EFE9DE" Opacity="0.95"/>
+                                <Ellipse x:Name="DeerShadow" Width="46" Height="6" Fill="#73000000"/>
+                                <Ellipse x:Name="HunterShadow" Width="40" Height="6" Fill="#73000000"/>
+                                <Canvas x:Name="Dust"/>
+                                <Canvas x:Name="Deer" Width="48" Height="40">
+                                    <Canvas.RenderTransform><ScaleTransform ScaleX="1.45" ScaleY="1.45"/></Canvas.RenderTransform>
+                                    <Path x:Name="DeerBody" Fill="#EC8A42" Width="48" Height="40" Stretch="None"/>
+                                    <Path x:Name="DeerLegs" Stroke="#EC8A42" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Canvas>
+                                <Canvas x:Name="Hunter" Width="48" Height="48">
+                                    <Canvas.RenderTransform><ScaleTransform ScaleX="1.45" ScaleY="1.45"/></Canvas.RenderTransform>
+                                    <Path x:Name="HunterBody" Fill="#EFE9DE"/>
+                                    <Path x:Name="HunterLimbs" Stroke="#EFE9DE" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Canvas>
+                                <TextBlock x:Name="ProgressPercent" FontSize="12" Foreground="{StaticResource Muted}"/>
+                            </Canvas>
+
+                            <StackPanel x:Name="StepList" Margin="0,16,0,0" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock x:Name="TipText" Style="{StaticResource Small}" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,180,11"/>
+                        <Button x:Name="CancelButton" Style="{StaticResource Secondary}" Content="{DynamicResource s.progress.cancel}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="OnCancel"/>
+                    </Grid>
+
+                    <!-- ================= Finish ================= -->
+                    <Grid x:Name="FinishPanel" Visibility="Collapsed" Margin="48,0,48,32">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,40">
+                            <Grid Width="140" Height="168" Margin="0,-30,0,-20" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                <Grid.RenderTransform><ScaleTransform x:Name="DoneScale" ScaleX="1" ScaleY="1"/></Grid.RenderTransform>
+                                <!-- The caveman cheers (ManArt.cs). The old tick stays for the code that animates it, hidden. -->
+                                <Image x:Name="FinishMan" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <Path Visibility="Collapsed" x:Name="DoneTick" Data="M2.5,11.5 L10.5,19.5 L26.5,2.5" Stroke="#101010" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="29" Height="22" StrokeDashArray="12 12" StrokeDashOffset="0" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,2,0,0"/>
+                            </Grid>
+                            <TextBlock x:Name="FinishTitle" Text="{DynamicResource s.finish.title}" Style="{StaticResource H1}" HorizontalAlignment="Center" Margin="0,24,0,0"/>
+                            <TextBlock x:Name="FinishBody" Text="{DynamicResource s.finish.body}" Style="{StaticResource Sub}" HorizontalAlignment="Center" TextAlignment="Center" MaxWidth="520" Margin="0,8,0,0"/>
+                            <TextBlock x:Name="FinishPath" Style="{StaticResource Small}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                            <StackPanel x:Name="OpenButtons" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,28,0,0"/>
+                            <Button x:Name="DefaultLink" Style="{StaticResource Link}" Content="{DynamicResource s.finish.default}" HorizontalAlignment="Center" Margin="0,14,0,0" Click="OnPreviewOnly"/>
+                        </StackPanel>
+                        <Button Style="{StaticResource Secondary}" Content="{DynamicResource s.finish.done}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="OnClose"/>
+                    </Grid>
+
+                    <!-- ================= Manage (repair / change / uninstall) ================= -->
+                    <Grid x:Name="ManagePanel" Visibility="Collapsed" Margin="48,6,48,32">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource s.manage.title}" Style="{StaticResource H1}"/>
+                            <TextBlock x:Name="ManageSub" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Margin="0,26,0,0">
+                            <Button Style="{StaticResource Row}" Click="OnRepair">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <Path Data="M14,2 A6,6 0 0 0 7,9 L1,15 L3,17 L9,11 A6,6 0 0 0 16,4 L13,7 L11,5 Z" Stroke="{StaticResource Text}" StrokeThickness="1.3" StrokeLineJoin="Round" Width="18" Height="18" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,18,0"/>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{DynamicResource s.manage.repair}" FontSize="15" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{DynamicResource s.manage.repair.body}" FontSize="13" Foreground="{StaticResource Muted}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                    <Path Grid.Column="2" Data="M0,0 L5,5 L0,10" Stroke="{StaticResource Muted}" StrokeThickness="1.3" Width="6" Height="10" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Button>
+                            <Button x:Name="ChangeEnginesRow" Style="{StaticResource Row}" Margin="0,10,0,0" Click="OnChangeEngines">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <Path Data="M1,5 L15,5 M11,1 L15,5 L11,9 M17,13 L3,13 M7,9 L3,13 L7,17" Stroke="{StaticResource Text}" StrokeThickness="1.3" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,18,0"/>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{DynamicResource s.manage.change}" FontSize="15" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{DynamicResource s.manage.change.body}" FontSize="13" Foreground="{StaticResource Muted}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                    <Path Grid.Column="2" Data="M0,0 L5,5 L0,10" Stroke="{StaticResource Muted}" StrokeThickness="1.3" Width="6" Height="10" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Button>
+                            <Button Style="{StaticResource Row}" Margin="0,10,0,0" Click="OnUninstallAsk">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <Path Data="M1,4 L17,4 M6,4 L6,1 L12,1 L12,4 M3,4 L4,17 L14,17 L15,4 M7.5,8 L7.5,13.5 M10.5,8 L10.5,13.5" Stroke="{StaticResource Text}" StrokeThickness="1.3" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,18,0"/>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{DynamicResource s.manage.remove}" FontSize="15" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{DynamicResource s.manage.remove.body}" FontSize="13" Foreground="{StaticResource Muted}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                    <Path Grid.Column="2" Data="M0,0 L5,5 L0,10" Stroke="{StaticResource Muted}" StrokeThickness="1.3" Width="6" Height="10" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Button>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Style="{StaticResource Secondary}" Content="{DynamicResource s.back}" Click="OnBackToWelcome"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- ================= Uninstall confirm ================= -->
+                    <Grid x:Name="RemovePanel" Visibility="Collapsed" Margin="48,6,48,32">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="480" Margin="0,0,0,30">
+                            <Grid Width="64" Height="64" HorizontalAlignment="Center">
+                                <Ellipse Stroke="{StaticResource Line}" StrokeThickness="1.5"/>
+                                <Path Data="M1,4 L17,4 M6,4 L6,1 L12,1 L12,4 M3,4 L4,17 L14,17 L15,4 M7.5,8 L7.5,13.5 M10.5,8 L10.5,13.5" Stroke="{StaticResource Text}" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="22" Height="22" Stretch="Uniform"/>
+                            </Grid>
+                            <TextBlock Text="{DynamicResource s.remove.title}" Style="{StaticResource H1}" HorizontalAlignment="Center" Margin="0,22,0,0"/>
+                            <TextBlock Text="{DynamicResource s.remove.body}" Style="{StaticResource Sub}" TextAlignment="Center" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                            <Border Margin="0,26,0,0" CornerRadius="14" Background="#C7161616" BorderBrush="{StaticResource Hairline}" BorderThickness="1" Padding="18,14">
+                                <StackPanel>
+                                    <CheckBox x:Name="KeepDataSwitch" Style="{StaticResource Switch}" Content="{DynamicResource s.remove.keep}" IsChecked="True"/>
+                                    <TextBlock Text="{DynamicResource s.remove.keephint}" Style="{StaticResource Small}" Margin="52,3,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Style="{StaticResource Secondary}" Content="{DynamicResource s.remove.cancel}" Click="OnManage" Margin="0,0,12,0"/>
+                            <Button Style="{StaticResource Primary}" Content="{DynamicResource s.remove.go}" Click="OnUninstall"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- ================= Removed: sorry to see you go ================= -->
+                    <Grid x:Name="RemovedPanel" Visibility="Collapsed" Margin="48,0,48,32">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,40" MaxWidth="520">
+                            <!-- The caveman mark, a little dimmed. -->
+                            <!-- The caveman waves goodbye (ManArt.cs). -->
+                            <Image x:Name="ByeMan" Width="140" Height="168" Margin="0,-30,0,-20" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource s.removed.title}" Style="{StaticResource H1}" HorizontalAlignment="Center" Margin="0,22,0,0"/>
+                            <TextBlock Text="{DynamicResource s.removed.body}" Style="{StaticResource Sub}" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,8,0,0" LineHeight="21"/>
+                            <Button Style="{StaticResource Primary}" Content="{DynamicResource s.removed.why}" HorizontalAlignment="Center" MinWidth="200" Margin="0,28,0,0" Click="OnTellWhy"/>
+                            <Button Style="{StaticResource Link}" Content="{DynamicResource s.removed.discord}" HorizontalAlignment="Center" Margin="0,14,0,0" Click="OnDiscord"/>
+                        </StackPanel>
+                        <Button Style="{StaticResource Secondary}" Content="{DynamicResource s.removed.close}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="OnClose"/>
+                    </Grid>
+
+                    <!-- ================= Repair didn't finish ================= -->
+                    <Grid x:Name="RepairFailedPanel" Visibility="Collapsed" Margin="48,0,48,32">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,40" MaxWidth="520">
+                            <!-- The caveman sits slumped by the cold fire (ManArt.cs). -->
+                            <Image x:Name="SadMan" Width="140" Height="168" Margin="0,-30,0,-20" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource s.repairfail.title}" Style="{StaticResource H1}" HorizontalAlignment="Center" Margin="0,24,0,0"/>
+                            <TextBlock Text="{DynamicResource s.repairfail.body}" Style="{StaticResource Sub}" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,8,0,0" LineHeight="21"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,28,0,0">
+                                <Button Style="{StaticResource Primary}" Content="{DynamicResource s.repairfail.retry}" Click="OnRepairRetry" Margin="0,0,12,0"/>
+                                <Button Style="{StaticResource Secondary}" Content="{DynamicResource s.error.log}" Click="OnPreviewOnly"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Button Style="{StaticResource Secondary}" Content="{DynamicResource s.repairfail.close}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="OnManage"/>
+                    </Grid>
+
+                    <!-- ================= Intro (Ui/Intro.cs): flint, fire, the spear, and CORION knocked out of the rock ================= -->
+                    <Grid x:Name="IntroStage" Visibility="Collapsed" Margin="0,-52,0,0" Background="Transparent" Cursor="Hand" ClipToBounds="True" MouseDown="OnSkipIntro">
+                        <Rectangle x:Name="IntroDark" Fill="Black"/>
+                        <Canvas x:Name="IntroCanvas">
+                            <Canvas.RenderTransform><TranslateTransform x:Name="IntroShake"/></Canvas.RenderTransform>
+                            <Canvas x:Name="IntroFade">
+                                <Canvas x:Name="IntroCanvasCracks"/>
+                                <Ellipse x:Name="IntroShadow" Width="92" Height="11" Fill="#80000000"/>
+                                <Canvas x:Name="IntroFireArt"/>
+                                <Image x:Name="IntroMan" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <Path x:Name="IntroSpear" Stroke="#A87447" Fill="#8E867B" StrokeThickness="4" StrokeStartLineCap="Round" StrokeLineJoin="Round"/>
+                            </Canvas>
+                            <Canvas x:Name="IntroChips"/>
+                            <StackPanel x:Name="IntroWord" Orientation="Horizontal"/>
+                        </Canvas>
+                        <TextBlock x:Name="IntroSkip" Text="Click to skip" Foreground="#80FFFFFF" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,24,18"/>
+                    </Grid>
+                </Grid>
+            </Grid>
+
+            <!-- Preview toast -->
+            <Border x:Name="Toast" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,84" CornerRadius="8" Background="#F5F5F5" Padding="14,8" Opacity="0" IsHitTestVisible="False">
+                <TextBlock Text="{DynamicResource s.preview.toast}" Foreground="#101010" FontSize="13"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

@@ -85,12 +85,18 @@ jobs:
         shell: cmd
         run: .\build-installer.bat
 
+      # The Corion Setup window (setup\) around the NSIS engine made above: the installer people download.
+      - name: Setup window
+        if: env.INSTALLER == 'true'
+        shell: cmd
+        run: powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File setup\tools\build-setup.ps1
+
       - name: Keep the installer
         if: env.INSTALLER == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: corion-installer
-          path: dist/installers/
+          path: setup/dist/
           if-no-files-found: error
           retention-days: 30
 
