@@ -15,7 +15,7 @@ internal sealed class TabWebBrowser : ChromiumWebBrowser
         // Workspace tabs stay in WPF layout; hide their retained native host
         // instead, so switching never discards the Chromium viewport/surface.
         IsVisibleChanged += (_, _) => ApplyWorkspaceVisibility();
-        IsBrowserInitializedChanged += (_, _) => ApplyWorkspaceVisibility();
+        IsBrowserInitializedChanged += (_, _) => { ApplyWorkspaceVisibility(); if (IsBrowserInitialized) PinNativeView(null, false); };
     }
 
     internal bool IsWorkspacePresented { get; private set; } = true;
@@ -92,6 +92,94 @@ internal sealed class TabWebBrowser : ChromiumWebBrowser
         if (place.Right - place.Left <= 1 || place.Bottom - place.Top <= 1 || place.Equals(page)) return;
         SetWindowPos(chromium, IntPtr.Zero, 0, 0, place.Right - place.Left, place.Bottom - place.Top, 0x0004 | 0x0010 /* no z-order, no activate */);
     }
+
+    // Page full screen (MainWindow.PageFullscreen.cs), 6 Dec 2026. Chromium sizes its own window to the monitor the moment
+    // a video asks for full screen, while it is still at its place inside the normal window. The video then showed cut off
+    // under the toolbar, then shifted with a black band, for up to a second (each correction made Chromium draw at yet
+    // another size). While pinned, every move or resize of Chromium's window is turned into "fill the host", so Chromium
+    // only ever draws at the size Corion gives it. Chromium resizes its window before it reports full screen, so the
+    // window procedure is replaced when the browser is created, and a resize to exactly the monitor's size is held in
+    // place even before the report arrives. Its window runs on Chromium's thread, so this replaces its window procedure
+    // (SetWindowSubclass only works on the calling thread's windows); it is put back when the window is destroyed.
+    private sealed class PinnedView(IntPtr host)
+    {
+        internal readonly IntPtr Host = host;
+        internal IntPtr Original;
+        internal volatile bool Active;
+    }
+
+    private delegate IntPtr WindowProcedure(IntPtr window, uint message, IntPtr wParam, IntPtr lParam);
+    private static readonly WindowProcedure PinnedProcedure = PinnedWindowProcedure;
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<IntPtr, PinnedView> pinnedViews = new();
+    private IntPtr nativeHost;
+
+    /// <summary>Any thread. Chromium's window keeps filling its host until unpinned. Unpinning also hooks a new view.</summary>
+    internal void PinNativeView(IBrowser? browser, bool pin)
+    {
+        try
+        {
+            var host = nativeHost;
+            var chromium = browser is { IsDisposed: false } ? browser.GetHost().GetWindowHandle() : host == IntPtr.Zero ? IntPtr.Zero : GetWindow(host, 5 /* GW_CHILD */);
+            if (host == IntPtr.Zero || chromium == IntPtr.Zero || GetParent(chromium) != host) return;
+            if (!pinnedViews.TryGetValue(chromium, out var view))
+            {
+                view = new PinnedView(host) { Original = GetWindowLongPtr(chromium, -4 /* GWLP_WNDPROC */) };
+                if (view.Original == IntPtr.Zero || !pinnedViews.TryAdd(chromium, view)) return;
+                var previous = SetWindowLongPtr(chromium, -4, Marshal.GetFunctionPointerForDelegate(PinnedProcedure));
+                if (previous == IntPtr.Zero) { pinnedViews.TryRemove(chromium, out _); return; }
+                view.Original = previous;
+            }
+            view.Active = pin;
+            if (pin && GetClientRect(host, out var place) && place.Right > 1 && place.Bottom > 1)
+                SetWindowPos(chromium, IntPtr.Zero, 0, 0, place.Right, place.Bottom, 0x0004 | 0x0010 /* no z-order, no activate */);
+        }
+        catch (Exception error) when (error is ObjectDisposedException or InvalidOperationException) { }
+    }
+
+    private static IntPtr PinnedWindowProcedure(IntPtr window, uint message, IntPtr wParam, IntPtr lParam)
+    {
+        if (!pinnedViews.TryGetValue(window, out var view)) return DefWindowProc(window, message, wParam, lParam);
+        var original = view.Original;
+        if (message == 0x0082 /* WM_NCDESTROY */)
+        {
+            SetWindowLongPtr(window, -4, original);
+            pinnedViews.TryRemove(window, out _);
+            return CallWindowProc(original, window, message, wParam, lParam);
+        }
+        var result = CallWindowProc(original, window, message, wParam, lParam);
+        // After Chromium's own handling, so its answer can't undo the correction.
+        if (message == 0x0046 /* WM_WINDOWPOSCHANGING */ && lParam != IntPtr.Zero &&
+            GetClientRect(view.Host, out var place) && place.Right > 1 && place.Bottom > 1)
+        {
+            var position = Marshal.PtrToStructure<WindowPosition>(lParam);
+            var sizing = (position.Flags & 0x0001 /* SWP_NOSIZE */) == 0;
+            if (view.Active || (sizing && (position.Width != place.Right || position.Height != place.Bottom) &&
+                IsWindowVisible(view.Host) && IsMonitorSize(view.Host, position.Width, position.Height)))
+            {
+                if ((position.Flags & 0x0002 /* SWP_NOMOVE */) == 0) { position.X = 0; position.Y = 0; }
+                if (sizing) { position.Width = place.Right; position.Height = place.Bottom; }
+                Marshal.StructureToPtr(position, lParam, false);
+            }
+        }
+        return result;
+    }
+
+    private static bool IsMonitorSize(IntPtr window, int width, int height)
+    {
+        var info = new MonitorInfo { Size = Marshal.SizeOf<MonitorInfo>() };
+        return GetMonitorInfo(MonitorFromWindow(window, 2 /* MONITOR_DEFAULTTONEAREST */), ref info) &&
+            info.Monitor.Right - info.Monitor.Left == width && info.Monitor.Bottom - info.Monitor.Top == height;
+    }
+
+    [StructLayout(LayoutKind.Sequential)] private struct MonitorInfo { internal int Size; internal NativeRect Monitor, Work; internal uint Flags; }
+    [DllImport("user32.dll")] private static extern IntPtr MonitorFromWindow(IntPtr window, uint flags);
+    [DllImport("user32.dll", EntryPoint = "GetMonitorInfoW")] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool GetMonitorInfo(IntPtr monitor, ref MonitorInfo info);
+    [DllImport("user32.dll")] private static extern IntPtr GetParent(IntPtr window);
+    [DllImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool GetClientRect(IntPtr window, out NativeRect rect);
+    [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] private static extern IntPtr GetWindowLongPtr(IntPtr window, int index);
+    [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")] private static extern IntPtr SetWindowLongPtr(IntPtr window, int index, IntPtr value);
+    [DllImport("user32.dll", EntryPoint = "CallWindowProcW")] private static extern IntPtr CallWindowProc(IntPtr previous, IntPtr window, uint message, IntPtr wParam, IntPtr lParam);
+    [DllImport("user32.dll", EntryPoint = "DefWindowProcW")] private static extern IntPtr DefWindowProc(IntPtr window, uint message, IntPtr wParam, IntPtr lParam);
 
     [StructLayout(LayoutKind.Sequential)] private record struct NativeRect(int Left, int Top, int Right, int Bottom);
     [DllImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool GetWindowRect(IntPtr window, out NativeRect rect);
@@ -206,6 +294,7 @@ internal sealed class TabWebBrowser : ChromiumWebBrowser
         NativeCreationRequested = true;
         StartupTrace.Mark("tab: BuildWindowCore");
         var built = base.BuildWindowCore(hwndParent);
+        nativeHost = built.Handle;
         StartupTrace.Mark("tab: BuildWindowCore done");
         return built;
     }

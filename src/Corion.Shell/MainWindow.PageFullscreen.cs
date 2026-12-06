@@ -25,6 +25,8 @@ public partial class MainWindow
             CloseAllPopups();
             pageFullscreenTab = tab;
             pageFullscreenOwnsWindow = !isFullscreen;
+            // The page covers the rows before the window grows, so both are one step (see ApplyBrowserLayout).
+            ApplyBrowserLayout();
             if (pageFullscreenOwnsWindow)
             {
                 windowStateChanging = true;
@@ -66,15 +68,15 @@ public partial class MainWindow
             view.ExecuteScriptAsync("if (document.fullscreenElement) document.exitFullscreen().catch(() => {});");
     }
 
-    // Chromium moves its window a moment after it reports the change, so correct it a few times.
+    // Chromium's window is pinned to its host from the moment the page asks (TabIdentityDisplayHandler); the old
+    // corrections at 0/40/80/160/320/600 ms each made it draw at yet another size. Once the change is over and the
+    // window has its final size, Chromium may place its window again (hidden tabs are shrunk to 0x0 by CefSharp).
     private async void KeepNativeViewPlaced(BrowserTab tab)
     {
         var revision = ++pageFullscreenRevision;
-        foreach (var wait in new[] { 0, 40, 80, 160, 320, 600 })
-        {
-            await Task.Delay(wait);
-            if (closed || revision != pageFullscreenRevision) return;
-            if (tab.Browser is TabWebBrowser { IsDisposed: false } view) view.FitNativeView();
-        }
+        if (tab.Browser is TabWebBrowser { IsDisposed: false } view) view.FitNativeView();
+        await Task.Delay(600);
+        if (closed || revision != pageFullscreenRevision || pageFullscreenTab == tab) return;
+        if (tab.Browser is TabWebBrowser { IsDisposed: false } placed) { placed.PinNativeView(null, false); placed.FitNativeView(); }
     }
 }
