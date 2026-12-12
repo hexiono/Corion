@@ -2,7 +2,7 @@
 
 **Where do I get Corion 5.0?**
 From this repository's [Releases](https://github.com/hexiono/Corion/releases/latest) or
-[corion.space](https://corion.space/download.html). Both have the same installer; check its SHA-256.
+[corion.space](https://corion.space/download). Both have the same installer; check its SHA-256.
 
 **Is it free?**
 Yes. No price, no account, no usage stats. The code is open source under GPL-3.0.

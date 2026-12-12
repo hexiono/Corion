@@ -4,7 +4,7 @@
 
 Please don't open a public issue for a security problem. Report it privately through
 **GitHub → Security → Report a vulnerability** on this repository, or message the team on
-[Discord](https://discord.gg/rkgWMrTamV) and ask for a private channel.
+[Discord](https://discord.gg/coritexnetwork) and ask for a private channel.
 
 Tell us the Corion version, what an attacker could do, and how to reproduce it. We'll reply as soon as we can,
 fix it, and credit you in the release notes if you'd like.

@@ -32,4 +32,4 @@ contribution is released under the GPL-3.0.
 
 ## Community
 
-Chat with the team on [Discord](https://discord.gg/rkgWMrTamV).
+Chat with the team on [Discord](https://discord.gg/coritexnetwork).

@@ -12,7 +12,8 @@
   <a href="docs/PERFORMANCE.md">Performance</a> ·
   <a href="docs/ROADMAP.md">Roadmap</a> ·
   <a href="docs/FAQ.md">FAQ</a> ·
-  <a href="https://discord.gg/rkgWMrTamV">Discord</a>
+  <a href="https://archive.corion.space">Documentation</a> ·
+  <a href="https://discord.gg/coritexnetwork">Discord</a>
 </p>
 
 ---
@@ -35,7 +36,7 @@ So we built a gate, and put a caveman on it.
 
 ## What Corion is
 
-Corion is a free web browser for Windows 10 and 11, made by [Coritex Network](https://coritexnetwork.online),
+Corion is a free web browser for Windows 10 and 11, made by [Coritex Network](https://coritexnetwork.com),
 a small independent team. It runs on Chromium, so every site and every Chrome extension works, but it's built
 around three promises:
 
