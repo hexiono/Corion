@@ -7,6 +7,14 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/hexiono/Corion/releases/latest"><img src="https://img.shields.io/github/v/release/hexiono/Corion?label=Corion&color=1f6feb" alt="Latest release"></a>
+  <a href="https://github.com/hexiono/Corion/releases"><img src="https://img.shields.io/github/downloads/hexiono/Corion/total?color=1f6feb" alt="Downloads"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/hexiono/Corion?color=1f6feb" alt="GPL-3.0"></a>
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-1f6feb" alt="Windows 10 and 11">
+  <a href="https://discord.gg/coritexnetwork"><img src="https://img.shields.io/badge/Discord-join-1f6feb" alt="Discord"></a>
+</p>
+
+<p align="center">
   <a href="https://corion.space">corion.space</a> ·
   <a href="docs/FEATURES.md">Features</a> ·
   <a href="docs/PERFORMANCE.md">Performance</a> ·
@@ -18,7 +26,9 @@
 
 ---
 
-> **Corion 5.0 is out.** [Download the installer](https://github.com/hexiono/Corion/releases/latest) (Windows 10 and 11, 64-bit). The source code is right here, under the GPL-3.0. The installer isn't code-signed yet, so Windows SmartScreen may warn you: choose **More info → Run anyway**.
+> **Corion 5.0.1 is out.** [Download the installer](https://github.com/hexiono/Corion/releases/latest) (Windows 10 and 11, 64-bit). The source code is right here, under the GPL-3.0. The installer isn't code-signed yet, so Windows SmartScreen may warn you: choose **More info → Run anyway**. [How to check your download is the real file](https://corion.space/code-signing).
+>
+> If Corion saves you memory, a ⭐ helps other people find it.
 
 ## The trailer
 
@@ -46,6 +56,8 @@ around three promises:
   site isolation, Shield or a single feature.
 - **Yours to shape.** Themes, tints, tab positions, a floating address bar, a live mods editor, and a start page
   painted with real 10,000-year-old cave art.
+
+Corion Browser isn't related to Orion, the browser by Kagi. The names only look alike.
 
 ## What's new in 5.0, "The new age"
 
