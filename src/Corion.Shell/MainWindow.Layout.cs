@@ -154,7 +154,12 @@ public partial class MainWindow
         navigationDragGap!.Visibility = IsSideTabsLayout(layout) ? Visibility.Visible : Visibility.Collapsed;
 
         // F11 keeps tabs and toolbar like a normal window (29 Nov); only frameless mode hides them.
-        var chromeShown = pageFullscreenTab is null && (!preferences.FramelessMode || framelessRevealed);
+        var chromeShown = !preferences.FramelessMode || framelessRevealed;
+        // A video's full screen lays the page over the rows instead of collapsing them (6 Dec 2026): collapsed, WPF
+        // took ~0.5 s to draw the tab strip and toolbar again after Esc, an empty band over the page.
+        var pageCovers = pageFullscreenTab is not null;
+        Grid.SetRow(BrowserWorkspace, pageCovers ? 0 : 4);
+        Grid.SetRowSpan(BrowserWorkspace, pageCovers ? 5 : 1);
         var (top, second) = LayoutRowHeights(layout);
         TabRow.Height = new GridLength(chromeShown ? top : 0);
         NavigationRow.Height = new GridLength(chromeShown ? second : 0);

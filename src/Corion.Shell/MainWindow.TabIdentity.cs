@@ -107,7 +107,10 @@ public partial class MainWindow
     {
         protected override void OnFullscreenModeChange(IWebBrowser chromiumWebBrowser, IBrowser browser, bool fullscreen)
         {
-            if (!browser.IsPopup) fullscreenChanged(fullscreen); // a popup window's video must not turn the tab full screen
+            if (browser.IsPopup) return; // a popup window's video must not turn the tab full screen
+            // Here on Chromium's thread, before Corion's window has grown: keep Chromium's window in its place (see TabWebBrowser.PinNativeView).
+            if (fullscreen && chromiumWebBrowser is TabWebBrowser view) view.PinNativeView(browser, true);
+            fullscreenChanged(fullscreen);
         }
 
         // Popup windows (Corion-UI issues 110/115) share this handler: their title bar shows the page title and the site.
