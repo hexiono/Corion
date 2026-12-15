@@ -34,19 +34,20 @@
   backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; text-shadow: none !important;
 }
 
-/* Controls: round corners, solid, one thin border. */
+/* Controls: round corners, solid, one thin border. Menu rows (.shortcut-menu) stay flat rows: as bordered buttons they touched and their edges ran into each other. */
 :root[data-ui-plain] button, :root[data-ui-plain] select, :root[data-ui-plain] input:not([type=checkbox]):not([type=radio]):not([type=range]),
 :root[data-ui-plain] textarea, :root[data-ui-plain] kbd, :root[data-ui-plain] .code,
 :root[data-ui-plain] .home-action, :root[data-ui-plain] .study-link, :root[data-ui-plain] .shield-stats,
 :root[data-ui-plain] .deck-switcher select, :root[data-ui-plain] .panel-actions button {
   border-radius: 10px !important;
 }
-:root[data-ui-plain] button:not(.primary):not(#retry):not(#unlock):not(.category):not(.shortcut-tile):not(.folded-back):not(.seg-btn):not(.build-notice-dismiss):not(.shield-stats):not(.history-open):not(.settings-result):not(:where(.quickbar-dot)) {
+:root[data-ui-plain] button:not(.primary):not(#retry):not(#unlock):not(.category):not(.shortcut-tile):not(.folded-back):not(.seg-btn):not(.build-notice-dismiss):not(.shield-stats):not(.history-open):not(.settings-result):not(:where(.quickbar-dot)):not(.shortcut-menu button) {
   background: var(--plain-raised) !important; border: 1px solid var(--plain-edge-strong) !important; color: var(--plain-text) !important;
 }
-:root[data-ui-plain] button:not(.primary):not(#retry):not(#unlock):not(.category):not(.shortcut-tile):not(.folded-back):not(.seg-btn):not(.build-notice-dismiss):not(.shield-stats):not(.history-open):not(.settings-result):not(:where(.quickbar-dot)):hover:enabled {
+:root[data-ui-plain] button:not(.primary):not(#retry):not(#unlock):not(.category):not(.shortcut-tile):not(.folded-back):not(.seg-btn):not(.build-notice-dismiss):not(.shield-stats):not(.history-open):not(.settings-result):not(:where(.quickbar-dot)):not(.shortcut-menu button):hover:enabled {
   background: var(--plain-button-hover) !important; border-color: var(--plain-edge-strong) !important;
 }
+:root[data-ui-plain] .shortcut-menu .menu-divider { border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; } /* the line above Remove stays straight */
 :root[data-ui-plain] select, :root[data-ui-plain] input:not([type=checkbox]):not([type=radio]):not([type=range]) {
   background: var(--plain-bg) !important; border: 1px solid var(--plain-edge-strong) !important; color: var(--plain-text) !important;
 }
