@@ -248,6 +248,7 @@ internal sealed class TabActivityGuard : IDisposable
             client = observer;
             observer.DevToolsEventError += ObservationFailed;
             observer.Page.FrameAttached += ChildFrameAttached;
+            observer.Page.FrameNavigated += MainFrameNavigated;
             var page = await observer.Page.EnableAsync().WaitObservedAsync(timeout.Token);
             if (disposed || timeout.IsCancellationRequested || !page.Success) return;
             observer.WebAudio.ContextCreated += ContextCreated;
@@ -337,6 +338,23 @@ internal sealed class TabActivityGuard : IDisposable
     }
 
     private void ContextCreated(object? sender, ContextCreatedEventArgs e) => ObserveContext(e.Context);
+    /// <summary>
+    /// A new document in the main frame ends every player and audio context of the old one, but Chromium does
+    /// not always report their end (no "destroyed" event reaches us), so the tab kept its "playing sound" icon
+    /// on a silent page. Forget them here: players of the new document are reported after this event.
+    /// </summary>
+    private void MainFrameNavigated(object? sender, FrameNavigatedEventArgs e)
+    {
+        if (e.Frame?.ParentId is not null) return;
+        lock (downloadGate)
+        {
+            if (disposed) return;
+            runningAudioContexts.Clear();
+            players.Clear();
+            PublishAudioState();
+        }
+    }
+
     private void ContextChanged(object? sender, ContextChangedEventArgs e) => ObserveContext(e.Context);
     private void ObserveContext(BaseAudioContext context)
     {
@@ -588,6 +606,7 @@ internal sealed class TabActivityGuard : IDisposable
         if (observer is null) return;
         observer.DevToolsEventError -= ObservationFailed;
         observer.Page.FrameAttached -= ChildFrameAttached;
+        observer.Page.FrameNavigated -= MainFrameNavigated;
         observer.WebAudio.ContextCreated -= ContextCreated;
         observer.WebAudio.ContextChanged -= ContextChanged;
         observer.WebAudio.ContextWillBeDestroyed -= ContextDestroyed;
