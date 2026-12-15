@@ -210,7 +210,8 @@ public partial class MainWindow
             SetTabPresented(tab, visible || !split && tab == hideAfterNextFrame);
         }
         SplitViewButton.ToolTip = splitLeft is null ? "Split view: show two tabs side by side" : "Close split view";
-        SplitViewButton.SetResourceReference(Control.BackgroundProperty, split ? "ChromeSelectedTab" : "ChromeBackground");
+        // Off: no fill (it showed as a dark square on the toolbar). On: the pressed fill, lighter than the toolbar.
+        if (split) SplitViewButton.SetResourceReference(Control.BackgroundProperty, "ChromePressed"); else SplitViewButton.ClearValue(Control.BackgroundProperty);
         if (split || settings.Current.RoundedWebFrame) BrowserHost.SetResourceReference(Panel.BackgroundProperty, "ChromeBackground");
         // Behind every tab: the start-page wallpaper, drawn once (hidden tabs draw nothing, see SetTabPresented).
         else BrowserHost.Background = IsPrivateWindow ? PrivateWarmBackground : WarmBackground;

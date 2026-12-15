@@ -100,7 +100,7 @@ public partial class MainWindow
         "dynamic" => (40, 36),
         "compact" => (42, 0),
         "vertical" => (40, 0),
-        _ => (36, 40)
+        _ => (42, 42)
     };
 
     private void ApplyBrowserLayout(bool force = false)
@@ -117,7 +117,7 @@ public partial class MainWindow
         UpdateAddressText();
         UpdateAddressProgress();
         AddressSurface.HorizontalAlignment = HorizontalAlignment.Stretch;
-        AddressSurface.MaxWidth = preferences.CenteredAddressBar ? 720 : double.PositiveInfinity;
+        AddressSurface.MaxWidth = preferences.CenteredAddressBar ? 720 : 1100; // centered in the toolbar, not running to the right-hand icons
         UpdateFramelessTimer();
         UpdateSidePeekWatch();
         RefreshWorkspaceViews();

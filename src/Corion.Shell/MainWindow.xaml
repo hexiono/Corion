@@ -171,6 +171,8 @@
         <SolidColorBrush x:Key="ChromePanel" Color="#141414" />
         <SolidColorBrush x:Key="ChromeRaised" Color="#181818" />
         <SolidColorBrush x:Key="ChromeInput" Color="#090909" />
+        <!-- Address and Find fields on the tab-coloured toolbar (set with the theme in ApplyAppearancePreferences). -->
+        <SolidColorBrush x:Key="ChromeAddressField" Color="#090909" />
         <SolidColorBrush x:Key="ChromeIdleTab" Color="#121212" />
         <SolidColorBrush x:Key="ChromeSelectedTab" Color="#303030" />
         <SolidColorBrush x:Key="ChromeSelectedEdge" Color="#646464" />
@@ -590,11 +592,11 @@
     </chrome:WindowChrome.WindowChrome>
     <Border x:Name="ShellFrame" BorderBrush="{DynamicResource ChromeDivider}" BorderThickness="1">
         <Grid>
-            <Grid.RowDefinitions><RowDefinition x:Name="TabRow" Height="36" /><RowDefinition x:Name="NavigationRow" Height="40" /><RowDefinition x:Name="BookmarksRow" Height="0" /><RowDefinition x:Name="FindRow" Height="0" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+            <Grid.RowDefinitions><RowDefinition x:Name="TabRow" Height="42" /><RowDefinition x:Name="NavigationRow" Height="42" /><RowDefinition x:Name="BookmarksRow" Height="0" /><RowDefinition x:Name="FindRow" Height="0" /><RowDefinition Height="*" /></Grid.RowDefinitions>
             <Border x:Name="TabStrip" BorderBrush="{DynamicResource ChromeDivider}" BorderThickness="0" AllowDrop="True" DragOver="WorkspaceDragOver" Drop="WorkspaceDrop">
                 <Grid Background="{DynamicResource ChromeBackground}">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" MinWidth="32" /><ColumnDefinition Width="138" /></Grid.ColumnDefinitions>
-                    <local:TabStripHostPanel x:Name="TabStripLayout" MaximumTabWidth="220" TabCount="{Binding Items.Count, ElementName=TabHeaders}">
+                    <local:TabStripHostPanel x:Name="TabStripLayout" Margin="0,6,0,0" MaximumTabWidth="220" TabCount="{Binding Items.Count, ElementName=TabHeaders}">
                     <ScrollViewer x:Name="TabScroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" CanContentScroll="False" ClipToBounds="True" PreviewMouseWheel="ScrollTabs" chrome:WindowChrome.IsHitTestVisibleInChrome="True">
                         <ItemsControl x:Name="TabHeaders" FocusVisualStyle="{x:Null}">
                             <ItemsControl.ItemsPanel><ItemsPanelTemplate><local:BrowserTabStripPanel MinimumTabWidth="100" MaximumTabWidth="220" ViewportWidth="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ScrollViewer}}" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
@@ -670,8 +672,10 @@
                     </StackPanel>
                 </Grid>
             </Border>
-            <Border x:Name="NavigationToolbar" Grid.Row="1" BorderBrush="{DynamicResource ChromeDivider}" BorderThickness="0,0,0,1" chrome:WindowChrome.IsHitTestVisibleInChrome="True">
-                <Grid Margin="8,5,8,6">
+            <Border x:Name="NavigationToolbar" Grid.Row="1" Background="{DynamicResource ChromeSelectedTab}" BorderBrush="{DynamicResource ChromeDivider}" BorderThickness="0,0,0,1" chrome:WindowChrome.IsHitTestVisibleInChrome="True">
+                <!-- The toolbar is the tab colour now, so the usual hover fill would be a darker box on it. A light grey wash reads as hover on dark and light themes. -->
+                <Border.Resources><SolidColorBrush x:Key="ChromeHover" Color="#1F808080" /></Border.Resources>
+                <Grid Margin="8,4,8,4">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="34" /><ColumnDefinition Width="34" /><ColumnDefinition Width="34" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                     <Button x:Name="BackButton" Click="NavigateBack" PreviewMouseRightButtonUp="ShowBackHistory" PreviewMouseLeftButtonDown="BeginHistoryHold" PreviewMouseLeftButtonUp="EndHistoryHold" Style="{StaticResource ToolbarButton}" ToolTip="Back" AutomationProperties.Name="Back"><Path Data="{StaticResource BackGlyph}" Style="{StaticResource Glyph}" /></Button>
                     <Button x:Name="ForwardButton" Grid.Column="1" PreviewMouseRightButtonUp="ShowForwardHistory" PreviewMouseLeftButtonDown="BeginHistoryHold" PreviewMouseLeftButtonUp="EndHistoryHold" Style="{StaticResource ToolbarButton}" ToolTip="Forward" AutomationProperties.Name="Forward"><Path Data="{StaticResource ForwardGlyph}" Style="{StaticResource Glyph}" /></Button>
@@ -696,7 +700,7 @@
                                   Fill="Transparent" Width="16" Height="16" />
                         </Button>
                         <Border x:Name="AddressSurface" Grid.Column="3" Height="34"
-                                VerticalAlignment="Center" Background="{DynamicResource ChromeInput}"
+                                VerticalAlignment="Center" Background="{DynamicResource ChromeAddressField}"
                                 BorderThickness="1" CornerRadius="{DynamicResource ChromeAddressCornerRadius}"
                                 chrome:WindowChrome.IsHitTestVisibleInChrome="True"
                                 PreviewMouseDown="FocusAddressOnClick" PreviewMouseUp="CompleteAddressClick">
@@ -722,7 +726,7 @@
                                     <ColumnDefinition Width="9" />
                                     <ColumnDefinition Width="34" />
                                 </Grid.ColumnDefinitions>
-                                <Button Click="OpenPermissionsFromAddress" Margin="2,0,0,0" HorizontalAlignment="Left" Style="{StaticResource AddressEndButton}" ToolTip="Website permissions" AutomationProperties.Name="Website permissions" chrome:WindowChrome.IsHitTestVisibleInChrome="True">
+                                <Button Click="OpenPermissionsFromAddress" Height="28" Margin="2,0,0,0" HorizontalAlignment="Left" Style="{StaticResource AddressEndButton}" ToolTip="Website permissions" AutomationProperties.Name="Website permissions" chrome:WindowChrome.IsHitTestVisibleInChrome="True">
                                     <Image x:Name="AddressLogo" Source="/assets/brand/corion-mark.png" Width="16" Height="16" Opacity="0.85" ToolTip="Corion Internal" />
                                 </Button>
                                 <Grid Grid.Column="1" ClipToBounds="True">
@@ -749,7 +753,7 @@
                                         <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed" /><Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=AddressBar}" Value=""><Setter Property="Visibility" Value="Visible" /></DataTrigger></Style.Triggers></Style></TextBlock.Style>
                                     </TextBlock>
                                 </Grid>
-                                <Button x:Name="ZoomButton" Grid.Column="2"
+                                <Button x:Name="ZoomButton" Grid.Column="2" Height="28"
                                         Click="OpenZoomPopover" Style="{StaticResource AddressEndButton}"
                                         ToolTip="Page zoom" AutomationProperties.Name="Page zoom"
                                         chrome:WindowChrome.IsHitTestVisibleInChrome="True">
@@ -757,7 +761,7 @@
                                 </Button>
                                 <Border Grid.Column="3" Width="1" Height="16" Background="{DynamicResource ChromeDivider}"
                                         VerticalAlignment="Center" IsHitTestVisible="False" />
-                                <Button x:Name="ProtectionButton" Grid.Column="4" Margin="0,0,2,0" HorizontalAlignment="Right"
+                                <Button x:Name="ProtectionButton" Grid.Column="4" Height="28" Margin="0,0,2,0" HorizontalAlignment="Right"
                                         Style="{StaticResource AddressEndButton}" Click="OpenProtectionPopover"
                                         AutomationProperties.Name="Corion Shield"
                                         chrome:WindowChrome.IsHitTestVisibleInChrome="True">
@@ -812,12 +816,12 @@
                     <Button x:Name="ManageFavouritesButton" Grid.Column="1" Click="ManageFavouritesClick" Style="{StaticResource AddressEndButton}" ToolTip="Manage bookmarks and folders" AutomationProperties.Name="Manage bookmarks and folders"><Path Data="{StaticResource FolderGlyph}" Style="{StaticResource Glyph}" Width="15" Height="15" /></Button>
                 </Grid>
             </Border>
-            <Border x:Name="FindBar" Grid.Row="3" Visibility="Collapsed" Background="{DynamicResource ChromeBackground}" BorderBrush="{DynamicResource ChromeDivider}" BorderThickness="0,0,0,1" Padding="12,4,8,4" chrome:WindowChrome.IsHitTestVisibleInChrome="True">
+            <Border x:Name="FindBar" Grid.Row="3" Visibility="Collapsed" Background="{DynamicResource ChromeSelectedTab}" BorderBrush="{DynamicResource ChromeDivider}" BorderThickness="0,0,0,1" Padding="12,4,8,4" chrome:WindowChrome.IsHitTestVisibleInChrome="True">
                 <!-- 5.0 The new age: a plain bar under the toolbar (no pill): label, field with 10 px corners, count, Match case, arrows, close. -->
                 <Grid>
                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="320" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                     <TextBlock Text="Find on page" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource ChromeText}" VerticalAlignment="Center" Margin="0,0,12,0" />
-                    <Border Grid.Column="1" CornerRadius="10" Background="{DynamicResource ChromeInput}" BorderBrush="{DynamicResource ChromeDivider}" BorderThickness="1" Padding="4,0,4,0">
+                    <Border Grid.Column="1" CornerRadius="10" Background="{DynamicResource ChromeAddressField}" BorderBrush="{DynamicResource ChromeDivider}" BorderThickness="1" Padding="4,0,4,0">
                         <TextBox x:Name="FindBox" MaxLength="1024" Style="{StaticResource FlyoutSearchBox}" Background="Transparent" BorderThickness="0" MinHeight="30" TextChanged="FindTextChanged" PreviewKeyDown="FindKeyDown" AutomationProperties.Name="Find text in page" />
                     </Border>
                     <TextBlock x:Name="FindCount" Grid.Column="2" Text="0 / 0" MinWidth="52" TextAlignment="Left" FontSize="12" Foreground="{DynamicResource ChromeSecondaryText}" Margin="12,0,8,0" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
