@@ -280,6 +280,8 @@
     /* The hint leaves the row (not just turns invisible) so the clear button sits at the right edge, not in a gap. */
     .settings-search-field:focus-within .settings-search-key, .settings-search-field:has(input:not(:placeholder-shown)) .settings-search-key { display: none; }
     @media (max-width: 760px) { .sidebar { position: static; height: auto; margin: 10px; } .content { padding: 28px 22px 40px; } h1 { font-size: 30px; } }
+    /* Stacked layout (541-760 px): the menu was one tall column that filled the whole first screen, so the sections were out of sight. Lay it out in columns. */
+    @media (min-width: 541px) and (max-width: 760px) { .categories { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); } .sidebar { padding-bottom: 14px; } .brand { margin-bottom: 18px; } }
     /* Narrow windows and split view: the preview blocks above set wide-window columns for .shell and .setting,
        which hid the one-column rules at 790px/760px and squeezed descriptions to a few letters per line. */
     @media (max-width: 790px) { .setting { grid-template-columns: minmax(0, 1fr); gap: 11px; } }
@@ -1595,6 +1597,7 @@
         document.querySelector('.category [data-new="' + id + '"]')?.classList.remove('is-new');
         queue.push({ type: 'corion.settings.tools.open', key: 'seen' + id, requestId: token() }); sendNext();
       }
+      const stackedMenu = window.matchMedia('(max-width: 760px)');
       function selectCategory(category, focus = false) {
         const switching = category.getAttribute('aria-selected') !== 'true';
         openedNew(category.id.slice(4));
@@ -1609,7 +1612,8 @@
         }
         // A new section starts at its top; the page kept the old section's scroll and opened the new one halfway down.
         // Search results and links into a part of a section scroll to that part after this.
-        if (switching) window.scrollTo({ top: 0, behavior: 'instant' });
+        // When the menu is stacked above the sections (narrow window), the new section starts under the menu, not at the page top.
+        if (switching) window.scrollTo({ top: stackedMenu.matches ? document.querySelector('.content').offsetTop : 0, behavior: 'instant' });
         if (historyLockEnabled && category.id !== 'tab-history') {
           historyAllowed = false; history = []; renderHistory(); renderState();
         }
