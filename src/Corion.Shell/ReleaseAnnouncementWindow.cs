@@ -58,7 +58,7 @@ internal sealed class ReleaseAnnouncementWindow : CorionStyledWindow
         ReleaseContent = layout;
 
         // Left: the version and the chapters.
-        var side = new StackPanel { Margin = new Thickness(0, 0, 22, 0) };
+        var side = new StackPanel { Margin = new Thickness(0, 0, 8, 0) };
         var word = CorionLetters.Create(25, null);
         word.Margin = new Thickness(8, 2, 0, 0); word.HorizontalAlignment = HorizontalAlignment.Left;
         side.Children.Add(word);
@@ -85,7 +85,8 @@ internal sealed class ReleaseAnnouncementWindow : CorionStyledWindow
             links.Add(link);
             side.Children.Add(link);
         }
-        layout.Children.Add(new ScrollViewer { Content = side, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Focusable = false });
+        // The gap to the picture sits outside the scroller, so its scrollbar no longer touches the picture.
+        layout.Children.Add(new ScrollViewer { Margin = new Thickness(0, 0, 14, 0), Content = side, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Focusable = false });
 
         // Right: the scene on the cave wall, then the words.
         var right = new Grid();
