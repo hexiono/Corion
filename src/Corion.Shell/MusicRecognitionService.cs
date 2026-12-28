@@ -15,7 +15,7 @@ internal sealed record RecognizedMusic(string Title, string Artist, string Artwo
 
 internal static class MusicRecognitionService
 {
-    [DllImport("corion_music.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("corion_music", CallingConvention = CallingConvention.Cdecl)]
     private static extern int corion_music_signature([In] short[] samples, int count, [Out] byte[] output, int capacity);
     private static readonly HttpClient Client = new(new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false,
         AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate }) { Timeout = TimeSpan.FromSeconds(20) };

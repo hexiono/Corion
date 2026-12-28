@@ -5,11 +5,22 @@ param([ValidateSet('corion-adblock', 'corion-music')][string]$NativeProject = 'c
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
 $repositoryRoot = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
-$nativeRoot = Join-Path $repositoryRoot ('native\' + $NativeProject)
+$isWindows = [Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT
+$isLinux = $false
+if (-not $isWindows -and $PSVersionTable.PSEdition -eq 'Core') {
+    $isLinux = [System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform([System.Runtime.InteropServices.OSPlatform]::Linux)
+}
+if (-not $isWindows -and -not $isLinux) {
+    throw 'This native build script supports Windows and Linux only.'
+}
+$cargoExecutable = if ($isWindows) { 'cargo.exe' } else { 'cargo' }
+$target = if ($isWindows) { 'x86_64-pc-windows-msvc' } else { 'x86_64-unknown-linux-gnu' }
+$targetDisplayName = if ($isWindows) { 'Windows x64' } else { $target }
+$nativeRoot = Join-Path (Join-Path $repositoryRoot 'native') $NativeProject
 $manifestPath = Join-Path $nativeRoot 'Cargo.toml'
 $targetDirectory = Join-Path $nativeRoot 'target'
-$localTools = Join-Path $repositoryRoot '.tools\adblock-native'
-$localCargo = Join-Path $localTools 'cargo\bin\cargo.exe'
+$localTools = Join-Path (Join-Path $repositoryRoot '.tools') 'adblock-native'
+$localCargo = Join-Path (Join-Path (Join-Path $localTools 'cargo') 'bin') $cargoExecutable
 $originalEnvironment = @{}
 $nativeLocationPushed = $false
 
@@ -57,7 +68,7 @@ function Initialize-MsvcEnvironment {
 }
 
 try {
-    $cargoCommand = Get-Command cargo.exe -CommandType Application -ErrorAction SilentlyContinue
+    $cargoCommand = Get-Command $cargoExecutable -CommandType Application -ErrorAction SilentlyContinue
     if ($cargoCommand) {
         $cargoPath = $cargoCommand.Source
     }
@@ -65,27 +76,38 @@ try {
         $cargoPath = $localCargo
     }
     else {
-        throw 'Rust Cargo was not found. Install current stable Rust for x86_64-pc-windows-msvc, or place a project-local toolchain at .tools\adblock-native\cargo and .tools\adblock-native\rustup, then rerun tools\build-adblock-native.ps1.'
+        if ($isWindows) {
+            throw 'Rust Cargo was not found. Install current stable Rust for x86_64-pc-windows-msvc, or place a project-local toolchain at .tools\adblock-native\cargo and .tools\adblock-native\rustup, then rerun tools\build-adblock-native.ps1.'
+        }
+        throw 'Rust Cargo was not found. Install current stable Rust for x86_64-unknown-linux-gnu, or place a project-local toolchain at .tools/adblock-native/cargo and .tools/adblock-native/rustup, then rerun tools/build-adblock-native.ps1.'
     }
 
     if ([string]::Equals($cargoPath, $localCargo, [StringComparison]::OrdinalIgnoreCase)) {
         Set-BuildEnvironment -Name 'RUSTUP_HOME' -Value (Join-Path $localTools 'rustup')
         Set-BuildEnvironment -Name 'CARGO_HOME' -Value (Join-Path $localTools 'cargo')
-        Set-BuildEnvironment -Name 'PATH' -Value ((Split-Path -Parent $localCargo) + ';' + $env:PATH)
+        Set-BuildEnvironment -Name 'PATH' -Value ((Split-Path -Parent $localCargo) + [IO.Path]::PathSeparator + $env:PATH)
     }
 
-    Initialize-MsvcEnvironment
+    if ($isWindows) { Initialize-MsvcEnvironment }
     Set-BuildEnvironment -Name 'CARGO_TARGET_DIR' -Value $targetDirectory
     Push-Location -LiteralPath $nativeRoot
     $nativeLocationPushed = $true
-    Write-Host "Building $NativeProject native bridge (Windows x64)..."
-    & $cargoPath build --manifest-path $manifestPath --target x86_64-pc-windows-msvc --release --locked | Out-Host
+    Write-Host "Building $NativeProject native bridge ($targetDisplayName)..."
+    & $cargoPath build --manifest-path $manifestPath --target $target --release --locked | Out-Host
     if ($LASTEXITCODE -ne 0) {
-        throw "Native $NativeProject build failed. Use current stable Rust and MSVC x64 Build Tools; see the compiler output above."
+        if ($isWindows) {
+            throw "Native $NativeProject build failed. Use current stable Rust and MSVC x64 Build Tools; see the compiler output above."
+        }
+        throw "Native $NativeProject build failed. Use current stable Rust for $target; see the compiler output above."
     }
-    $artifact = Join-Path $targetDirectory ('x86_64-pc-windows-msvc\release\' + $NativeProject.Replace('-', '_') + '.dll')
+    $libraryPrefix = if ($isWindows) { '' } else { 'lib' }
+    $libraryExtension = if ($isWindows) { 'dll' } else { 'so' }
+    $artifactDirectory = Join-Path (Join-Path $targetDirectory $target) 'release'
+    $artifactName = $libraryPrefix + $NativeProject.Replace('-', '_') + '.' + $libraryExtension
+    $artifact = Join-Path $artifactDirectory $artifactName
     if (-not (Test-Path -LiteralPath $artifact -PathType Leaf)) {
-        throw "Cargo completed without the expected native DLL: $artifact"
+        $artifactKind = if ($isWindows) { 'DLL' } else { 'shared library' }
+        throw "Cargo completed without the expected native ${artifactKind}: $artifact"
     }
     Write-Output $artifact
 }

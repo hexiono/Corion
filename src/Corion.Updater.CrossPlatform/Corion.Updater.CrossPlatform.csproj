@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Corion Updater (cross-platform): the Avalonia counterpart of packaging/updater-ui.
+    Detects the managed per-user install, checks the signed release feed with the same
+    RSA key and hash verification as the browser (linked from Corion.Shell), downloads
+    and verifies the package, then installs it: on Windows the verified setup runs
+    silently (/S /D=), on Linux a verified zip or tar.gz package is extracted, checked
+    and swapped in with a directory backup and rollback. Targets win-x64 and linux-x64.
+
+    Build: dotnet build -c Release -r linux-x64
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifiers>win-x64;linux-x64</RuntimeIdentifiers>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>CorionUpdater</AssemblyName>
+    <RootNamespace>Corion.Updater.CrossPlatform</RootNamespace>
+    <Product>Corion Updater</Product>
+    <Company>Coritex Network</Company>
+    <Description>Corion Updater (cross-platform)</Description>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="11.0.9" />
+    <!-- Same pin as Corion.CrossPlatform: the transitive 0.15.0 has a known vulnerability. -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
+    <!-- System.Formats.Tar (tar.gz packages) is in-box on .NET 10; no package reference needed. -->
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Platform-neutral update security, shared with the browser and Corion.Core.
+         Linked the same way packaging/updater-ui links them. -->
+    <Compile Include="..\Corion.Shell\AutomaticUpdateSecurity.cs" Link="Shared\AutomaticUpdateSecurity.cs" />
+    <Compile Include="..\Corion.Shell\AutomaticUpdateKey.cs" Link="Shared\AutomaticUpdateKey.cs" />
+  </ItemGroup>
+</Project>

@@ -101,7 +101,7 @@ internal sealed class BraveNativeEngine : SafeHandleZeroOrMinusOneIsInvalid
 
     private static class Native
     {
-        private const string Library = "corion_adblock.dll";
+        private const string Library = "corion_adblock";
         // NUL-terminated UTF-8 bytes; a blittable byte[] is pinned and passed as a pointer, no copy.
         [DllImport(Library, EntryPoint = "corion_adblock_create", CallingConvention = CallingConvention.Cdecl)]
         internal static extern IntPtr CreateUtf8(byte[] configuration);

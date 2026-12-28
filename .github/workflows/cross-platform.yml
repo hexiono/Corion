@@ -1,0 +1,63 @@
+name: Cross-platform build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+            rustTarget: x86_64-pc-windows-msvc
+            shell: pwsh
+          - os: ubuntu-latest
+            rid: linux-x64
+            rustTarget: x86_64-unknown-linux-gnu
+            shell: bash
+    timeout-minutes: 60
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Rust toolchain
+        shell: ${{ matrix.shell }}
+        run: |
+          rustup toolchain install stable --profile minimal --target ${{ matrix.rustTarget }}
+          rustup default stable
+
+      - name: Build
+        shell: ${{ matrix.shell }}
+        run: dotnet build Corion.CrossPlatform.sln -c Release --nologo
+
+      - name: Test
+        shell: ${{ matrix.shell }}
+        run: |
+          dotnet run --project tests/Corion.Core.Tests/Corion.Core.Tests.csproj -c Release
+          dotnet run --project src/Corion.Platform/tests/Corion.Platform.Tests/Corion.Platform.Tests.csproj -c Release
+          dotnet run --project tests/Corion.Storage.Tests/Corion.Storage.Tests.csproj -c Release
+          dotnet run --project src/Corion.Setup.CrossPlatform/Corion.Setup.CrossPlatform.csproj -c Release -- --engine-self-test
+          dotnet run --project src/Corion.Updater.CrossPlatform/Corion.Updater.CrossPlatform.csproj -c Release -- --engine-self-test
+
+      - name: Publish
+        shell: ${{ matrix.shell }}
+        run: dotnet publish src/Corion.CrossPlatform/Corion.CrossPlatform.csproj -c Release -r ${{ matrix.rid }} --self-contained true --nologo

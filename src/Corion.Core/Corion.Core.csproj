@@ -1,0 +1,108 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <RootNamespace>Corion.Shell</RootNamespace>
+    <AssemblyName>Corion.Core</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Local platform-neutral replacements -->
+    <Compile Include="CrashLog.cs" />
+    <Compile Include="AssemblyInfo.cs" />
+
+    <!-- ===== Core infrastructure ===== -->
+    <Compile Include="../../src/Corion.Shell/AppEdition.cs" Link="AppEdition.cs" />
+    <Compile Include="../../src/Corion.Shell/ProfilePaths.cs" Link="ProfilePaths.cs" />
+    <Compile Include="../../src/Corion.Shell/ProfileCatalog.cs" Link="ProfileCatalog.cs" />
+    <Compile Include="../../src/Corion.Shell/ProfileProcessRegistry.cs" Link="ProfileProcessRegistry.cs" />
+    <Compile Include="../../src/Corion.Shell/BoundedProfileStore.cs" Link="BoundedProfileStore.cs" />
+    <Compile Include="../../src/Corion.Shell/ProfileBackupArchive.cs" Link="ProfileBackupArchive.cs" />
+
+    <!-- ===== Settings & preferences ===== -->
+    <Compile Include="../../src/Corion.Shell/BrowserPreferences.cs" Link="BrowserPreferences.cs" />
+    <Compile Include="../../src/Corion.Shell/AppearanceOptions.cs" Link="AppearanceOptions.cs" />
+    <Compile Include="../../src/Corion.Shell/ModsCustomizationOptions.cs" Link="ModsCustomizationOptions.cs" />
+    <Compile Include="../../src/Corion.Shell/UiOptions.cs" Link="UiOptions.cs" />
+    <Compile Include="../../src/Corion.Shell/AutomaticBackgroundPolicy.cs" Link="AutomaticBackgroundPolicy.cs" />
+
+    <!-- ===== Stores & data ===== -->
+    <Compile Include="../../src/Corion.Shell/ReminderStore.cs" Link="ReminderStore.cs" />
+    <Compile Include="../../src/Corion.Shell/ReminderScheduler.cs" Link="ReminderScheduler.cs" />
+    <Compile Include="../../src/Corion.Shell/SearchNotes.cs" Link="SearchNotes.cs" />
+    <Compile Include="../../src/Corion.Shell/ClosedTabStore.cs" Link="ClosedTabStore.cs" />
+    <Compile Include="../../src/Corion.Shell/CorionWatchStore.cs" Link="CorionWatchStore.cs" />
+    <Compile Include="../../src/Corion.Shell/PageAnnotationStore.cs" Link="PageAnnotationStore.cs" />
+    <Compile Include="../../src/Corion.Shell/SessionSnapshotStore.cs" Link="SessionSnapshotStore.cs" />
+    <Compile Include="../../src/Corion.Shell/SitePermissionStore.cs" Link="SitePermissionStore.cs" />
+    <Compile Include="../../src/Corion.Shell/SiteZoomStore.cs" Link="SiteZoomStore.cs" />
+    <Compile Include="../../src/Corion.Shell/ShieldStats.cs" Link="ShieldStats.cs" />
+    <Compile Include="../../src/Corion.Shell/StudySessionStore.cs" Link="StudySessionStore.cs" />
+    <Compile Include="../../src/Corion.Shell/WorkspaceStore.cs" Link="WorkspaceStore.cs" />
+    <Compile Include="../../src/Corion.Shell/ModsMediaStore.cs" Link="ModsMediaStore.cs" />
+    <Compile Include="../../src/Corion.Shell/ReadingLibraryStore.cs" Link="ReadingLibraryStore.cs" />
+    <Compile Include="../../src/Corion.Shell/ResearchTrailStore.cs" Link="ResearchTrailStore.cs" />
+
+    <!-- ===== Engines & navigation ===== -->
+    <Compile Include="../../src/Corion.Shell/CalculatorEngine.cs" Link="CalculatorEngine.cs" />
+    <Compile Include="../../src/Corion.Shell/NavigationRouter.cs" Link="NavigationRouter.cs" />
+    <Compile Include="../../src/Corion.Shell/AddressCalculator.cs" Link="AddressCalculator.cs" />
+    <Compile Include="../../src/Corion.Shell/WebsiteSuggestions.cs" Link="WebsiteSuggestions.cs" />
+    <Compile Include="../../src/Corion.Shell/CleanLink.cs" Link="CleanLink.cs" />
+    <Compile Include="../../src/Corion.Shell/LocalLibrarySearch.cs" Link="LocalLibrarySearch.cs" />
+
+    <!-- ===== Media & layout ===== -->
+    <Compile Include="../../src/Corion.Shell/MediaWidgetLayout.cs" Link="MediaWidgetLayout.cs" />
+    <Compile Include="../../src/Corion.Shell/HomepageCanvasLayout.cs" Link="HomepageCanvasLayout.cs" />
+    <Compile Include="../../src/Corion.Shell/HomeShortcutModels.cs" Link="HomeShortcutModels.cs" />
+    <Compile Include="../../src/Corion.Shell/HomeWeather.cs" Link="HomeWeather.cs" />
+    <Compile Include="../../src/Corion.Shell/MusicPlaybackPolicy.cs" Link="MusicPlaybackPolicy.cs" />
+    <Compile Include="../../src/Corion.Shell/MusicPlaybackScripts.cs" Link="MusicPlaybackScripts.cs" />
+
+    <!-- ===== Adblock ===== -->
+    <Compile Include="../../src/Corion.Shell/Adblock/FilterPreprocessor.cs" Link="Adblock/FilterPreprocessor.cs" />
+    <Compile Include="../../src/Corion.Shell/Adblock/ShieldTrace.cs" Link="Adblock/ShieldTrace.cs" />
+    <Compile Include="../../src/Corion.Shell/Adblock/ShieldUpdateSchedule.cs" Link="Adblock/ShieldUpdateSchedule.cs" />
+    <Compile Include="../../src/Corion.Shell/Adblock/TrustedFilterDownload.cs" Link="Adblock/TrustedFilterDownload.cs" />
+
+    <!-- ===== Models & other ===== -->
+    <Compile Include="../../src/Corion.Shell/ReaderArticle.cs" Link="ReaderArticle.cs" />
+    <Compile Include="../../src/Corion.Shell/ResearchTrailModels.cs" Link="ResearchTrailModels.cs" />
+    <Compile Include="../../src/Corion.Shell/StudyModels.cs" Link="StudyModels.cs" />
+    <Compile Include="../../src/Corion.Shell/RecoveryModels.cs" Link="RecoveryModels.cs" />
+    <Compile Include="../../src/Corion.Shell/RecoveryCoordinator.cs" Link="RecoveryCoordinator.cs" />
+    <Compile Include="../../src/Corion.Shell/ReleaseSummary.cs" Link="ReleaseSummary.cs" />
+    <Compile Include="../../src/Corion.Shell/ReleaseAnnouncementState.cs" Link="ReleaseAnnouncementState.cs" />
+    <Compile Include="../../src/Corion.Shell/TranslationRequest.cs" Link="TranslationRequest.cs" />
+    <Compile Include="../../src/Corion.Shell/FactCheckRequest.cs" Link="FactCheckRequest.cs" />
+    <Compile Include="../../src/Corion.Shell/HuntingPermissions.cs" Link="HuntingPermissions.cs" />
+    <Compile Include="../../src/Corion.Shell/ObservedTasks.cs" Link="ObservedTasks.cs" />
+    <Compile Include="../../src/Corion.Shell/MemoryTrace.cs" Link="MemoryTrace.cs" />
+    <Compile Include="../../src/Corion.Shell/StartupTrace.cs" Link="StartupTrace.cs" />
+    <Compile Include="../../src/Corion.Shell/CoalescingSnapshotWriter.cs" Link="CoalescingSnapshotWriter.cs" />
+    <Compile Include="../../src/Corion.Shell/BenchSwitches.cs" Link="BenchSwitches.cs" />
+    <Compile Include="../../src/Corion.Shell/AssemblyInfo.Tests.cs" Link="AssemblyInfo.Tests.cs" />
+
+    <!-- ===== Additional platform-agnostic files ===== -->
+    <Compile Include="../../src/Corion.Shell/AutomaticUpdateSecurity.cs" Link="AutomaticUpdateSecurity.cs" />
+    <Compile Include="../../src/Corion.Shell/AutomaticUpdateBackend.cs" Link="AutomaticUpdateBackend.cs" />
+    <Compile Include="../../src/Corion.Shell/AutomaticUpdateKey.cs" Link="AutomaticUpdateKey.cs" />
+    <Compile Include="../../src/Corion.Shell/BrowserHealthSummary.cs" Link="BrowserHealthSummary.cs" />
+    <Compile Include="../../src/Corion.Shell/BrowserSetupState.cs" Link="BrowserSetupState.cs" />
+    <Compile Include="../../src/Corion.Shell/ClockDesignStore.cs" Link="ClockDesignStore.cs" />
+    <Compile Include="../../src/Corion.Shell/ModsEditSession.cs" Link="ModsEditSession.cs" />
+    <Compile Include="../../src/Corion.Shell/ResearchExportService.cs" Link="ResearchExportService.cs" />
+    <Compile Include="../../src/Corion.Shell/ShellShortcutResolver.cs" Link="ShellShortcutResolver.cs" />
+    <Compile Include="../../src/Corion.Shell/ShellUserData.cs" Link="ShellUserData.cs" />
+    <Compile Include="../../src/Corion.Shell/TabPresentationState.cs" Link="TabPresentationState.cs" />
+    <Compile Include="../../src/Corion.Shell/TabSearch.cs" Link="TabSearch.cs" />
+    <Compile Include="../../src/Corion.Shell/BookmarkHtml.cs" Link="BookmarkHtml.cs" />
+    <Compile Include="../../src/Corion.Shell/PageDocumentCoordinator.cs" Link="PageDocumentCoordinator.cs" />
+    <Compile Include="../../src/Corion.Shell/SiteDataClearScope.cs" Link="SiteDataClearScope.cs" />
+    <Compile Include="../../src/Corion.Shell/BrowserBootstrap.cs" Link="BrowserBootstrap.cs" />
+  </ItemGroup>
+</Project>

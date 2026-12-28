@@ -1,0 +1,114 @@
+# Template file for 'corion'
+# build.sh stages self-contained linux-x64 publishes in files/publish,
+# files/setup-publish, and files/updater-publish. There is no source distfile.
+pkgname=corion
+version=5.0.1
+revision=1
+archs="x86_64*"
+short_desc="Corion cross-platform browser"
+maintainer="Hexiono <hexionoexe@gmail.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/hexiono/Corion"
+depends="desktop-file-utils hicolor-icon-theme libnotify xdg-utils libsecret"
+
+# The build script performs the .NET publish before invoking xbps-src.
+do_fetch() {
+	:
+}
+
+do_extract() {
+	:
+}
+
+do_build() {
+	:
+}
+
+do_install() {
+	if [ ! -x "${FILESDIR}/publish/Corion" ] || \
+		[ ! -f "${FILESDIR}/publish/Corion.dll" ]; then
+		echo "corion: missing linux-x64 publish output" >&2
+		return 1
+	fi
+	if [ ! -x "${FILESDIR}/setup-publish/CorionSetup" ] || \
+		[ ! -f "${FILESDIR}/setup-publish/CorionSetup.dll" ]; then
+		echo "corion: missing linux-x64 setup publish output" >&2
+		return 1
+	fi
+	if [ ! -x "${FILESDIR}/updater-publish/CorionUpdater" ] || \
+		[ ! -f "${FILESDIR}/updater-publish/CorionUpdater.dll" ]; then
+		echo "corion: missing linux-x64 updater publish output" >&2
+		return 1
+	fi
+
+	# Keep the apphost and all of its managed/native files together so
+	# CefGlueBrowserProcess and the .NET runtime resolve relative to Corion.
+	vmkdir usr/lib/corion
+	vcopy "${FILESDIR}/publish/." usr/lib/corion
+
+	# Each self-contained publish has its own runtime; do not mix their files.
+	vmkdir usr/lib/corion-setup
+	vcopy "${FILESDIR}/setup-publish/." usr/lib/corion-setup
+	vmkdir usr/lib/corion-updater
+	vcopy "${FILESDIR}/updater-publish/." usr/lib/corion-updater
+
+	cat > corion <<'EOF'
+#!/bin/sh
+exec /usr/lib/corion/Corion "$@"
+EOF
+	vbin corion
+
+	cat > corion-setup <<'EOF'
+#!/bin/sh
+exec /usr/lib/corion-setup/CorionSetup "$@"
+EOF
+	vbin corion-setup
+
+	cat > corion-updater <<'EOF'
+#!/bin/sh
+exec /usr/lib/corion-updater/CorionUpdater "$@"
+EOF
+	vbin corion-updater
+
+	cat > corion.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Corion
+Comment=Corion cross-platform browser
+Exec=corion
+Icon=corion
+Terminal=false
+Categories=Network;WebBrowser;
+EOF
+	vinstall corion.desktop 644 usr/share/applications
+
+	cat > corion-setup.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Corion Setup
+Comment=Corion cross-platform setup
+Exec=corion-setup
+Icon=corion
+Terminal=false
+Categories=System;Settings;
+EOF
+	vinstall corion-setup.desktop 644 usr/share/applications
+
+	cat > corion-updater.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Corion Updater
+Comment=Corion cross-platform updater
+Exec=corion-updater
+Icon=corion
+Terminal=false
+Categories=System;Settings;
+EOF
+	vinstall corion-updater.desktop 644 usr/share/applications
+	vinstall "${FILESDIR}/corion.png" 644 usr/share/pixmaps
+
+	vlicense "${FILESDIR}/LICENSE"
+	if [ -f "${FILESDIR}/THIRD_PARTY_NOTICES.md" ]; then
+		vdoc "${FILESDIR}/THIRD_PARTY_NOTICES.md"
+	fi
+}

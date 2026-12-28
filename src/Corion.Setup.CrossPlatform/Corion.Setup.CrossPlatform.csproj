@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Corion Setup (cross-platform): the Avalonia counterpart of packaging/setup-ui.
+    Installs Corion into the per-user Programs folder from a payload directory, with a
+    hash-verified backup/rollback transaction like the Windows NSIS engine
+    (packaging/install-transaction.ps1). Targets win-x64 and linux-x64.
+
+    Build: dotnet build -c Release -r linux-x64
+    Silent mode (used by the cross-platform updater) accepts the NSIS-style switches
+    /S and /D=&lt;install dir&gt;, and the long form silent plus install-dir &lt;dir&gt;.
+    Exit codes: 0 installed, 1 failed, 2 canceled (the previous install was restored).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifiers>win-x64;linux-x64</RuntimeIdentifiers>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>CorionSetup</AssemblyName>
+    <RootNamespace>Corion.Setup.CrossPlatform</RootNamespace>
+    <Product>Corion Setup</Product>
+    <Company>Coritex Network</Company>
+    <Description>Corion Setup (cross-platform)</Description>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="11.0.9" />
+    <!-- Same pin as Corion.CrossPlatform: the transitive 0.15.0 has a known vulnerability. -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="CorionAppId" Value="Corion" />
+    <AssemblyMetadata Include="CorionAppName" Value="Corion" />
+    <AssemblyMetadata Include="CorionDisplayVersion" Value="5.0.0" />
+    <AssemblyMetadata Include="CorionReleaseName" Value="CrossPlatform" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Corion</AssemblyName>
+    <RootNamespace>Corion.CrossPlatform</RootNamespace>
+  </PropertyGroup>
+  <PropertyGroup>
+    <CorionWindowsTarget Condition="'$(RuntimeIdentifier)' == 'win-x64' Or '$(RuntimeIdentifiers)' == 'win-x64' Or ($([MSBuild]::IsOSPlatform('Windows')) And '$(RuntimeIdentifier)' == '')">true</CorionWindowsTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(CorionWindowsTarget)' == 'true'">
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(CorionWindowsTarget)' != 'true'">
+    <RuntimeIdentifiers>linux-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Corion.Core/Corion.Core.csproj" />
+    <ProjectReference Include="../Corion.Platform/Corion.Platform.csproj" />
+    <ProjectReference Include="../Corion.Storage/Corion.Storage.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="11.0.9" />
+    <PackageReference Include="CefGlue.Avalonia" Version="120.6099.215" />
+    <PackageReference Include="System.Reactive.Linq" Version="6.0.0" />
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
+    <PackageReference Include="cef.redist.linux64" Version="120.1.8" Condition="'$(CorionWindowsTarget)' != 'true'" />
+    <PackageReference Include="chromiumembeddedframework.runtime.win-x64" Version="120.1.8" Condition="'$(CorionWindowsTarget)' == 'true'" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../../src/Corion.Shell/Pages/**/*" Link="Pages/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/**/*" Link="assets/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <PropertyGroup>
+    <CorionNativeTarget Condition="'$(CorionWindowsTarget)' == 'true' And $([MSBuild]::IsOSPlatform('Windows'))">x86_64-pc-windows-msvc</CorionNativeTarget>
+    <CorionNativeTarget Condition="'$(CorionWindowsTarget)' != 'true' And $([MSBuild]::IsOSPlatform('Linux'))">x86_64-unknown-linux-gnu</CorionNativeTarget>
+    <CorionNativePrefix Condition="'$(CorionWindowsTarget)' == 'true'"></CorionNativePrefix>
+    <CorionNativePrefix Condition="'$(CorionWindowsTarget)' != 'true'">lib</CorionNativePrefix>
+    <CorionNativeExtension Condition="'$(CorionWindowsTarget)' == 'true'">dll</CorionNativeExtension>
+    <CorionNativeExtension Condition="'$(CorionWindowsTarget)' != 'true'">so</CorionNativeExtension>
+  </PropertyGroup>
+  <Target Name="BuildCorionNativeLibraries" BeforeTargets="CoreCompile" Condition="'$(CorionNativeTarget)' != ''">
+    <Exec Command="cargo build --manifest-path &quot;$(MSBuildProjectDirectory)/../../native/corion-adblock/Cargo.toml&quot; --target $(CorionNativeTarget) --release --locked" />
+    <Exec Command="cargo build --manifest-path &quot;$(MSBuildProjectDirectory)/../../native/corion-music/Cargo.toml&quot; --target $(CorionNativeTarget) --release --locked" />
+  </Target>
+  <Target Name="CopyCorionNativeLibraries" AfterTargets="Build" Condition="'$(CorionNativeTarget)' != ''">
+    <ItemGroup>
+      <CorionNativeFile Include="$(MSBuildProjectDirectory)/../../native/corion-adblock/target/$(CorionNativeTarget)/release/$(CorionNativePrefix)corion_adblock.$(CorionNativeExtension)" />
+      <CorionNativeFile Include="$(MSBuildProjectDirectory)/../../native/corion-music/target/$(CorionNativeTarget)/release/$(CorionNativePrefix)corion_music.$(CorionNativeExtension)" />
+    </ItemGroup>
+    <Copy SourceFiles="@(CorionNativeFile)" DestinationFolder="$(TargetDir)" />
+  </Target>
+  <Target Name="CopyCorionNativeLibrariesToPublish" AfterTargets="Publish" Condition="'$(CorionNativeTarget)' != ''">
+    <ItemGroup>
+      <CorionNativeFile Include="$(MSBuildProjectDirectory)/../../native/corion-adblock/target/$(CorionNativeTarget)/release/$(CorionNativePrefix)corion_adblock.$(CorionNativeExtension)" />
+      <CorionNativeFile Include="$(MSBuildProjectDirectory)/../../native/corion-music/target/$(CorionNativeTarget)/release/$(CorionNativePrefix)corion_music.$(CorionNativeExtension)" />
+    </ItemGroup>
+    <Copy SourceFiles="@(CorionNativeFile)" DestinationFolder="$(PublishDir)" />
+  </Target>
+</Project>
