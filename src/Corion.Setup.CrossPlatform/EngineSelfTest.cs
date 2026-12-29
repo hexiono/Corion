@@ -50,6 +50,8 @@ internal static class EngineSelfTest
                 SetupArguments.Parse(new[] { "--payload-dir", payloadDir }),
                 logPath, recoveryRoot, applicationsDir, desktopDir);
             var target = Path.Combine(root, "install");
+            var shortcutsSupported = engine.ShortcutsSupported;
+            var shortcutFlag = shortcutsSupported ? "1" : "0";
 
             Check("folder text rules", () =>
             {
@@ -70,19 +72,19 @@ internal static class EngineSelfTest
                 Assert(File.Exists(Path.Combine(target, "lib", "libcorion.so")), "libcorion.so missing");
                 var state = await File.ReadAllTextAsync(Path.Combine(target, "install-state.ini"));
                 Assert(state.Contains("AppId=Corion") && state.Contains("Version=5.0.0"), "install-state content: " + state);
-                Assert(state.Contains("DesktopShortcut=1") && state.Contains("StartMenuShortcut=1"), "shortcut flags wrong");
+                Assert(state.Contains("DesktopShortcut=" + shortcutFlag) && state.Contains("StartMenuShortcut=" + shortcutFlag), "shortcut flags wrong");
                 var installed = InstalledFiles.Read(Path.Combine(target, "installed-files.json"));
                 Assert(installed is { AppId: "Corion" } && installed.Files.Count == 3, "installed-files.json wrong");
                 Assert(reports.Count > 0 && reports.Last().Files == reports.Last().Total, "progress did not complete");
-                Assert(File.Exists(Path.Combine(applicationsDir, "Corion.desktop")), "applications shortcut missing");
-                Assert(File.Exists(Path.Combine(desktopDir, "Corion.desktop")), "desktop shortcut missing");
+                Assert(File.Exists(Path.Combine(applicationsDir, "Corion.desktop")) == shortcutsSupported, "applications shortcut presence wrong");
+                Assert(File.Exists(Path.Combine(desktopDir, "Corion.desktop")) == shortcutsSupported, "desktop shortcut presence wrong");
                 Assert(File.Exists(logPath), "setup log missing");
             });
 
             Check("existing install detected", () =>
             {
                 var existing = engine.ReadExistingInstall(target);
-                Assert(existing.IsUpdate && existing.Version == "5.0.0" && existing.Desktop && existing.StartMenu, "existing install mismatch");
+                Assert(existing.IsUpdate && existing.Version == "5.0.0" && existing.Desktop == shortcutsSupported && existing.StartMenu == shortcutsSupported, "existing install mismatch");
             });
 
             // Update to 5.0.1: change Corion, drop lib, add helper.dll.
@@ -183,7 +185,7 @@ internal static class EngineSelfTest
                 Assert(content.Contains("Exec=" + Path.Combine(target, "Corion")), "Exec line wrong");
                 Assert(content.Contains("Name=Corion"), "Name line wrong");
                 var paths = ShortcutService.Paths("Corion", target, desktop: true, startMenu: true, applicationsDir, desktopDir);
-                Assert(paths.Count == 2, "expected two shortcuts");
+                Assert(paths.Count == (shortcutsSupported ? 2 : 0), "expected platform shortcuts");
             });
         }
         finally
