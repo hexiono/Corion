@@ -8,6 +8,13 @@
     <AssemblyName>Corion.Platform.Tests</AssemblyName>
     <RootNamespace>Corion.Platform.Tests</RootNamespace>
   </PropertyGroup>
+  <PropertyGroup>
+    <CorionWindowsTarget Condition="'$(RuntimeIdentifier)' == 'win-x64' Or '$(RuntimeIdentifiers)' == 'win-x64' Or ($([MSBuild]::IsOSPlatform('Windows')) And '$(RuntimeIdentifier)' == '')">true</CorionWindowsTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(CorionWindowsTarget)' == 'true'">
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../Corion.Platform.csproj" />
   </ItemGroup>
