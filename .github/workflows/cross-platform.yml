@@ -2,7 +2,7 @@ name: Cross-platform build
 
 on:
   push:
-    branches: [main]
+    branches: [main, cross-platform-void]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -60,4 +60,24 @@ jobs:
 
       - name: Publish
         shell: ${{ matrix.shell }}
-        run: dotnet publish src/Corion.CrossPlatform/Corion.CrossPlatform.csproj -c Release -r ${{ matrix.rid }} --self-contained true --nologo
+        run: dotnet publish src/Corion.CrossPlatform/Corion.CrossPlatform.csproj -c Release -r ${{ matrix.rid }} --self-contained true -o artifacts/${{ matrix.rid }} --nologo
+
+      - name: Windows browser runtime smoke
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Join-Path $PWD 'artifacts/win-x64/Corion.exe'
+          if (-not (Test-Path $exe)) { throw "Missing published Windows browser: $exe" }
+          $process = Start-Process -FilePath $exe -PassThru
+          try {
+            Start-Sleep -Seconds 30
+            if ($process.HasExited) { throw "Corion exited during startup with code $($process.ExitCode)" }
+            Write-Host 'Corion Windows browser stayed running for 30 seconds.'
+          } finally {
+            if (-not $process.HasExited) {
+              $process.CloseMainWindow() | Out-Null
+              if (-not $process.WaitForExit(10000)) { $process.Kill($true) }
+            }
+            $process.Dispose()
+          }
