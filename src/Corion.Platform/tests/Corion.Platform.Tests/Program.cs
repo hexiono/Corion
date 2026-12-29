@@ -45,43 +45,46 @@ internal static class Program
     {
         try
         {
-            var runner = new FakeProcessRunner();
-            var linux = CreateLinux(runner, new Dictionary<string, string?>
+            if (OperatingSystem.IsLinux())
             {
-                ["XDG_CONFIG_HOME"] = "/tmp/corion-config",
-                ["XDG_DATA_HOME"] = "/tmp/corion-data",
-                ["XDG_CACHE_HOME"] = "/tmp/corion-cache"
-            });
+                var runner = new FakeProcessRunner();
+                var linux = CreateLinux(runner, new Dictionary<string, string?>
+                {
+                    ["XDG_CONFIG_HOME"] = "/tmp/corion-config",
+                    ["XDG_DATA_HOME"] = "/tmp/corion-data",
+                    ["XDG_CACHE_HOME"] = "/tmp/corion-cache"
+                });
 
-            Check(linux.ConfigDirectory == Path.Combine("/tmp/corion-config", "Corion"), "XDG config path");
-            Check(linux.DataDirectory == Path.Combine("/tmp/corion-data", "Corion"), "XDG data path");
-            Check(linux.CacheDirectory == Path.Combine("/tmp/corion-cache", "Corion"), "XDG cache path");
+                Check(linux.ConfigDirectory == Path.Combine("/tmp/corion-config", "Corion"), "XDG config path");
+                Check(linux.DataDirectory == Path.Combine("/tmp/corion-data", "Corion"), "XDG data path");
+                Check(linux.CacheDirectory == Path.Combine("/tmp/corion-cache", "Corion"), "XDG cache path");
 
-            await linux.NotifyAsync("Title", "Body");
-            Check(runner.Calls[0].FileName == "notify-send", "Linux notifications use libnotify's notify-send");
-            Check(runner.Calls[0].Arguments.SequenceEqual(new[] { "--", "Title", "Body" }), "Notification arguments are passed literally");
+                await linux.NotifyAsync("Title", "Body");
+                Check(runner.Calls[0].FileName == "notify-send", "Linux notifications use libnotify's notify-send");
+                Check(runner.Calls[0].Arguments.SequenceEqual(new[] { "--", "Title", "Body" }), "Notification arguments are passed literally");
 
-            var uri = new Uri("https://example.com/a path");
-            await linux.OpenUriAsync(uri);
-            Check(runner.Calls[1].FileName == "xdg-open", "Linux desktop integration uses xdg-open");
-            Check(runner.Calls[1].Arguments.SequenceEqual(new[] { uri.AbsoluteUri }), "URI is passed as one argument");
+                var uri = new Uri("https://example.com/a path");
+                await linux.OpenUriAsync(uri);
+                Check(runner.Calls[1].FileName == "xdg-open", "Linux desktop integration uses xdg-open");
+                Check(runner.Calls[1].Arguments.SequenceEqual(new[] { uri.AbsoluteUri }), "URI is passed as one argument");
 
-            await ThrowsAsync<ArgumentException>(() => linux.OpenUriAsync(new Uri("file:///tmp/not-external")),
-                "Non-external URI schemes are rejected");
-            Check(runner.Calls.Count == 2, "Rejected operations do not invoke a process");
+                await ThrowsAsync<ArgumentException>(() => linux.OpenUriAsync(new Uri("file:///tmp/not-external")),
+                    "Non-external URI schemes are rejected");
+                Check(runner.Calls.Count == 2, "Rejected operations do not invoke a process");
 
-            var fallback = CreateLinux(new FakeProcessRunner(), new Dictionary<string, string?>
-            {
-                ["XDG_CONFIG_HOME"] = "relative-is-invalid",
-                ["XDG_DATA_HOME"] = "",
-                ["XDG_CACHE_HOME"] = null
-            });
-            Check(fallback.ConfigDirectory == Path.Combine("/home/corion-test", ".config", "Corion"),
-                "Relative XDG config paths use the freedesktop fallback");
-            Check(fallback.DataDirectory == Path.Combine("/home/corion-test", ".local", "share", "Corion"),
-                "Missing XDG data paths use the freedesktop fallback");
-            Check(fallback.CacheDirectory == Path.Combine("/home/corion-test", ".cache", "Corion"),
-                "Missing XDG cache paths use the freedesktop fallback");
+                var fallback = CreateLinux(new FakeProcessRunner(), new Dictionary<string, string?>
+                {
+                    ["XDG_CONFIG_HOME"] = "relative-is-invalid",
+                    ["XDG_DATA_HOME"] = "",
+                    ["XDG_CACHE_HOME"] = null
+                });
+                Check(fallback.ConfigDirectory == Path.Combine("/home/corion-test", ".config", "Corion"),
+                    "Relative XDG config paths use the freedesktop fallback");
+                Check(fallback.DataDirectory == Path.Combine("/home/corion-test", ".local", "share", "Corion"),
+                    "Missing XDG data paths use the freedesktop fallback");
+                Check(fallback.CacheDirectory == Path.Combine("/home/corion-test", ".cache", "Corion"),
+                    "Missing XDG cache paths use the freedesktop fallback");
+            }
 
             var windows = new WindowsPlatformAdapter("config", "data", "cache");
             Check(windows.ConfigDirectory == "config" && windows.DataDirectory == "data" && windows.CacheDirectory == "cache",
